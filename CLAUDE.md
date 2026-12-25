@@ -14,6 +14,7 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 
 - Vite + TypeScript estricto. Sin backend. Despliegue estático en Vercel.
 - Repo: https://github.com/rzazo24/manodesanto
+- Visitas con Vercel Analytics: un script de la propia web, sin paquete, que `vite.config.ts` añade solo en producción. No se le mandan datos de la partida.
 - Antes de añadir una dependencia de ejecución, pregunta.
 
 ## Reglas del caso
