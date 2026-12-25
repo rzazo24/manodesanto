@@ -8,7 +8,7 @@ Ambientación: una botica de Madrid en 1890, con humor negro.
 1. **Fase 1: solo lógica, sin interfaz.** Termina enseñando 3 casos en texto. Ahí se para.
 2. **Fase 2: interfaz.** No se empieza, ni se adelanta código suyo, hasta que el usuario apruebe la fase 1 de forma explícita.
 
-Estado actual: **fase 1 aprobada. Fase 2 en curso, en la rama `fase-2-interfaz`.** Actualiza esta línea al cambiar de fase.
+Estado actual: **fases 1 y 2 terminadas y en `main`. Pendiente de publicar en Vercel.** Actualiza esta línea al cambiar de fase.
 
 ## Stack
 
