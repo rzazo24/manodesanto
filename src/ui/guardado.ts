@@ -3,7 +3,7 @@
  * almacén, que puede faltar o fallar (modo privado, sin espacio…).
  */
 import type { Caso } from '../logica/generador.ts';
-import { categoriaDe } from '../logica/tipos.ts';
+import { type Entidad, categoriaDe } from '../logica/tipos.ts';
 import { type Tablero, tachadaPor } from './partida.ts';
 
 export const CLAVE = 'mano-de-santo';
@@ -18,7 +18,8 @@ export interface Partida {
   tablero: Tablero;
   pasado: readonly Tablero[];
   tachadas: readonly number[];
-  fallos: number;
+  /** Acusaciones fallidas, sin repetir: «sospechoso-veneno-lugar». */
+  fallidas: readonly string[];
   /** Tiempo de juego, en milisegundos. */
   tiempo: number;
   fin: Fin | null;
@@ -83,7 +84,7 @@ function leerPartida(x: unknown): Partida | null {
     tablero,
     pasado: pasado.every((t) => t !== null) ? pasado : [],
     tachadas: Array.isArray(x.tachadas) ? x.tachadas.filter((n) => Number.isInteger(n) && n >= 0 && n < 5) : [],
-    fallos: natural(x.fallos),
+    fallidas: Array.isArray(x.fallidas) ? [...new Set(x.fallidas.filter((a) => typeof a === 'string' && /^[0-2]-[3-5]-[6-8]$/.test(a)))] : [],
     tiempo: natural(x.tiempo),
     fin: x.fin === 'resuelto' || x.fin === 'rendido' ? x.fin : null,
   };
@@ -109,7 +110,7 @@ export class Guardado {
     this.racha = racha;
     this.partida = partida?.numero === caso.numero && partida.huella === huella
       ? partida
-      : { numero: caso.numero, huella, tablero: {}, pasado: [], tachadas: [], fallos: 0, tiempo: 0, fin: null };
+      : { numero: caso.numero, huella, tablero: {}, pasado: [], tachadas: [], fallidas: [], tiempo: 0, fin: null };
     this.funciona = this.escribir();
   }
 
@@ -143,6 +144,14 @@ export class Guardado {
       if (numero > this.partida.numero || (numero === this.partida.numero && fin)) return;
     }
     this.escribir();
+  }
+
+  /** Apunta una acusación fallida. Si ya estaba, no cuenta otra vez y devuelve false. */
+  fallar(acusacion: readonly Entidad[], tiempo: number): boolean {
+    const nueva = acusacion.join('-');
+    if (this.partida.fallidas.includes(nueva)) return false;
+    this.guardar({ fallidas: [...this.partida.fallidas, nueva], tiempo });
+    return true;
   }
 
   cerrar(fin: Fin): void {

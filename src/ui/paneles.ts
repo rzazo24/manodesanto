@@ -66,6 +66,10 @@ const NEGATIVAS = [
   'El juez mira el reloj. Repase las pistas: algo falla.',
 ];
 
+/** Lo que se contesta a una acusación fallida; `fallos` ya cuenta esta, si es nueva. */
+export const respuestaDelJuez = (nueva: boolean, fallos: number): string =>
+  (nueva ? NEGATIVAS[(fallos - 1) % NEGATIVAS.length]! : 'Eso ya se lo dijo al juez.');
+
 /** Los ✓ de la cuadrícula, a mano al acusar: en el móvil no caben los dos. */
 export function crearMarcas(caso: Caso): { nodo: HTMLElement; pintar: (t: Tablero) => void } {
   const nodo = el('section', { class: 'marcas', 'aria-label': 'Sus ✓' });
@@ -87,10 +91,12 @@ export function crearMarcas(caso: Caso): { nodo: HTMLElement; pintar: (t: Tabler
 export interface Juicio {
   /** Lo que el jugador ya sabe; va encima de las preguntas. */
   marcas: HTMLElement;
-  fallos: number;
+  /** Acusaciones fallidas hasta ahora, sin contar las repetidas. */
+  fallos: () => number;
   /** Si el caso ya estaba cerrado, cómo acabó. */
   fin: Fin | null;
-  alFallar: () => void;
+  /** Devuelve false si esa acusación ya había fallado. */
+  alFallar: (acusacion: Entidad[]) => boolean;
   alCerrar: (fin: Fin) => void;
   /** Lo que se pierde al ver la solución. */
   avisoRendirse: () => string;
@@ -102,7 +108,6 @@ export function crearAcusacion(caso: Caso, juicio: Juicio): HTMLElement {
   const raiz = el('div', {});
   const verdadera = [SOSPECHOSO, VENENO, LUGAR].map((c) =>
     miembros(c as Categoria).find((e) => caso.solucion[e] === caso.culpable)!);
-  let { fallos } = juicio;
 
   const eleccion = (titulo: string, nombre: string, cat: Categoria) => el('fieldset', {},
     el('legend', {}, titulo),
@@ -112,7 +117,7 @@ export function crearAcusacion(caso: Caso, juicio: Juicio): HTMLElement {
 
   const veredicto = el('p', { class: 'veredicto', role: 'status' });
   const rendirse = el('button', {
-    type: 'button', class: 'discreto', hidden: fallos === 0,
+    type: 'button', class: 'discreto', hidden: juicio.fallos() === 0,
     click: () => {
       aviso.textContent = juicio.avisoRendirse();
       rendirse.hidden = true;
@@ -139,9 +144,10 @@ export function crearAcusacion(caso: Caso, juicio: Juicio): HTMLElement {
         veredicto.textContent = 'Falta elegir. Una acusación lleva persona, veneno y lugar.';
         return;
       }
-      if (elegido.every((x, i) => Number(x) === verdadera[i])) return cerrar('resuelto');
-      veredicto.textContent = NEGATIVAS[fallos++ % NEGATIVAS.length]!;
-      juicio.alFallar();
+      const acusacion = elegido.map(Number);
+      if (acusacion.every((e, i) => e === verdadera[i])) return cerrar('resuelto');
+      const nueva = juicio.alFallar(acusacion);
+      veredicto.textContent = respuestaDelJuez(nueva, juicio.fallos());
       rendirse.hidden = !confirmar.hidden;
     },
     change: () => { veredicto.textContent = ''; },

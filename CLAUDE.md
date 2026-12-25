@@ -107,5 +107,6 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - Antes del 1 de enero de 2027 (hora de Madrid) solo se ve el cartel de «Abrimos el 1 de enero», con el tutorial. No se genera ningún caso. En desarrollo, `?dia=2027-01-01` abre el juego.
 - Botón de compartir sin spoilers, con este formato exacto y, en la línea siguiente, la dirección de la web:
   `Mano de Santo #1: resuelto en 3:40, a la primera 💀`
-  `Mano de Santo #1: resuelto en 3:40, con 2 inocentes acusados 💀` (uno por acusación fallida; en singular, «con 1 inocente acusado»)
+  `Mano de Santo #1: resuelto en 3:40, con 2 acusaciones fallidas 💀` (en singular, «con 1 acusación fallida»)
+- Repetir una acusación ya fallada no suma otro fallo, tampoco tras recargar: se avisa con «Eso ya se lo dijo al juez.»
 - En Acusar se ven los ✓ del jugador; en pantallas anchas, la cuadrícula entera.

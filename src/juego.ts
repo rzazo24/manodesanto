@@ -29,6 +29,7 @@ const crono = new Cronometro(guardado.partida.tiempo, () => performance.now());
 
 const dias = (n: number): string => (n === 1 ? '1 día' : `${n} días`);
 const racha = (): number => rachaVigente(guardado.racha, caso.numero);
+const fallos = (): number => guardado.partida.fallidas.length;
 const hayCasoNuevo = (): boolean => numeroDeCaso(fechaDeHoy()) > caso.numero;
 
 const marcas = crearMarcas(caso);
@@ -36,9 +37,9 @@ marcas.pintar(historial.actual);
 
 const acusacion = crearAcusacion(caso, {
   marcas: marcas.nodo,
-  fallos: guardado.partida.fallos,
+  fallos,
   fin: guardado.partida.fin,
-  alFallar: () => guardado.guardar({ fallos: guardado.partida.fallos + 1, tiempo: crono.ms }),
+  alFallar: (acusacion) => guardado.fallar(acusacion, crono.ms),
   alCerrar: (fin) => {
     crono.parar();
     guardado.guardar({ tiempo: crono.ms });
@@ -49,9 +50,9 @@ const acusacion = crearAcusacion(caso, {
     : 'Si ve la solución, el caso no contará para la racha. Fallar, en cambio, no cuesta nada.'),
   epilogo: () => [
     el('p', {}, guardado.partida.fin === 'resuelto'
-      ? `${mayuscula(resumen(guardado.partida.tiempo, guardado.partida.fallos))}. ${textoRacha()}`
+      ? `${mayuscula(resumen(guardado.partida.tiempo, fallos()))}. ${textoRacha()}`
       : 'Hoy la racha se queda a cero. Mañana habrá otro muerto y otra oportunidad.'),
-    ...(guardado.partida.fin === 'resuelto' ? [crearCompartir(textoCompartir(caso.numero, guardado.partida.tiempo, guardado.partida.fallos, location.origin))] : []),
+    ...(guardado.partida.fin === 'resuelto' ? [crearCompartir(textoCompartir(caso.numero, guardado.partida.tiempo, fallos(), location.origin))] : []),
     hayCasoNuevo()
       ? el('button', { type: 'button', class: 'discreto', click: () => location.reload() }, 'Ya hay caso nuevo: abrirlo')
       : el('p', {}, 'El próximo caso llega a medianoche, hora de Madrid.'),
@@ -131,11 +132,11 @@ const estado = el('p', { class: 'estado' });
 const entrar = el('button', { type: 'button', class: 'principal', click: () => irA(mesa) });
 
 function pintarPortada(): void {
-  const { fin, tiempo, tablero, tachadas, fallos } = guardado.partida;
-  const empezado = tiempo > 0 || fallos > 0 || tachadas.length > 0 || Object.keys(tablero).length > 0;
+  const { fin, tiempo, tablero, tachadas } = guardado.partida;
+  const empezado = tiempo > 0 || fallos() > 0 || tachadas.length > 0 || Object.keys(tablero).length > 0;
   entrar.textContent = fin ? 'Repasar el caso' : empezado ? 'Seguir con el caso' : 'Abrir el caso';
   estado.textContent = [
-    fin === 'resuelto' && `${mayuscula(resumen(tiempo, fallos))}.`,
+    fin === 'resuelto' && `${mayuscula(resumen(tiempo, fallos()))}.`,
     fin === 'rendido' && 'Caso cerrado sin resolver.',
     textoRacha(),
     fin && 'El próximo, a medianoche.',

@@ -6,8 +6,8 @@ const WEB = 'https://manodesanto.vercel.app';
 
 it('el mensaje tiene el formato exacto', () => {
   expect(textoCompartir(1, 220_000, 0, WEB)).toBe(`Mano de Santo #1: resuelto en 3:40, a la primera 💀\n${WEB}`);
-  expect(textoCompartir(1, 220_000, 2, WEB)).toBe(`Mano de Santo #1: resuelto en 3:40, con 2 inocentes acusados 💀\n${WEB}`);
-  expect(textoCompartir(12, 9_400, 1, WEB)).toBe(`Mano de Santo #12: resuelto en 0:09, con 1 inocente acusado 💀\n${WEB}`);
+  expect(textoCompartir(1, 220_000, 2, WEB)).toBe(`Mano de Santo #1: resuelto en 3:40, con 2 acusaciones fallidas 💀\n${WEB}`);
+  expect(textoCompartir(1, 220_000, 1, WEB)).toBe(`Mano de Santo #1: resuelto en 3:40, con 1 acusación fallida 💀\n${WEB}`);
 });
 
 it('no destripa nada', () => {

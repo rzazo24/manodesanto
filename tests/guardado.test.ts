@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
 import { SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
+import { respuestaDelJuez } from '../src/ui/paneles.ts';
 import {
   type Almacen, type Racha, CLAVE, Cronometro, Guardado, anotar, formatoTiempo, rachaVigente,
 } from '../src/ui/guardado.ts';
@@ -42,17 +43,17 @@ describe('guardado', () => {
     const m = memoria();
     const g = new Guardado(m, caso(1));
     g.guardar({ tablero: { '0-3': 'si' }, pasado: [{}, { '0-3': 'no' }], tachadas: [1, 4], tiempo: 65_000 });
-    g.guardar({ fallos: 2 });
+    g.fallar([0, 3, 6], 65_000);
     expect(new Guardado(m, caso(1)).partida).toEqual(g.partida);
-    expect(g.partida).toMatchObject({ tablero: { '0-3': 'si' }, tachadas: [1, 4], tiempo: 65_000, fallos: 2, fin: null });
+    expect(g.partida).toMatchObject({ tablero: { '0-3': 'si' }, tachadas: [1, 4], tiempo: 65_000, fallidas: ['0-3-6'], fin: null });
   });
 
   it('al día siguiente empieza de cero y mantiene la racha; fallar no la toca', () => {
     const m = memoria();
     for (const n of [1, 2]) {
       const g = new Guardado(m, caso(n));
-      expect(g.partida).toMatchObject({ tablero: {}, fallos: 0, tiempo: 0, fin: null });
-      g.guardar({ fallos: 5 });
+      expect(g.partida).toMatchObject({ tablero: {}, fallidas: [], tiempo: 0, fin: null });
+      g.fallar([0, 3, 6], 1000);
       g.cerrar('resuelto');
     }
     expect(new Guardado(m, caso(3)).racha).toEqual({ actual: 2, mejor: 2, ultimo: 2 });
@@ -111,6 +112,43 @@ describe('guardado', () => {
       g.cerrar('resuelto');
       expect(g.racha.actual).toBe(1);
       expect(g.partida).toMatchObject({ tablero: { '0-3': 'no' }, fin: 'resuelto' });
+    }
+  });
+});
+
+describe('acusaciones fallidas', () => {
+  it('repetir una ya fallada no suma otro fallo, tampoco tras recargar ni con otra en medio', () => {
+    const m = memoria();
+    const g = new Guardado(m, caso(1));
+    expect(g.fallar([0, 3, 6], 1000)).toBe(true);
+    expect(g.fallar([0, 3, 6], 2000)).toBe(false);
+    expect(g.fallar([0, 3, 7], 3000)).toBe(true);
+    const otraVez = new Guardado(m, caso(1));
+    expect(otraVez.fallar([0, 3, 6], 4000)).toBe(false);
+    expect(otraVez.partida.fallidas).toEqual(['0-3-6', '0-3-7']);
+  });
+
+  it('al día siguiente la misma acusación vuelve a contar', () => {
+    const m = memoria();
+    new Guardado(m, caso(1)).fallar([0, 3, 6], 1000);
+    expect(new Guardado(m, caso(2)).fallar([0, 3, 6], 1000)).toBe(true);
+  });
+
+  it('el juez avisa de la repetida y, si es nueva, contesta otra cosa', () => {
+    const aviso = 'Eso ya se lo dijo al juez.';
+    expect(respuestaDelJuez(false, 1)).toBe(aviso);
+    const nuevas = [1, 2, 3, 4].map((n) => respuestaDelJuez(true, n));
+    expect(nuevas).not.toContain(aviso);
+    expect(new Set(nuevas).size).toBe(3);
+    expect(nuevas[3]).toBe(nuevas[0]);
+  });
+
+  it('descarta las guardadas que no sean acusaciones o estén repetidas', () => {
+    const m = memoria();
+    const { partida, racha } = new Guardado(m, caso(1));
+    for (const [fallidas, quedan] of [[['0-3-6', '0-3-6', '3-0-6', 7, null], ['0-3-6']], ['0-3-6', []], [undefined, []]]) {
+      m.datos.set(CLAVE, JSON.stringify({ partida: { ...partida, fallidas }, racha }));
+      expect(new Guardado(m, caso(1)).partida.fallidas).toEqual(quedan);
     }
   });
 });

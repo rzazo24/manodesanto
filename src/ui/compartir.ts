@@ -1,9 +1,8 @@
 import { el } from './dom.ts';
 import { formatoTiempo } from './guardado.ts';
 
-/** Cada acusación fallida cuenta como un inocente acusado. */
 export function resumen(tiempo: number, fallos: number): string {
-  const como = fallos === 0 ? 'a la primera' : `con ${fallos} ${fallos === 1 ? 'inocente acusado' : 'inocentes acusados'}`;
+  const como = fallos === 0 ? 'a la primera' : `con ${fallos} ${fallos === 1 ? 'acusación fallida' : 'acusaciones fallidas'}`;
   return `resuelto en ${formatoTiempo(tiempo)}, ${como}`;
 }
 
