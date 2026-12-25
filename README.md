@@ -20,6 +20,13 @@ Juego diario de deducción en español. Botica de Madrid, 1890: cada día aparec
 
 *Un caso de prueba a medio resolver.*
 
+## Instalarlo
+
+Es una aplicación web (PWA): se puede instalar en el móvil o en el ordenador, sin pasar por ninguna tienda. Se abre a pantalla completa y, tras la primera visita, funciona sin conexión.
+
+- **Android y ordenador (Chrome o Edge):** botón «Instalar» de la portada.
+- **iPhone y iPad:** en Safari, **Compartir → Añadir a pantalla de inicio**. La racha de la aplicación es independiente de la de Safari, así que conviene elegir una de las dos.
+
 ## Por dentro
 
 Vite y TypeScript, sin backend ni dependencias de ejecución.

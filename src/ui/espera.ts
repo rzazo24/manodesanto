@@ -3,6 +3,7 @@ import { FECHA_CASO_1 } from '../logica/fecha.ts';
 import { crearCompartir } from './compartir.ts';
 import { el } from './dom.ts';
 import { abierto, diasParaAbrir, fechaDeHoy } from './hoy.ts';
+import { crearInstalar } from './instalar.ts';
 import { crearTutorial } from './tutorial.ts';
 
 const estreno = new Date(`${FECHA_CASO_1}T12:00:00Z`).toLocaleDateString('es-ES', {
@@ -28,6 +29,7 @@ export function mostrarEspera(raiz: Element): void {
       cuenta),
     el('button', { type: 'button', class: 'principal', click: practicar }, 'Practicar mientras tanto'),
     crearCompartir(textoInvitacion(location.origin), 'Avisar a alguien', 'discreto'),
+    crearInstalar(),
   );
 
   function practicar(): void {

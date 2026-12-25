@@ -58,7 +58,7 @@ html, body { height: 100%; overscroll-behavior: none; }
 .portada { height: 100%; overflow-y: auto; display: flex; flex-direction: column; padding-block: 6px 14px; }
 .portada > * { flex: none; }
 .portada .compartir { margin: 0; }
-.portada .copiado { color: var(--papel); text-align: center; }
+.portada .copiado:not(:empty) { color: var(--papel); text-align: center; }
 .espera { text-align: center; }
 .espera h2 { margin-bottom: 8px; font: 400 clamp(27px, 7.800vw, 34px)/1.100 var(--titulo); color: var(--rojo); }
 .estado { padding: 0 6px 10px; color: var(--papel); font: 600 20px/1.200 var(--rotulo); text-align: center; }

@@ -6,6 +6,7 @@ import { crearCuadricula } from './ui/cuadricula.ts';
 import { el } from './ui/dom.ts';
 import { CLAVE, Cronometro, Guardado, formatoTiempo, rachaVigente } from './ui/guardado.ts';
 import { fechaDeHoy, pruebas } from './ui/hoy.ts';
+import { crearInstalar } from './ui/instalar.ts';
 import { crearAcusacion, crearFichas, crearPistas } from './ui/paneles.ts';
 import { Historial } from './ui/partida.ts';
 import { crearTutorial } from './ui/tutorial.ts';
@@ -145,6 +146,7 @@ const portada = el('main', { class: 'portada' },
     el('p', { class: 'reglas' }, 'Todas las pistas son ciertas. Toque una para tacharla cuando ya no le sirva.')),
   estado, entrar,
   el('button', { type: 'button', class: 'discreto', click: () => aprender(portada) }, 'Aprender a jugar'),
+  crearInstalar(),
 );
 
 const juego = document.querySelector('#juego')!;
