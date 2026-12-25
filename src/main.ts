@@ -1,6 +1,7 @@
 import './estilos.css';
 import { FECHA_CASO_1, fechaMadrid, numeroDeCaso } from './logica/fecha.ts';
 import { generarCaso } from './logica/generador.ts';
+import { crearCompartir, textoCompartir } from './ui/compartir.ts';
 import { crearCuadricula } from './ui/cuadricula.ts';
 import { el } from './ui/dom.ts';
 import { CLAVE, Cronometro, Guardado, formatoTiempo, rachaVigente } from './ui/guardado.ts';
@@ -51,6 +52,7 @@ const acusacion = crearAcusacion(caso, {
     el('p', {}, guardado.partida.fin === 'resuelto'
       ? `Resuelto en ${formatoTiempo(guardado.partida.tiempo)}. ${textoRacha()}`
       : 'Hoy la racha se queda a cero. Mañana habrá otro muerto y otra oportunidad.'),
+    ...(guardado.partida.fin === 'resuelto' ? [crearCompartir(textoCompartir(caso.numero, guardado.partida.tiempo))] : []),
     hayCasoNuevo()
       ? el('button', { type: 'button', class: 'discreto', click: () => location.reload() }, 'Ya hay caso nuevo: abrirlo')
       : el('p', {}, 'El próximo caso llega a medianoche, hora de Madrid.'),

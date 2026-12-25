@@ -231,6 +231,9 @@ legend { padding: 0 0 6px; font: 400 22px/1.100 var(--titulo); }
 .sentencia p { margin-top: 6px; font-size: 20px; }
 
 .epilogo { margin: -10px 0 22px; text-align: center; }
+.compartir { margin: 12px 0; }
+.copiado:not(:empty) { margin-top: 8px; color: var(--verde); font-weight: 700; }
+.copia { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; font-size: 16px; }
 .confirmar { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--linea); }
 .pasos { margin: 8px 0 24px; }
 .pasos li { position: relative; padding: 9px 0 9px 30px; border-bottom: 1px solid var(--papel-viejo); }
