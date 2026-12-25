@@ -45,7 +45,7 @@ const acusacion = crearAcusacion(caso, {
     el('p', {}, guardado.partida.fin === 'resuelto'
       ? `Resuelto en ${formatoTiempo(guardado.partida.tiempo)}. ${textoRacha()}`
       : 'Hoy la racha se queda a cero. Mañana habrá otro muerto y otra oportunidad.'),
-    ...(guardado.partida.fin === 'resuelto' ? [crearCompartir(textoCompartir(caso.numero, guardado.partida.tiempo))] : []),
+    ...(guardado.partida.fin === 'resuelto' ? [crearCompartir(textoCompartir(caso.numero, guardado.partida.tiempo, location.origin))] : []),
     hayCasoNuevo()
       ? el('button', { type: 'button', class: 'discreto', click: () => location.reload() }, 'Ya hay caso nuevo: abrirlo')
       : el('p', {}, 'El próximo caso llega a medianoche, hora de Madrid.'),

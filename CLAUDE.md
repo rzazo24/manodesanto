@@ -8,7 +8,7 @@ Ambientación: una botica de Madrid en 1890, con humor negro.
 1. **Fase 1: solo lógica, sin interfaz.** Termina enseñando 3 casos en texto. Ahí se para.
 2. **Fase 2: interfaz.** No se empieza, ni se adelanta código suyo, hasta que el usuario apruebe la fase 1 de forma explícita.
 
-Estado actual: **fases 1 y 2 terminadas y en `main`. Pendiente de publicar en Vercel.** Actualiza esta línea al cambiar de fase.
+Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.vercel.app desde el 25 de diciembre de 2026.** Cada subida a `main` se publica sola: valen ya las reglas de «Cambios tras publicar». Actualiza esta línea al cambiar de fase.
 
 ## Stack
 
@@ -103,5 +103,5 @@ Estado actual: **fases 1 y 2 terminadas y en `main`. Pendiente de publicar en Ve
 - La racha se rompe al saltarse un día o ver la solución (con confirmación). Fallar no la rompe.
 - El tiempo solo cuenta con el caso abierto y a la vista.
 - Antes del 1 de enero de 2027 (hora de Madrid) solo se ve el cartel de «Abrimos el 1 de enero», con el tutorial. No se genera ningún caso. En desarrollo, `?dia=2027-01-01` abre el juego.
-- Botón de compartir sin spoilers, con este formato exacto:
+- Botón de compartir sin spoilers, con este formato exacto y, en la línea siguiente, la dirección de la web:
   `Mano de Santo #12: caso resuelto en 3:40 💀`

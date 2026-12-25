@@ -2,8 +2,8 @@ import { el } from './dom.ts';
 import { formatoTiempo } from './guardado.ts';
 
 /** Sin spoilers: ni nombres, ni venenos, ni lugares. El formato es fijo. */
-export const textoCompartir = (numero: number, tiempo: number): string =>
-  `Mano de Santo #${numero}: caso resuelto en ${formatoTiempo(tiempo)} 💀`;
+export const textoCompartir = (numero: number, tiempo: number, direccion: string): string =>
+  `Mano de Santo #${numero}: caso resuelto en ${formatoTiempo(tiempo)} 💀\n${direccion}`;
 
 async function copiar(texto: string): Promise<boolean> {
   try {
