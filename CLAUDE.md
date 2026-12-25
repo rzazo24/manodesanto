@@ -58,20 +58,29 @@ Estado actual: **fases 1 y 2 terminadas y en `main`. Pendiente de publicar en Ve
 - `npm run build`: comprueba tipos y genera `dist/`.
 - `npm test`: todos los tests.
 - `npm run tipos`: comprobación de tipos.
-- `npm run casos -- 2027-01-01 3`: imprime 3 casos en texto desde esa fecha, con solución y pasos.
+- `npm run casos:reales -- 2027-01-01 3`: lo mismo con la semilla real. Destripa el juego.
+- `npm run casos -- 2027-01-01 3`: imprime 3 casos de prueba en texto desde esa fecha, con solución y pasos.
+
+## Semilla secreta
+
+- El repo es público; los casos de verdad salen de `VITE_SEMILLA`, que vive en `.env.local` y en Vercel. **Nunca** se escribe en el repo, en un commit, en un test ni en una respuesta.
+- `SEMILLA_DE_PRUEBA` es pública y solo vale para tests y desarrollo. `tests/casos-fijados.txt` usa esa: no son los casos del juego.
+- Sin `VITE_SEMILLA` la compilación falla a propósito.
+- Tras publicar, la semilla no se puede cambiar ni perder: cambiarían todos los casos.
+- Límite conocido: sin backend, la semilla viaja dentro del JavaScript de la web.
 
 ## Cambios tras publicar
 
 - Un caso ya jugado no puede cambiar. Tocar textos, catálogos, orden de las listas o generador altera casos.
 - Tras publicar, cualquier cambio del generador o de los catálogos se aplica **solo a fechas futuras**: se conserva intacta la versión anterior y se elige versión según la fecha del caso.
-- `tests/casos-fijados.txt` guarda los 60 primeros días. Antes de publicar se puede regenerar si el cambio es intencionado; después, nunca.
+- `tests/casos-fijados.txt` guarda 60 días de la semilla de prueba, para detectar cambios del generador. Antes de publicar se puede regenerar si el cambio es intencionado; después, nunca.
 
 ## Tests obligatorios
 
 - El caso de referencia (Anselmo, Remedios, Casilda), con su solución y las reglas de dificultad.
 - El caso de Virtudes, Práxedes y Escolástica: solo como segundo test de solución única. Da dos ✓ directas, así que no vale como referencia de dificultad.
 - 1.000 fechas seguidas: solución única, resoluble sin hipótesis, sin pistas redundantes y reproducible.
-- Los casos de los primeros 60 días, fijados.
+- 60 días fijados con la semilla de prueba.
 - No se relaja un test para que pase: se arregla el generador.
 
 ## Textos

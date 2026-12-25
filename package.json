@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "tipos": "tsc",
-    "casos": "node scripts/casos.ts"
+    "casos": "node scripts/casos.ts",
+    "casos:reales": "node --env-file=.env.local scripts/casos.ts --reales"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

@@ -1,6 +1,6 @@
 import './estilos.css';
 import { FECHA_CASO_1, fechaMadrid, numeroDeCaso } from './logica/fecha.ts';
-import { generarCaso } from './logica/generador.ts';
+import { SEMILLA_DE_PRUEBA, generarCaso } from './logica/generador.ts';
 import { crearCompartir, textoCompartir } from './ui/compartir.ts';
 import { crearCuadricula } from './ui/cuadricula.ts';
 import { el } from './ui/dom.ts';
@@ -27,7 +27,8 @@ function almacen(): Storage | null {
   }
 }
 
-const caso = generarCaso(fechaDeHoy());
+// La compilación falla si falta la semilla (vite.config.ts); la de prueba es para desarrollo.
+const caso = generarCaso(fechaDeHoy(), import.meta.env.VITE_SEMILLA || SEMILLA_DE_PRUEBA);
 const guardado = new Guardado(almacen(), caso);
 const historial = new Historial(guardado.partida.tablero, guardado.partida.pasado);
 const crono = new Cronometro(guardado.partida.tiempo, () => performance.now());

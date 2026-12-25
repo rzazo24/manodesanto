@@ -3,17 +3,22 @@ import { SOSPECHOSOS, VENENOS } from '../src/logica/catalogo.ts';
 import { daMarcaDirecta, encadena, hayDirectaPartida, tandas } from '../src/logica/dificultad.ts';
 import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
 import { apertura, firma } from '../src/logica/firma.ts';
-import { generarCaso } from '../src/logica/generador.ts';
+import { SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
 import { resolver } from '../src/logica/solver.ts';
 import { ASIGNACIONES, contarSoluciones, cumple, soluciones } from '../src/logica/soluciones.ts';
 import { type Dato, type Hecho, esAlternativa } from '../src/logica/tipos.ts';
 
 const fechas = Array.from({ length: 1000 }, (_, i) => sumarDias(FECHA_CASO_1, i));
-const casos = fechas.map(generarCaso);
-/** Fechas de los casos que incumplen algo; lo correcto es que no haya ninguna. */
-const fallan = (malo: (c: (typeof casos)[number]) => boolean) => casos.filter(malo).map((c) => c.fecha);
 
-describe('1.000 fechas seguidas', () => {
+/** La semilla real solo se comprueba donde la hay: en local, con .env.local. */
+const semillas: [string, string][] = [['de prueba', SEMILLA_DE_PRUEBA]];
+if (import.meta.env.VITE_SEMILLA) semillas.push(['real', import.meta.env.VITE_SEMILLA]);
+
+describe.each(semillas)('1.000 fechas seguidas, semilla %s', (_, semilla) => {
+  const casos = fechas.map((f) => generarCaso(f, semilla));
+  /** Fechas de los casos que incumplen algo; lo correcto es que no haya ninguna. */
+  const fallan = (malo: (c: (typeof casos)[number]) => boolean) => casos.filter(malo).map((c) => c.fecha);
+
   it('solución única, y es la del caso', () => {
     expect(fallan((c) => {
       const s = soluciones(c.pistas.flatMap((p) => p.datos));
@@ -103,7 +108,7 @@ describe('1.000 fechas seguidas', () => {
   });
 
   it('la misma fecha da siempre el mismo caso', () => {
-    expect([...fechas].reverse().map(generarCaso).reverse()).toEqual(casos);
+    expect([...fechas].reverse().map((f) => generarCaso(f, semilla)).reverse()).toEqual(casos);
   });
 });
 

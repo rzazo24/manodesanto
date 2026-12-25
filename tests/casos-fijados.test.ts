@@ -1,5 +1,5 @@
 /**
- * Los casos de los primeros 60 días, tal como los ve el jugador (fichas,
+ * 60 casos hechos con la semilla de prueba (no son los del juego), tal como los ve el jugador (fichas,
  * pistas, solución y explicación), guardados en casos-fijados.txt.
  *
  * Si falla, algo ha cambiado casos ya fijados. Antes de publicar se puede
@@ -10,7 +10,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
-import { generarCaso } from '../src/logica/generador.ts';
+import { SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
 import { casoEnTexto } from '../src/logica/texto.ts';
 
 const fijados = readFileSync(new URL('./casos-fijados.txt', import.meta.url), 'utf8')
@@ -21,6 +21,6 @@ describe('casos fijados', () => {
   it('están los 60', () => expect(fijados).toHaveLength(60));
 
   it.each(fijados.map((texto, i) => [sumarDias(FECHA_CASO_1, i), texto] as const))('%s no ha cambiado', (fecha, texto) => {
-    expect(casoEnTexto(generarCaso(fecha))).toBe(texto);
+    expect(casoEnTexto(generarCaso(fecha, SEMILLA_DE_PRUEBA))).toBe(texto);
   });
 });

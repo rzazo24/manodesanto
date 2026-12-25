@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
-import { generarCaso } from '../src/logica/generador.ts';
+import { SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
 import {
   type Almacen, type Racha, CLAVE, Cronometro, Guardado, anotar, formatoTiempo, rachaVigente,
 } from '../src/ui/guardado.ts';
 
-const caso = (n: number) => generarCaso(sumarDias(FECHA_CASO_1, n - 1));
+const caso = (n: number) => generarCaso(sumarDias(FECHA_CASO_1, n - 1), SEMILLA_DE_PRUEBA);
 
 function memoria(inicial?: string): Almacen & { datos: Map<string, string> } {
   const datos = new Map(inicial === undefined ? [] : [[CLAVE, inicial]]);

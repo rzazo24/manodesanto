@@ -23,7 +23,11 @@ export interface Caso extends Reparto {
   pasos: Paso[];
 }
 
-const VERSION = 'mano-de-santo/1';
+/**
+ * Semilla pública, solo para tests y desarrollo. Los casos de verdad salen de
+ * otra que no está en el repo (VITE_SEMILLA): con esta no se pueden adivinar.
+ */
+export const SEMILLA_DE_PRUEBA = 'mano-de-santo/1';
 const MAX_INTENTOS = 20_000;
 const TIPOS: readonly TipoPista[] = ['afirmacion', 'negacion', 'negacion', 'doble', 'rasgo', 'terna', 'alternativa'];
 
@@ -35,10 +39,10 @@ const SOLO_UNA: readonly TipoPista[] = ['terna', 'alternativa'];
  * el caso anterior, y nunca coincide con la de la víspera. Como la firma
  * incluye la apertura, tampoco la firma se repite en días consecutivos.
  */
-export function aperturaDelDia(numero: number): Apertura {
+export function aperturaDelDia(numero: number, semilla: string): Apertura {
   const n = APERTURAS.length;
   const bloque = Math.floor((numero - 1) / n);
-  const orden = (b: number) => new Azar(`${VERSION}/aperturas/${b}`).barajar(APERTURAS);
+  const orden = (b: number) => new Azar(`${semilla}/aperturas/${b}`).barajar(APERTURAS);
   const hoy = orden(bloque);
   // El cambio solo toca los dos primeros, así que el último de cada bloque es fijo.
   if (hoy[0] === orden(bloque - 1).at(-1)) [hoy[0], hoy[1]] = [hoy[1]!, hoy[0]!];
@@ -85,9 +89,9 @@ function proponerPistas(
 }
 
 /** El caso del día. La fecha es la de Madrid, como AAAA-MM-DD. */
-export function generarCaso(fecha: string): Caso {
+export function generarCaso(fecha: string, semilla: string): Caso {
   const numero = numeroDeCaso(fecha);
-  const azar = new Azar(`${VERSION}/${fecha}`);
+  const azar = new Azar(`${semilla}/${fecha}`);
 
   const reparto: Reparto = {
     sospechosos: azar.barajar(SOSPECHOSOS).slice(0, 3),
@@ -102,7 +106,7 @@ export function generarCaso(fecha: string): Caso {
 
   const tipoForense = numero % 2 === 0 ? 'lugar' : 'sintomas';
   const revela = miembros(tipoForense === 'lugar' ? LUGAR : VENENO).find((e) => solucion[e] === culpable)!;
-  const aperturaDeHoy = aperturaDelDia(numero);
+  const aperturaDeHoy = aperturaDelDia(numero, semilla);
   // Una afirmación siempre abre con ✓ directa: si hoy no toca, ni se propone.
   const tipos = aperturaDeHoy.startsWith('directa') ? TIPOS : TIPOS.filter((t) => t !== 'afirmacion');
   const posibles = Object.fromEntries(
