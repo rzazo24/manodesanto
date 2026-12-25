@@ -45,7 +45,7 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - Tres casos fijos en `src/logica/ensayos.ts`, «Ensayo 1, 2 y 3» (en inglés, «Practice case»). No salen del generador ni de la semilla: su solución es pública.
 - Cumplen las reglas de dificultad, pero con 3 o 4 tandas. Tienen víctima propia, fuera de las 60, y ninguno puede coincidir con un caso diario. Lo vigilan `tests/ensayos.test.ts` y `tests/mil-fechas.test.ts`.
 - Usan la misma pantalla que el caso del día: `src/ui/mesa.ts`. Sin número de caso ni racha, y cada uno guarda su progreso en su propia clave: nunca tocan la partida del día.
-- Antes del estreno, en el cartel manda el tutorial, con «Ya sé jugar: probar un ensayo» de segundo; una vez terminado, manda «Jugar un ensayo» y el tutorial va de segundo. Desde el estreno están en «Cómo se juega», y en «Aprender a jugar» de la portada salvo la primera vez, que va directo al tutorial.
+- Antes del estreno, en el cartel manda el tutorial, con «Ya sé jugar: ir a los ensayos» de segundo; una vez terminado, manda «Jugar un ensayo» y el tutorial va de segundo. Desde el estreno están en «Cómo se juega», y en «Aprender a jugar» de la portada salvo la primera vez, que va directo al tutorial.
 - Se comparten con este formato, sin fallos: `Mano de Santo, ensayo 1: resuelto en 3:40 💀` y `Mano de Santo, practice case 1: solved in 3:40 💀`.
 
 ## Variedad

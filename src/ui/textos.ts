@@ -47,7 +47,7 @@ const ES = {
     queSon: 'Tres casos fáciles para coger el pulso. No cuentan para la racha.',
     conTutorial: 'Primero, el tutorial. Después, tres casos fáciles para coger el pulso, que no cuentan para la racha.',
     jugar: 'Jugar un ensayo',
-    yaSabe: 'Ya sé jugar: probar un ensayo',
+    yaSabe: 'Ya sé jugar: ir a los ensayos',
     nombre: (n: number) => `Ensayo ${n}`,
     aMedias: 'a medias',
     resuelto: (tiempo: string) => `resuelto en ${tiempo}`,

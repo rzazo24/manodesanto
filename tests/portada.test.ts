@@ -58,7 +58,7 @@ describe('botones del cartel de espera', () => {
   const rotulos = (aprendido: boolean, idioma: 'es' | 'en') => botonesDeEspera(aprendido, TEXTOS[idioma]).map((b) => [b.que, b.rotulo]);
 
   it('sin el tutorial hecho, manda el tutorial, pero se puede ir a los ensayos', () => {
-    expect(rotulos(false, 'es')).toEqual([['tutorial', 'Aprender a jugar (2 minutos)'], ['ensayos', 'Ya sé jugar: probar un ensayo']]);
+    expect(rotulos(false, 'es')).toEqual([['tutorial', 'Aprender a jugar (2 minutos)'], ['ensayos', 'Ya sé jugar: ir a los ensayos']]);
     expect(rotulos(false, 'en')).toEqual([['tutorial', 'Learn to play (2 minutes)'], ['ensayos', 'I know how to play: try a practice case']]);
   });
 
