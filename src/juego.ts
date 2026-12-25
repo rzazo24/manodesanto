@@ -11,6 +11,7 @@ import { crearCambioDeIdioma, direccion, enSuIdioma, t } from './ui/idioma.ts';
 import { crearInstalar } from './ui/instalar.ts';
 import { crearAcusacion, crearFichas, crearMarcas, crearPistas } from './ui/paneles.ts';
 import { Historial } from './ui/partida.ts';
+import { botones } from './ui/portada.ts';
 import { crearTutorial } from './ui/tutorial.ts';
 
 function almacen(): Storage | null {
@@ -135,12 +136,19 @@ function montar(): void {
   });
 
   const estado = el('p', { class: 'estado' });
-  const entrar = el('button', { type: 'button', class: 'principal', click: () => irA(mesa) });
+  const entrar = el('button', { type: 'button', click: () => irA(mesa) });
+  const ensenar = el('button', { type: 'button', click: () => aprender(portada) });
 
   function pintarPortada(): void {
-    const { fin, tiempo, tablero, tachadas } = guardado.partida;
-    const empezado = tiempo > 0 || fallos() > 0 || tachadas.length > 0 || Object.keys(tablero).length > 0;
-    entrar.textContent = fin ? textos.portada.repasar : empezado ? textos.portada.seguir : textos.portada.abrir;
+    const { fin, tiempo } = guardado.partida;
+    const rotulos = botones(guardado, textos);
+    entrar.textContent = rotulos.entrar;
+    ensenar.textContent = rotulos.aprender;
+    const [primero, segundo] = rotulos.nuevo ? [ensenar, entrar] : [entrar, ensenar];
+    primero.className = 'principal';
+    segundo.className = 'discreto';
+    estado.after(primero, segundo);
+    portada.classList.toggle('primera-vez', rotulos.nuevo);
     estado.textContent = [
       fin === 'resuelto' && `${mayuscula(resumen(tiempo, fallos()))}.`,
       fin === 'rendido' && textos.portada.sinResolver,
@@ -160,8 +168,7 @@ function montar(): void {
     el('section', { class: 'esquela' },
       el('p', {}, textos.portada.haFallecido, el('b', {}, caso.victima.nombre), '. ', caso.victima.esquela),
       ...textos.portada.reglas.map((r) => el('p', { class: 'reglas' }, r))),
-    estado, entrar,
-    el('button', { type: 'button', class: 'discreto', click: () => aprender(portada) }, textos.aprender),
+    estado,
     crearInstalar(),
   );
 
@@ -169,6 +176,7 @@ function montar(): void {
     if (!mesa.hidden) recordarSitio();
     for (const p of [portada, mesa]) p.hidden = p !== pantalla;
     if (pantalla !== mesa) return pintarPortada();
+    guardado.iniciar();
     contarTiempo();
     const vista = mesa.dataset.vista ?? (guardado.partida.fin ? 'acusar' : 'pistas');
     // Los paneles se ocultan antes de abrir para no pisar el sitio recordado.
@@ -177,12 +185,18 @@ function montar(): void {
     paneles.find((p) => p.id === vista)!.pestana.focus({ preventScroll: true });
   }
 
-  /** Abre el tutorial y, al salir, vuelve a donde se estaba con todo como estaba. */
+  /** Abre el tutorial y, al salir, vuelve a donde se estaba con todo como estaba. Desde la portada, al terminar ofrece el caso. */
   function aprender(desde: HTMLElement): void {
     if (!mesa.hidden) recordarSitio();
-    const tutorial = crearTutorial(() => {
+    const volver = (pantalla: HTMLElement) => () => {
       tutorial.remove();
-      irA(desde);
+      irA(pantalla);
+    };
+    const tutorial = crearTutorial({
+      salir: volver(desde),
+      alTerminar: () => guardado.iniciar(),
+      // Desde el propio caso basta con volver a él.
+      despues: desde === portada ? { rotulo: botones(guardado, textos).trasTutorial, abrir: volver(mesa) } : undefined,
     });
     portada.hidden = mesa.hidden = true;
     contarTiempo();

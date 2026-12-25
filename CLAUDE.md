@@ -112,6 +112,8 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - Pensada primero para móvil: casillas de 44 px como mínimo y sin scroll horizontal (probado desde 320 px).
 - Estética de botica de 1890: etiquetas de frasco y papel viejo, siempre legible.
 - Tutorial opcional con el caso de doña Remedios. Cada paso tiene que deducirse de las pistas ya leídas; lo vigila `tests/tutorial.test.ts`.
+- La primera vez (ni tutorial terminado ni caso abierto), en la portada del caso manda «Aprender a jugar (2 minutos)» y «Ya sé jugar: abrir el caso» va de segundo. Después, la portada normal. El dato es `iniciado`, en `localStorage` junto a la partida. Los rótulos se deciden en `src/ui/portada.ts`.
+- Al terminar el tutorial desde la portada, el botón principal lleva al caso; antes del estreno se vuelve al cartel, y también cuenta como terminado. Salir a medias no cuenta.
 - Al poner un ✓ se tacha solo el resto de su fila y su columna.
 - Cuadrícula con casillas vacía / ✗ / ✓ y pistas tachables.
 - Ficha con los síntomas de cada veneno, y los rasgos de sospechosos y lugares que usan las pistas.

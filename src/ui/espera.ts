@@ -2,6 +2,7 @@
 import { FECHA_CASO_1 } from '../logica/fecha.ts';
 import { crearCompartir } from './compartir.ts';
 import { el } from './dom.ts';
+import { almacenLocal, marcarIniciado } from './guardado.ts';
 import { abierto, diasParaAbrir, fechaDeHoy } from './hoy.ts';
 import { crearCambioDeIdioma, direccion, t } from './idioma.ts';
 import { crearInstalar } from './instalar.ts';
@@ -40,10 +41,13 @@ export function mostrarEspera(raiz: Element): void {
   }
 
   function practicar(): void {
-    const tutorial = crearTutorial(() => {
-      tutorial.remove();
-      cartel.hidden = false;
-      alDia();
+    const tutorial = crearTutorial({
+      salir: () => {
+        tutorial.remove();
+        cartel.hidden = false;
+        alDia();
+      },
+      alTerminar: () => marcarIniciado(almacenLocal()),
     });
     cartel.hidden = true;
     raiz.append(tutorial);

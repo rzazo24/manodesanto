@@ -7,8 +7,17 @@ import { el } from './dom.ts';
 import { idioma, t } from './idioma.ts';
 import { CULPABLE, PASOS, REPARTO, SOLUCION, VENENO_CULPABLE, cumplido } from './tutorial-pasos.ts';
 
-/** Tutorial guiado sobre la cuadrícula de verdad. `salir` lo cierra en cualquier momento. */
-export function crearTutorial(salir: () => void): HTMLElement {
+interface Opciones {
+  /** Lo cierra en cualquier momento. */
+  salir: () => void;
+  /** Al llegar a la última pantalla, antes de salir. */
+  alTerminar: () => void;
+  /** Botón principal de la última pantalla. Si no hay, es «Terminar» y sale. */
+  despues?: { rotulo: string; abrir: () => void } | undefined;
+}
+
+/** Tutorial guiado sobre la cuadrícula de verdad. */
+export function crearTutorial({ salir, alTerminar, despues }: Opciones): HTMLElement {
   const textos = t().tutorial;
   const reparto = idioma() === 'en' ? traducirReparto(REPARTO) : REPARTO;
   const total = PASOS.length + 1;
@@ -105,7 +114,9 @@ export function crearTutorial(salir: () => void): HTMLElement {
       el('ul', { class: 'consejos' },
         ...textos.consejos.map(([titulo, texto]) => el('li', {}, el('b', {}, titulo), texto))),
     );
-    seguir.replaceWith(el('button', { type: 'button', class: 'principal', click: salir }, textos.terminar));
+    seguir.replaceWith(el('button', { type: 'button', class: 'principal', click: despues?.abrir ?? salir }, despues?.rotulo ?? textos.terminar));
+    dejarlo.hidden = !despues;
+    alTerminar();
     panel.scrollTop = 0;
     titulo.focus({ preventScroll: true });
   }

@@ -61,6 +61,20 @@ export function guardarIdioma(almacen: Almacen | null, idioma: Idioma): void {
   } catch { /* Vale para esta visita y no se recuerda. */ }
 }
 
+/**
+ * Apunta que ya ha terminado el tutorial o abierto un caso, junto a la partida y
+ * sin tocarla. No necesita caso: antes del estreno también se puede aprender.
+ */
+export function marcarIniciado(almacen: Almacen | null): void {
+  try {
+    let x: unknown = null;
+    try {
+      x = JSON.parse(almacen?.getItem(CLAVE) ?? 'null');
+    } catch { /* Ilegible: no hay nada que conservar. */ }
+    almacen?.setItem(CLAVE, JSON.stringify({ version: 1, ...(esObjeto(x) ? x : {}), iniciado: true }));
+  } catch { /* Vale para esta visita y no se recuerda. */ }
+}
+
 const SIN_RACHA: Racha = { actual: 0, mejor: 0, ultimo: 0 };
 
 export const huellaDe = (c: Pick<Caso, 'pistas' | 'forense'>): string =>
@@ -126,6 +140,8 @@ function leerRacha(x: unknown): Racha {
 export class Guardado {
   partida: Partida;
   racha: Racha;
+  /** Ya ha terminado el tutorial o abierto algún caso, hoy u otro día. */
+  iniciado: boolean;
   /** false si el navegador no deja guardar; se juega igual, sin recuerdo. */
   funciona = true;
   private readonly almacen: Almacen | null;
@@ -133,26 +149,29 @@ export class Guardado {
   constructor(almacen: Almacen | null, caso: Pick<Caso, 'numero' | 'pistas' | 'forense'>) {
     this.almacen = almacen;
     const huella = huellaDe(caso);
-    const { partida, racha } = this.leer();
+    const { partida, racha, iniciado } = this.leer();
     this.racha = racha;
+    this.iniciado = iniciado;
     this.partida = partida?.numero === caso.numero && partida.huella === huella
       ? partida
       : { numero: caso.numero, huella, tablero: {}, pasado: [], tachadas: [], fallidas: [], tiempo: 0, fin: null };
     this.funciona = this.escribir();
   }
 
-  private leer(): { partida: Partida | null; racha: Racha } {
+  private leer(): { partida: Partida | null; racha: Racha; iniciado: boolean } {
     try {
       const x: unknown = JSON.parse(this.almacen?.getItem(CLAVE) ?? 'null');
-      if (esObjeto(x)) return { partida: leerPartida(x.partida), racha: leerRacha(x.racha) };
+      if (esObjeto(x)) return { partida: leerPartida(x.partida), racha: leerRacha(x.racha), iniciado: x.iniciado === true };
     } catch { /* Ilegible: se empieza de cero. */ }
-    return { partida: null, racha: this.racha ?? SIN_RACHA };
+    return { partida: null, racha: this.racha ?? SIN_RACHA, iniciado: false };
   }
 
   private escribir(): boolean {
     if (!this.almacen) return false;
+    // Otra pestaña puede haberlo apuntado mientras tanto.
+    this.iniciado ||= this.leer().iniciado;
     try {
-      this.almacen.setItem(CLAVE, JSON.stringify({ version: 1, partida: this.partida, racha: this.racha }));
+      this.almacen.setItem(CLAVE, JSON.stringify({ version: 1, partida: this.partida, racha: this.racha, iniciado: this.iniciado }));
       return true;
     } catch {
       return false;
@@ -179,6 +198,12 @@ export class Guardado {
     if (this.partida.fallidas.includes(nueva)) return false;
     this.guardar({ fallidas: [...this.partida.fallidas, nueva], tiempo });
     return true;
+  }
+
+  iniciar(): void {
+    if (this.iniciado) return;
+    this.iniciado = true;
+    marcarIniciado(this.almacen);
   }
 
   cerrar(fin: Fin): void {
