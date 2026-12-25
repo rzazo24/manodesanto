@@ -1,0 +1,90 @@
+/** Versión en texto del caso y de su explicación. */
+import type { Caso } from './generador.ts';
+import { type Reparto, mayuscula, nombreDe } from './pistas.ts';
+import type { Paso } from './solver.ts';
+import { type Hecho, LUGAR, SOSPECHOSO, VENENO, categoriaDe, miembros } from './tipos.ts';
+
+function enOrden({ a, b, valor }: Hecho): Hecho {
+  return a < b ? { a, b, valor } : { a: b, b: a, valor };
+}
+
+export function describirHecho(r: Reparto, hecho: Hecho): string {
+  const { a, b, valor } = enOrden(hecho);
+  const no = valor ? '' : 'no ';
+  const verbo = categoriaDe(b) === VENENO ? 'llevaba' : 'estaba en';
+  return `${nombreDe(r, a)} ${no}${verbo} ${nombreDe(r, b)}`;
+}
+
+const clave = (h: Hecho): string => `${Math.min(h.a, h.b)}-${Math.max(h.a, h.b)}`;
+
+/** Se queda solo con los pasos que hacen falta para situar a los tres sospechosos. */
+function pasosNecesarios(pasos: readonly Paso[]): Paso[] {
+  const porClave = new Map(pasos.map((p) => [clave(p.hecho), p]));
+  const necesarios = new Set<Paso>();
+  const seguir = (p: Paso | undefined): void => {
+    if (!p || necesarios.has(p)) return;
+    necesarios.add(p);
+    for (const h of p.porque) seguir(porClave.get(clave(h)));
+  };
+  for (const p of pasos) {
+    if (p.hecho.valor && miembros(SOSPECHOSO).includes(enOrden(p.hecho).a)) seguir(p);
+  }
+  return pasos.filter((p) => necesarios.has(p));
+}
+
+/**
+ * Explicación paso a paso, citando de qué pista sale cada dato. Las exclusiones
+ * no se cuentan aparte: son tachar el resto de la línea al poner un ✓.
+ */
+export function explicar(r: Reparto, pasos: readonly Paso[]): string[] {
+  const porClave = new Map(pasos.map((p) => [clave(p.hecho), p]));
+  const cita = (h: Hecho): string => {
+    const origen = porClave.get(clave(h));
+    return origen?.pista === undefined ? '' : ` (pista ${origen.pista + 1})`;
+  };
+  return pasosNecesarios(pasos).flatMap((p) => {
+    if (p.regla === 'exclusion') return [];
+    if (p.regla === 'pista') {
+      return p.hecho.valor ? [`✓ ${mayuscula(describirHecho(r, p.hecho))}${cita(p.hecho)}.`] : [];
+    }
+    const conclusion = `${p.hecho.valor ? '✓' : '✗'} ${mayuscula(describirHecho(r, p.hecho))}`;
+    if (p.regla === 'cruce') {
+      return [`${conclusion}, porque ${p.porque.map((h) => describirHecho(r, h) + cita(h)).join(' y ')}.`];
+    }
+    const [x, y] = p.porque.map((h) => nombreDe(r, h.b) + cita(h));
+    return [`${conclusion}: descartados ${x} y ${y}, no queda otra opción.`];
+  });
+}
+
+export function solucionEnTexto(c: Caso): string[] {
+  return miembros(SOSPECHOSO).map((s) => {
+    const suyo = (cat: 1 | 2) => nombreDe(c, miembros(cat).find((e) => c.solucion[e] === s)!);
+    return `${mayuscula(nombreDe(c, s))}: ${suyo(VENENO)}, ${suyo(LUGAR)}${s === c.culpable ? '  ← CULPABLE' : ''}`;
+  });
+}
+
+export function casoEnTexto(c: Caso): string {
+  const rasgos = (lista: (string | false)[]) => lista.filter(Boolean).join(', ');
+  return [
+    `MANO DE SANTO #${c.numero} (${c.fecha})`,
+    `Víctima: ${c.victima.nombre}. ${c.victima.esquela}`,
+    '',
+    'SOSPECHOSOS',
+    ...c.sospechosos.map((s) =>
+      `- ${mayuscula(s.nombre)} [${rasgos([s.anteojos && 'anteojos', s.luto && 'luto', s.zurdera ? 'mano zurda' : 'mano diestra'])}]. ${s.ficha}`),
+    'VENENOS',
+    ...c.venenos.map((v) => `- ${mayuscula(v.nombre)} [${v.enPolvo ? 'polvo' : 'líquido'}]: ${v.sintomas.join(', ')}. ${v.ficha}`),
+    'LUGARES',
+    ...c.lugares.map((l) => `- ${mayuscula(l.nombre)} [${l.luzNatural ? 'con' : 'sin'} luz natural]. ${l.ficha}`),
+    '',
+    'PISTAS',
+    ...c.pistas.map((p, i) => `${i + 1}. ${p.texto}`),
+    `${c.pistas.length + 1}. Forense: ${c.forense.texto}`,
+    '',
+    'SOLUCIÓN',
+    ...solucionEnTexto(c).map((s) => `- ${s}`),
+    '',
+    'CÓMO SE DEDUCE',
+    ...explicar(c, c.pasos).map((s) => `- ${s}`),
+  ].join('\n');
+}
