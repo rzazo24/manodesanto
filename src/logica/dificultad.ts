@@ -1,6 +1,6 @@
 import { ordenDeDeduccion } from './firma.ts';
 import { resolver } from './solver.ts';
-import { contarSoluciones, soluciones } from './soluciones.ts';
+import { compatibles, contarSoluciones, cruzar, cuantas, posiblesDuenos } from './soluciones.ts';
 import { type Entidad, type Pista, LUGAR, SOSPECHOSO, VENENO, categoriaDe, esAlternativa, miembros } from './tipos.ts';
 
 export const PISTAS_LOGICAS = 4;
@@ -18,8 +18,8 @@ export const daMarcaDirecta = (p: ConDatos): boolean =>
 
 /** ¿Sobra algún dato, aunque sea media pista? */
 export function hayRedundancia(pistas: readonly ConDatos[]): boolean {
-  const datos = datosDe(pistas);
-  return datos.some((_, i) => contarSoluciones(datos.filter((_, j) => j !== i)) === 1);
+  const datos = datosDe(pistas).map((d) => compatibles([d]));
+  return datos.some((_, i) => cuantas(datos.reduce((quedan, d, j) => (j === i ? quedan : cruzar(quedan, d)), compatibles([]))) === 1);
 }
 
 /**
@@ -39,18 +39,46 @@ export function encadena(pistas: readonly ConDatos[]): boolean {
  * fuerza bruta: cuenta aunque el jugador no viera la deducción.
  */
 export function culpablePronto(pistas: readonly ConDatos[], revela: Entidad): boolean {
-  return pistas.some((p, i) => pistas.slice(i + 1).some((q) =>
-    new Set(soluciones(datosDe([p, q])).map((x) => x[revela])).size === 1));
+  const cada = pistas.map((p) => compatibles(p.datos));
+  return cada.some((p, i) => cada.slice(i + 1).some((q) => posiblesDuenos(cruzar(p, q), revela) === 1));
+}
+
+export interface Descarte {
+  /** Cada entidad con cada categoría es una fila. */
+  fila: number;
+  que: Entidad;
 }
 
 /**
+ * Lo que una pista descarta a la vista: «X no estuvo en A», y las dos mitades de
+ * «X no estuvo en A ni llevaba B». Cada descarte se apunta en la fila de su
+ * dueño (persona antes que veneno, veneno antes que lugar) y en la de aquel de
+ * quien habla la pista. «Tres personas distintas» y «una de dos» no cuentan:
+ * ahí el descarte hay que deducirlo.
+ */
+export function descartesALaVista({ datos }: ConDatos): Descarte[] {
+  if (datos.length > 2) return [];
+  return datos.flatMap((d) => {
+    if (esAlternativa(d) || d.valor) return [];
+    const [dueno, que] = d.a < d.b ? [d.a, d.b] : [d.b, d.a];
+    return [
+      { fila: dueno * 3 + categoriaDe(que), que },
+      { fila: d.a * 3 + categoriaDe(d.b), que: d.b },
+    ];
+  });
+}
+
+/** Entre las dos pistas dejan una sola opción en alguna fila. */
+export const partenUnaDirecta = (unos: readonly Descarte[], otros: readonly Descarte[]): boolean =>
+  unos.some((x) => otros.some((y) => x.fila === y.fila && x.que !== y.que));
+
+/**
  * «X no estuvo en A» más «X no estuvo en B» es una ✓ directa partida en dos
- * pistas: cuenta como trampa.
+ * pistas: cuenta como trampa, también si una de ellas, o las dos, son dobles.
  */
 export function hayDirectaPartida(pistas: readonly ConDatos[]): boolean {
-  const lineas = pistas.flatMap(({ datos: [d, ...resto] }) =>
-    (d && resto.length === 0 && !esAlternativa(d) && !d.valor ? [`${d.a}-${categoriaDe(d.b)}`] : []));
-  return new Set(lineas).size < lineas.length;
+  const descartes = pistas.map(descartesALaVista);
+  return descartes.some((unos, i) => descartes.slice(i + 1).some((otros) => partenUnaDirecta(unos, otros)));
 }
 
 /** Tandas de deducción, sin contar lo que dicen las pistas. */

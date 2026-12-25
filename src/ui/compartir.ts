@@ -1,9 +1,15 @@
 import { el } from './dom.ts';
 import { formatoTiempo } from './guardado.ts';
 
+/** Cada acusación fallida cuenta como un inocente acusado. */
+export function resumen(tiempo: number, fallos: number): string {
+  const como = fallos === 0 ? 'a la primera' : `con ${fallos} ${fallos === 1 ? 'inocente acusado' : 'inocentes acusados'}`;
+  return `resuelto en ${formatoTiempo(tiempo)}, ${como}`;
+}
+
 /** Sin spoilers: ni nombres, ni venenos, ni lugares. El formato es fijo. */
-export const textoCompartir = (numero: number, tiempo: number, direccion: string): string =>
-  `Mano de Santo #${numero}: caso resuelto en ${formatoTiempo(tiempo)} 💀\n${direccion}`;
+export const textoCompartir = (numero: number, tiempo: number, fallos: number, direccion: string): string =>
+  `Mano de Santo #${numero}: ${resumen(tiempo, fallos)} 💀\n${direccion}`;
 
 async function copiar(texto: string): Promise<boolean> {
   try {

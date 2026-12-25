@@ -8,7 +8,7 @@ Ambientación: una botica de Madrid en 1890, con humor negro.
 1. **Fase 1: solo lógica, sin interfaz.** Termina enseñando 3 casos en texto. Ahí se para.
 2. **Fase 2: interfaz.** No se empieza, ni se adelanta código suyo, hasta que el usuario apruebe la fase 1 de forma explícita.
 
-Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.vercel.app desde el 25 de diciembre de 2026.** Cada subida a `main` se publica sola: valen ya las reglas de «Cambios tras publicar». Actualiza esta línea al cambiar de fase.
+Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.vercel.app desde el 25 de diciembre de 2026.** Cada subida a `main` se publica sola. El juego se estrena el 1 de enero de 2027: hasta entonces no se ha jugado ningún caso y los casos aún pueden cambiar, si el usuario lo pide. Actualiza esta línea al cambiar de fase.
 
 ## Stack
 
@@ -33,7 +33,7 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - Como máximo una pista que dé una ✓ directa: la que, aplicada sola a una cuadrícula vacía, ya coloca un ✓.
 - Se resuelve encadenando deducciones, sin probar hipótesis. Encadenar es cruzar cuadrículas: si dos de las tres se completan por separado, el caso se descarta.
 - Ningún subconjunto de 2 pistas lógicas más la forense puede determinar al culpable. Se comprueba por fuerza bruta.
-- Tampoco vale una ✓ directa partida en dos pistas («X no estuvo en A» y «X no estuvo en B»).
+- Tampoco vale una ✓ directa partida en dos pistas («X no estuvo en A» y «X no estuvo en B»), tampoco si alguna es doble («X no estuvo en A ni llevaba C»). «Tres personas distintas» y «una de dos» no cuentan para esto.
 - Como mucho 5 tandas de deducción (una tanda es todo lo que se puede deducir a la vez).
 - Como mucho una pista «una de dos» y una de «tres personas distintas» por caso.
 - Ninguna pista redundante, ni entera ni a medias: al quitar cualquier dato de cualquier pista tiene que haber más de una solución.
@@ -71,11 +71,11 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - Tras publicar, la semilla no se puede cambiar ni perder: cambiarían todos los casos.
 - Límite conocido: sin backend, la semilla viaja dentro del JavaScript de la web.
 
-## Cambios tras publicar
+## Cambios tras el estreno (1 de enero de 2027)
 
 - Un caso ya jugado no puede cambiar. Tocar textos, catálogos, orden de las listas o generador altera casos.
-- Tras publicar, cualquier cambio del generador o de los catálogos se aplica **solo a fechas futuras**: se conserva intacta la versión anterior y se elige versión según la fecha del caso.
-- `tests/casos-fijados.txt` guarda 60 días de la semilla de prueba, para detectar cambios del generador. Antes de publicar se puede regenerar si el cambio es intencionado; después, nunca.
+- Tras el estreno, cualquier cambio del generador o de los catálogos se aplica **solo a fechas futuras**: se conserva intacta la versión anterior y se elige versión según la fecha del caso.
+- `tests/casos-fijados.txt` guarda 60 días de la semilla de prueba, para detectar cambios del generador. Antes del estreno se puede regenerar si el cambio es intencionado; después, nunca.
 
 ## Tests obligatorios
 
@@ -106,4 +106,6 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - El tiempo solo cuenta con el caso abierto y a la vista.
 - Antes del 1 de enero de 2027 (hora de Madrid) solo se ve el cartel de «Abrimos el 1 de enero», con el tutorial. No se genera ningún caso. En desarrollo, `?dia=2027-01-01` abre el juego.
 - Botón de compartir sin spoilers, con este formato exacto y, en la línea siguiente, la dirección de la web:
-  `Mano de Santo #12: caso resuelto en 3:40 💀`
+  `Mano de Santo #1: resuelto en 3:40, a la primera 💀`
+  `Mano de Santo #1: resuelto en 3:40, con 2 inocentes acusados 💀` (uno por acusación fallida; en singular, «con 1 inocente acusado»)
+- En Acusar se ven los ✓ del jugador; en pantallas anchas, la cuadrícula entera.

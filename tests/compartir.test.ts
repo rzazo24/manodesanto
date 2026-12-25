@@ -5,12 +5,13 @@ import { textoCompartir } from '../src/ui/compartir.ts';
 const WEB = 'https://manodesanto.vercel.app';
 
 it('el mensaje tiene el formato exacto', () => {
-  expect(textoCompartir(12, 220_000, WEB)).toBe(`Mano de Santo #12: caso resuelto en 3:40 💀\n${WEB}`);
-  expect(textoCompartir(1, 9_400, WEB)).toBe(`Mano de Santo #1: caso resuelto en 0:09 💀\n${WEB}`);
+  expect(textoCompartir(1, 220_000, 0, WEB)).toBe(`Mano de Santo #1: resuelto en 3:40, a la primera 💀\n${WEB}`);
+  expect(textoCompartir(1, 220_000, 2, WEB)).toBe(`Mano de Santo #1: resuelto en 3:40, con 2 inocentes acusados 💀\n${WEB}`);
+  expect(textoCompartir(12, 9_400, 1, WEB)).toBe(`Mano de Santo #12: resuelto en 0:09, con 1 inocente acusado 💀\n${WEB}`);
 });
 
 it('no destripa nada', () => {
-  const texto = textoCompartir(12, 220_000, WEB).toLowerCase();
+  const texto = textoCompartir(12, 220_000, 3, WEB).toLowerCase();
   for (const { nombre } of [...SOSPECHOSOS, ...VENENOS, ...LUGARES, ...VICTIMAS]) {
     expect(texto).not.toContain(nombre.toLowerCase().replace(/^(el|la|don|doña|sor) /, ''));
   }

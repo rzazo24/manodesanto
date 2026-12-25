@@ -1,11 +1,14 @@
 import { Azar } from './azar.ts';
 import { type Victima, LUGARES, SOSPECHOSOS, VENENOS, VICTIMAS } from './catalogo.ts';
-import { PISTAS_LOGICAS, culpablePronto, defectos, hayDirectaPartida, hayRedundancia } from './dificultad.ts';
+import {
+  type Descarte, MAX_TANDAS, PISTAS_LOGICAS, culpablePronto, defectos, descartesALaVista, hayRedundancia, partenUnaDirecta,
+  tandas,
+} from './dificultad.ts';
 import { numeroDeCaso } from './fecha.ts';
 import { type Apertura, APERTURAS, apertura } from './firma.ts';
 import { type Reparto, pistaForense, pistasPosibles } from './pistas.ts';
 import { type Paso, resolver } from './solver.ts';
-import { type Compatibles, ASIGNACIONES, compatibles, cuantas } from './soluciones.ts';
+import { type Compatibles, ASIGNACIONES, compatibles, cruzar, cuantas } from './soluciones.ts';
 import {
   type Asignacion, type Entidad, type Pista, type PistaForense, type TipoPista,
   LUGAR, VENENO, miembros,
@@ -28,8 +31,10 @@ export interface Caso extends Reparto {
  * otra que no está en el repo (VITE_SEMILLA): con esta no se pueden adivinar.
  */
 export const SEMILLA_DE_PRUEBA = 'mano-de-santo/1';
-const MAX_INTENTOS = 20_000;
-const TIPOS: readonly TipoPista[] = ['afirmacion', 'negacion', 'negacion', 'doble', 'rasgo', 'terna', 'alternativa'];
+/** De sobra: en 10 años, el día más difícil no llega a la décima parte. */
+const MAX_INTENTOS = 200_000;
+/** Repetir un tipo lo hace más frecuente. Mezcla elegida midiendo la variedad de un año con varias semillas. */
+const TIPOS: readonly TipoPista[] = ['afirmacion', 'negacion', 'doble', 'rasgo', 'rasgo', 'terna', 'alternativa'];
 
 /** Tipos más enrevesados: como mucho una pista de cada por caso. */
 const SOLO_UNA: readonly TipoPista[] = ['terna', 'alternativa'];
@@ -49,14 +54,12 @@ export function aperturaDelDia(numero: number, semilla: string): Apertura {
   return hoy[numero - 1 - bloque * n]!;
 }
 
-/** Una pista con las asignaciones que admite, precalculadas. */
+/** Una pista con lo que hace falta para filtrar deprisa, precalculado. */
 interface Candidata {
   pista: Pista;
   compatibles: Compatibles;
+  descartes: Descarte[];
 }
-
-const cruzar = (x: Compatibles, y: Compatibles): Compatibles =>
-  ({ bajas: x.bajas & y.bajas, altas: x.altas & y.altas });
 
 /** Añade pistas que aporten algo hasta que la solución sea única y luego poda. */
 function proponerPistas(
@@ -66,22 +69,26 @@ function proponerPistas(
 ): Pista[] {
   let elegidas: Candidata[] = [];
   let quedan = compatibles([]);
-  for (let i = 0; i < 40 && cuantas(quedan) > 1; i++) {
+  let cuantasQuedan = cuantas(quedan);
+  for (let i = 0; i < 40 && cuantasQuedan > 1; i++) {
     const tipo = azar.elegir(tipos);
     if (posibles[tipo].length === 0) continue;
     if (SOLO_UNA.includes(tipo) && elegidas.some((c) => c.pista.tipo === tipo)) continue;
     const candidata = azar.elegir(posibles[tipo]);
     const conElla = cruzar(quedan, candidata.compatibles);
-    if (cuantas(conElla) < cuantas(quedan)) {
+    const cuantasConElla = cuantas(conElla);
+    if (cuantasConElla < cuantasQuedan && !elegidas.some((c) => partenUnaDirecta(c.descartes, candidata.descartes))) {
       elegidas.push(candidata);
       quedan = conElla;
+      cuantasQuedan = cuantasConElla;
     }
   }
   // Con cuatro o menos no se poda: si alguna sobra, el caso se descarta entero.
   if (elegidas.length > PISTAS_LOGICAS) {
     for (const c of azar.barajar(elegidas)) {
-      const sinElla = elegidas.filter((x) => x !== c);
-      if (cuantas(sinElla.map((x) => x.compatibles).reduce(cruzar)) === 1) elegidas = sinElla;
+      let sinElla = compatibles([]);
+      for (const x of elegidas) if (x !== c) sinElla = cruzar(sinElla, x.compatibles);
+      if (cuantas(sinElla) === 1) elegidas = elegidas.filter((x) => x !== c);
     }
     elegidas = azar.barajar(elegidas);
   }
@@ -111,14 +118,14 @@ export function generarCaso(fecha: string, semilla: string): Caso {
   const tipos = aperturaDeHoy.startsWith('directa') ? TIPOS : TIPOS.filter((t) => t !== 'afirmacion');
   const posibles = Object.fromEntries(
     Object.entries(pistasPosibles(reparto, solucion)).map(([tipo, pistas]) =>
-      [tipo, pistas.map((pista) => ({ pista, compatibles: compatibles(pista.datos) }))]),
+      [tipo, pistas.map((pista) => ({ pista, compatibles: compatibles(pista.datos), descartes: descartesALaVista(pista) }))]),
   ) as Record<TipoPista, Candidata[]>;
 
   for (let i = 0; i < MAX_INTENTOS; i++) {
     const pistas = proponerPistas(azar, posibles, tipos);
     // Primero lo barato: casi todas las propuestas caen aquí.
-    if (pistas.length !== PISTAS_LOGICAS || hayDirectaPartida(pistas) || hayRedundancia(pistas) || culpablePronto(pistas, revela)) continue;
-    if (apertura(pistas) !== aperturaDeHoy) continue;
+    if (pistas.length !== PISTAS_LOGICAS || culpablePronto(pistas, revela) || hayRedundancia(pistas)) continue;
+    if (apertura(pistas) !== aperturaDeHoy || tandas(pistas) > MAX_TANDAS) continue;
     if (defectos(pistas, revela).length > 0) continue;
     return {
       ...reparto, fecha, numero, victima, pistas, solucion, culpable,

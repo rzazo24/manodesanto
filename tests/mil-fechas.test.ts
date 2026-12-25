@@ -6,7 +6,7 @@ import { apertura, firma } from '../src/logica/firma.ts';
 import { SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
 import { resolver } from '../src/logica/solver.ts';
 import { ASIGNACIONES, contarSoluciones, cumple, soluciones } from '../src/logica/soluciones.ts';
-import { type Dato, type Hecho, esAlternativa } from '../src/logica/tipos.ts';
+import { type Dato, type Hecho, type Pista, esAlternativa } from '../src/logica/tipos.ts';
 
 const fechas = Array.from({ length: 1000 }, (_, i) => sumarDias(FECHA_CASO_1, i));
 
@@ -47,6 +47,16 @@ describe.each(semillas)('1.000 fechas seguidas, semilla %s', (_, semilla) => {
       c.pistas.length !== 4 || c.pistas.filter(daMarcaDirecta).length > 1 || !encadena(c.pistas)
       || hayDirectaPartida(c.pistas),
     )).toEqual([]);
+  });
+
+  it('dos pistas nunca descartan, entre las dos, dos opciones de la misma persona', () => {
+    // Contado aparte de hayDirectaPartida: qué le tacha cada pista a cada cual.
+    const tacha = (p: Pista, quien: number, categoria: number) => (['negacion', 'doble', 'rasgo'].includes(p.tipo) ? p.datos : [])
+      .flatMap((d) => (esAlternativa(d) || d.valor ? [] : [[d.a, d.b], [d.b, d.a]]))
+      .filter(([x, y]) => x === quien && Math.floor(y! / 3) === categoria).map(([, y]) => y);
+    const filas = [0, 1, 2].flatMap((s) => [[s, 1], [s, 2]]).concat([3, 4, 5].map((v) => [v, 2])) as [number, number][];
+    expect(fallan((c) => filas.some(([quien, cat]) => c.pistas.some((p) => c.pistas.some((q) =>
+      p !== q && tacha(p, quien, cat).some((x) => tacha(q, quien, cat).some((y) => x !== y))))))).toEqual([]);
   });
 
   it('ningún caso pasa de 5 tandas de deducción', () => {

@@ -1,5 +1,5 @@
 /** Estado de la cuadrícula del jugador. Lógica pura, sin DOM. */
-import { type Entidad, categoriaDe, miembros } from '../logica/tipos.ts';
+import { type Categoria, type Entidad, LUGAR, SOSPECHOSO, VENENO, categoriaDe, miembros } from '../logica/tipos.ts';
 
 export type Marca = 'no' | 'si';
 /** Solo lo que ha puesto el jugador; las casillas vacías no aparecen. */
@@ -26,6 +26,20 @@ export function tocar(t: Tablero, a: Entidad, b: Entidad): Tablero {
   if (tachadaPor(t, a, b)) return actual ? resto : t;
   if (!actual) return { ...t, [k]: 'no' };
   return actual === 'no' ? { ...t, [k]: 'si' } : resto;
+}
+
+/**
+ * Los ✓ del jugador, uno por línea: cada sospechoso con su veneno y su lugar, y
+ * luego cada veneno con su lugar si eso no se lee ya en la línea de alguien.
+ * Es lo que ha marcado, sin deducir nada por él.
+ */
+export function vistos(t: Tablero): { de: Entidad; con: Entidad[] }[] {
+  const suyos = (a: Entidad, c: Categoria) => miembros(c).filter((b) => marcaEn(t, a, b) === 'si');
+  const personas = miembros(SOSPECHOSO).map((de) => ({ de, con: [...suyos(de, VENENO), ...suyos(de, LUGAR)] }));
+  const sueltos = miembros(VENENO).map((de) => ({
+    de, con: suyos(de, LUGAR).filter((l) => !personas.some(({ con }) => con.includes(de) && con.includes(l))),
+  }));
+  return [...personas, ...sueltos].filter(({ con }) => con.length > 0);
 }
 
 /** Tablero con deshacer. Borrar también se puede deshacer. */

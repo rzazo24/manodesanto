@@ -41,6 +41,7 @@ describe('caso de referencia: Anselmo, Remedios y Casilda', () => {
 
   it('cumple todas las reglas de dificultad', () => {
     expect(pistas.map(daMarcaDirecta)).toEqual([true, false, false, false]);
+    expect(hayDirectaPartida(pistas)).toBe(false);
     expect(encadena(pistas)).toBe(true);
     expect(tandas(pistas)).toBe(3);
     expect(culpablePronto(pistas, BELLADONA)).toBe(false);
@@ -82,6 +83,21 @@ describe('filtros', () => {
     expect(hayDirectaPartida([pista(no(3, 6)), pista(no(4, 6)), pista(no(0, 6))])).toBe(false);
   });
 
+  it('la detecta también en las pistas dobles, enteras o a medias', () => {
+    // El primer caso #1: «2 no estuvo en 7 ni llevaba 4» y «2 no estuvo en 8».
+    expect(hayDirectaPartida([pista(no(2, 7), no(2, 4)), pista(no(2, 8))])).toBe(true);
+    expect(hayDirectaPartida([pista(no(2, 7), no(2, 4)), pista(no(2, 8), no(2, 3))])).toBe(true);
+    // Contado desde el otro lado: «quien llevaba 3 no era 0 ni estuvo en 6» y «0 no llevaba 4».
+    expect(hayDirectaPartida([pista(no(3, 0), no(3, 6)), pista(no(0, 4))])).toBe(true);
+    // «Quien estaba en 6 no era 0 ni llevaba 3» y «quien estaba en 6 no era 1 ni llevaba 4».
+    expect(hayDirectaPartida([pista(no(6, 0), no(6, 3)), pista(no(6, 1), no(6, 4))])).toBe(true);
+    // Personas distintas, u otra cosa de la misma persona: no hay trampa.
+    expect(hayDirectaPartida([pista(no(2, 7), no(2, 4)), pista(no(1, 8))])).toBe(false);
+    expect(hayDirectaPartida([pista(no(2, 7), no(2, 4)), pista(no(1, 7), no(1, 3))])).toBe(false);
+    // Repetir el mismo descarte es redundancia, no una ✓ partida.
+    expect(hayDirectaPartida([pista(no(2, 7), no(2, 4)), pista(no(2, 7))])).toBe(false);
+  });
+
   it('detecta media pista redundante', () => {
     // 1 lleva 4 y 0 no lleva 3, luego «2 no lleva 4» sobra.
     expect(hayRedundancia([pista(si(0, 3)), pista(si(1, 4)), pista(si(0, 6)), pista(si(1, 7), no(2, 4))])).toBe(true);
@@ -101,7 +117,7 @@ describe('filtros', () => {
     // Caso #1 de la primera versión: 0 lleva 3 y 2 no lleva 4, luego 1 lleva 4.
     const pistas = [pista(no(2, 4)), pista(no(5, 8)), pista(no(0, 6), no(5, 6)), pista(si(0, 3))];
     expect(culpablePronto(pistas, 4)).toBe(true);
-    expect(defectos(pistas, 4)).toEqual(['el culpable sale con dos pistas']);
+    expect(defectos(pistas, 4)).toEqual(['✓ directa partida en dos pistas', 'el culpable sale con dos pistas']);
   });
 
   it('«una de dos»: el solver espera a saber una mitad para deducir la otra', () => {

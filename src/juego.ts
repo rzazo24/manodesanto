@@ -1,13 +1,14 @@
 /** El caso del día. Se carga solo a partir del estreno (ver main.ts). */
 import { numeroDeCaso } from './logica/fecha.ts';
 import { SEMILLA_DE_PRUEBA, generarCaso } from './logica/generador.ts';
-import { crearCompartir, textoCompartir } from './ui/compartir.ts';
+import { mayuscula } from './logica/pistas.ts';
+import { crearCompartir, resumen, textoCompartir } from './ui/compartir.ts';
 import { crearCuadricula } from './ui/cuadricula.ts';
 import { el } from './ui/dom.ts';
-import { CLAVE, Cronometro, Guardado, formatoTiempo, rachaVigente } from './ui/guardado.ts';
+import { CLAVE, Cronometro, Guardado, rachaVigente } from './ui/guardado.ts';
 import { fechaDeHoy, pruebas } from './ui/hoy.ts';
 import { crearInstalar } from './ui/instalar.ts';
-import { crearAcusacion, crearFichas, crearPistas } from './ui/paneles.ts';
+import { crearAcusacion, crearFichas, crearMarcas, crearPistas } from './ui/paneles.ts';
 import { Historial } from './ui/partida.ts';
 import { crearTutorial } from './ui/tutorial.ts';
 
@@ -30,7 +31,11 @@ const dias = (n: number): string => (n === 1 ? '1 día' : `${n} días`);
 const racha = (): number => rachaVigente(guardado.racha, caso.numero);
 const hayCasoNuevo = (): boolean => numeroDeCaso(fechaDeHoy()) > caso.numero;
 
+const marcas = crearMarcas(caso);
+marcas.pintar(historial.actual);
+
 const acusacion = crearAcusacion(caso, {
+  marcas: marcas.nodo,
   fallos: guardado.partida.fallos,
   fin: guardado.partida.fin,
   alFallar: () => guardado.guardar({ fallos: guardado.partida.fallos + 1, tiempo: crono.ms }),
@@ -44,9 +49,9 @@ const acusacion = crearAcusacion(caso, {
     : 'Si ve la solución, el caso no contará para la racha. Fallar, en cambio, no cuesta nada.'),
   epilogo: () => [
     el('p', {}, guardado.partida.fin === 'resuelto'
-      ? `Resuelto en ${formatoTiempo(guardado.partida.tiempo)}. ${textoRacha()}`
+      ? `${mayuscula(resumen(guardado.partida.tiempo, guardado.partida.fallos))}. ${textoRacha()}`
       : 'Hoy la racha se queda a cero. Mañana habrá otro muerto y otra oportunidad.'),
-    ...(guardado.partida.fin === 'resuelto' ? [crearCompartir(textoCompartir(caso.numero, guardado.partida.tiempo, location.origin))] : []),
+    ...(guardado.partida.fin === 'resuelto' ? [crearCompartir(textoCompartir(caso.numero, guardado.partida.tiempo, guardado.partida.fallos, location.origin))] : []),
     hayCasoNuevo()
       ? el('button', { type: 'button', class: 'discreto', click: () => location.reload() }, 'Ya hay caso nuevo: abrirlo')
       : el('p', {}, 'El próximo caso llega a medianoche, hora de Madrid.'),
@@ -81,7 +86,10 @@ const mesa = el('main', { class: 'mesa', hidden: true },
     el('button', { type: 'button', class: 'enlace', click: () => aprender(mesa) }, 'Cómo se juega')),
   crearCuadricula(caso, {
     historial,
-    alCambiar: () => guardado.guardar({ tablero: historial.actual, pasado: historial.pasado, tiempo: crono.ms }),
+    alCambiar: () => {
+      marcas.pintar(historial.actual);
+      guardado.guardar({ tablero: historial.actual, pasado: historial.pasado, tiempo: crono.ms });
+    },
   }).nodo,
   ...paneles.map((p) => p.panel),
   pestanas,
@@ -127,7 +135,7 @@ function pintarPortada(): void {
   const empezado = tiempo > 0 || fallos > 0 || tachadas.length > 0 || Object.keys(tablero).length > 0;
   entrar.textContent = fin ? 'Repasar el caso' : empezado ? 'Seguir con el caso' : 'Abrir el caso';
   estado.textContent = [
-    fin === 'resuelto' && `Resuelto en ${formatoTiempo(tiempo)}.`,
+    fin === 'resuelto' && `${mayuscula(resumen(tiempo, fallos))}.`,
     fin === 'rendido' && 'Caso cerrado sin resolver.',
     textoRacha(),
     fin && 'El próximo, a medianoche.',

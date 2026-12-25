@@ -2,7 +2,7 @@
  * Comprobación por fuerza bruta. Es independiente del solver humano a
  * propósito: no debe importar nada de solver.ts.
  */
-import { type Asignacion, type Dato, type Hecho, esAlternativa } from './tipos.ts';
+import { type Asignacion, type Dato, type Entidad, type Hecho, esAlternativa } from './tipos.ts';
 
 const PERMUTACIONES = [
   [0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0],
@@ -38,9 +38,9 @@ const combinar = (tabla: Int32Array, datos: readonly Dato[]): number =>
   datos.reduce((m, d) => m & (esAlternativa(d) ? deHecho(tabla, d.una) ^ deHecho(tabla, d.otra) : deHecho(tabla, d)), TODAS);
 
 function contarBits(m: number): number {
-  let n = 0;
-  for (let x = m; x !== 0; x &= x - 1) n++;
-  return n;
+  const pares = m - ((m >>> 1) & 0x55555555);
+  const cuartetos = (pares & 0x33333333) + ((pares >>> 2) & 0x33333333);
+  return Math.imul((cuartetos + (cuartetos >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24;
 }
 
 export function soluciones(datos: readonly Dato[]): Asignacion[] {
@@ -58,5 +58,15 @@ export const compatibles = (datos: readonly Dato[]): Compatibles =>
   ({ bajas: combinar(BAJAS, datos), altas: combinar(ALTAS, datos) });
 
 export const cuantas = ({ bajas, altas }: Compatibles): number => contarBits(bajas) + contarBits(altas);
+
+export const cruzar = (x: Compatibles, y: Compatibles): Compatibles =>
+  ({ bajas: x.bajas & y.bajas, altas: x.altas & y.altas });
+
+/** ¿A cuántos sospechosos puede pertenecer todavía este veneno o este lugar? */
+export function posiblesDuenos({ bajas, altas }: Compatibles, e: Entidad): number {
+  let n = 0;
+  for (let s = 0; s < 3; s++) if ((bajas & BAJAS[s * 9 + e]!) !== 0 || (altas & ALTAS[s * 9 + e]!) !== 0) n++;
+  return n;
+}
 
 export const contarSoluciones = (datos: readonly Dato[]): number => cuantas(compatibles(datos));

@@ -4,6 +4,7 @@ import { explicar, explicarForense, solucionPorSospechoso } from '../logica/text
 import { type Categoria, type Entidad, LUGAR, SOSPECHOSO, VENENO, miembros } from '../logica/tipos.ts';
 import { dibujo, el } from './dom.ts';
 import type { Fin } from './guardado.ts';
+import { type Tablero, vistos } from './partida.ts';
 
 export function crearPistas(
   caso: Caso, tachadas: readonly number[], alTachar: (tachadas: number[]) => void,
@@ -65,7 +66,27 @@ const NEGATIVAS = [
   'El juez mira el reloj. Repase las pistas: algo falla.',
 ];
 
+/** Los ✓ de la cuadrícula, a mano al acusar: en el móvil no caben los dos. */
+export function crearMarcas(caso: Caso): { nodo: HTMLElement; pintar: (t: Tablero) => void } {
+  const nodo = el('section', { class: 'marcas', 'aria-label': 'Sus ✓' });
+  return {
+    nodo,
+    pintar: (t) => {
+      const lineas = vistos(t);
+      nodo.replaceChildren(
+        el('h3', {}, 'Sus ✓'),
+        lineas.length === 0
+          ? el('p', {}, 'Aún no ha puesto ninguno en la cuadrícula.')
+          : el('ul', { class: 'reparto' }, ...lineas.map(({ de, con }) =>
+            el('li', {}, el('b', {}, mayuscula(nombreDe(caso, de))), ` ${con.map((e) => nombreDe(caso, e)).join(', ')}`))),
+      );
+    },
+  };
+}
+
 export interface Juicio {
+  /** Lo que el jugador ya sabe; va encima de las preguntas. */
+  marcas: HTMLElement;
   fallos: number;
   /** Si el caso ya estaba cerrado, cómo acabó. */
   fin: Fin | null;
@@ -125,6 +146,7 @@ export function crearAcusacion(caso: Caso, juicio: Juicio): HTMLElement {
     },
     change: () => { veredicto.textContent = ''; },
   },
+    juicio.marcas,
     eleccion('¿Quién fue?', 'quien', SOSPECHOSO),
     eleccion('¿Con qué veneno?', 'veneno', VENENO),
     eleccion('¿Dónde?', 'lugar', LUGAR),
