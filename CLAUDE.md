@@ -53,6 +53,8 @@ Estado actual: **fase 1 aprobada. Fase 2 en curso, en la rama `fase-2-interfaz`.
 
 ## Comandos
 
+- `npm run dev`: el juego en este ordenador. `npm run movil`: también desde la red local, en el puerto 5173.
+- `npm run build`: comprueba tipos y genera `dist/`.
 - `npm test`: todos los tests.
 - `npm run tipos`: comprobación de tipos.
 - `npm run casos -- 2027-01-01 3`: imprime 3 casos en texto desde esa fecha, con solución y pasos.
@@ -78,9 +80,11 @@ Estado actual: **fase 1 aprobada. Fase 2 en curso, en la rama `fase-2-interfaz`.
 - Humor negro seco, de esquela y prospecto. La gracia nunca puede volver ambigua una pista: la lógica manda sobre el chiste.
 - Coherencia con 1890: ni objetos, ni marcas, ni expresiones posteriores.
 
-## Fase 2 (cuando se apruebe)
+## Fase 2
 
-- Pensada primero para móvil.
+- Pensada primero para móvil: casillas de 44 px como mínimo y sin scroll horizontal (probado desde 320 px).
+- Estética de botica de 1890: etiquetas de frasco y papel viejo, siempre legible.
+- Tutorial opcional con el caso de doña Remedios.
 - Cuadrícula con casillas vacía / ✗ / ✓ y pistas tachables.
 - Ficha con los síntomas de cada veneno, y los rasgos de sospechosos y lugares que usan las pistas.
 - Acusación final con la explicación del caso.

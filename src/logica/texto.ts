@@ -61,10 +61,19 @@ export function explicar(r: Reparto, pasos: readonly Paso[]): string[] {
   });
 }
 
-export function solucionEnTexto(c: Caso): string[] {
+/** El último paso: de la pista forense al culpable. */
+export function explicarForense(c: Caso): string {
+  const suyo = (cat: 1 | 2) => nombreDe(c, miembros(cat).find((e) => c.solucion[e] === c.culpable)!);
+  const culpable = nombreDe(c, c.culpable);
+  return c.forense.tipo === 'sintomas'
+    ? `${c.forense.texto} Eso lo causa ${suyo(VENENO)}, que llevaba ${culpable}. Y ${culpable} estaba en ${suyo(LUGAR)}.`
+    : `${c.forense.texto} Allí estaba ${culpable}, que llevaba ${suyo(VENENO)}.`;
+}
+
+export function solucionPorSospechoso(c: Caso): { nombre: string; veneno: string; lugar: string; culpable: boolean }[] {
   return miembros(SOSPECHOSO).map((s) => {
     const suyo = (cat: 1 | 2) => nombreDe(c, miembros(cat).find((e) => c.solucion[e] === s)!);
-    return `${mayuscula(nombreDe(c, s))}: ${suyo(VENENO)}, ${suyo(LUGAR)}${s === c.culpable ? '  ← CULPABLE' : ''}`;
+    return { nombre: nombreDe(c, s), veneno: suyo(VENENO), lugar: suyo(LUGAR), culpable: s === c.culpable };
   });
 }
 
@@ -87,7 +96,7 @@ export function casoEnTexto(c: Caso): string {
     `${c.pistas.length + 1}. Forense: ${c.forense.texto}`,
     '',
     'SOLUCIÓN',
-    ...solucionEnTexto(c).map((s) => `- ${s}`),
+    ...solucionPorSospechoso(c).map((s) => `- ${mayuscula(s.nombre)}: ${s.veneno}, ${s.lugar}${s.culpable ? '  ← CULPABLE' : ''}`),
     '',
     'CÓMO SE DEDUCE',
     ...explicar(c, c.pasos).map((s) => `- ${s}`),
