@@ -1,0 +1,138 @@
+import { describe, expect, it } from 'vitest';
+import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
+import { generarCaso } from '../src/logica/generador.ts';
+import {
+  type Almacen, type Racha, CLAVE, Cronometro, Guardado, anotar, formatoTiempo, rachaVigente,
+} from '../src/ui/guardado.ts';
+
+const caso = (n: number) => generarCaso(sumarDias(FECHA_CASO_1, n - 1));
+
+function memoria(inicial?: string): Almacen & { datos: Map<string, string> } {
+  const datos = new Map(inicial === undefined ? [] : [[CLAVE, inicial]]);
+  return { datos, getItem: (k) => datos.get(k) ?? null, setItem: (k, v) => void datos.set(k, v) };
+}
+
+describe('racha', () => {
+  const cero: Racha = { actual: 0, mejor: 0, ultimo: 0 };
+
+  it('sube un día por caso y se rompe al saltarse uno', () => {
+    let r = [1, 2, 3].reduce((x, n) => anotar(x, n, 'resuelto'), cero);
+    expect(r).toEqual({ actual: 3, mejor: 3, ultimo: 3 });
+    expect([3, 4, 5].map((hoy) => rachaVigente(r, hoy))).toEqual([3, 3, 0]);
+    r = anotar(r, 5, 'resuelto');
+    expect(r).toEqual({ actual: 1, mejor: 3, ultimo: 5 });
+  });
+
+  it('ver la solución la pone a cero y conserva la mejor', () => {
+    const r = anotar(anotar(anotar(cero, 1, 'resuelto'), 2, 'resuelto'), 3, 'rendido');
+    expect(r).toEqual({ actual: 0, mejor: 2, ultimo: 3 });
+    expect(anotar(r, 4, 'resuelto').actual).toBe(1);
+  });
+
+  it('un caso solo cuenta una vez, y no se puede resolver después de rendirse', () => {
+    const r = anotar(cero, 1, 'resuelto');
+    expect(anotar(r, 1, 'resuelto')).toBe(r);
+    const rendido = anotar(cero, 1, 'rendido');
+    expect(anotar(rendido, 1, 'resuelto')).toBe(rendido);
+  });
+});
+
+describe('guardado', () => {
+  it('recupera la partida al volver, con deshacer incluido', () => {
+    const m = memoria();
+    const g = new Guardado(m, caso(1));
+    g.guardar({ tablero: { '0-3': 'si' }, pasado: [{}, { '0-3': 'no' }], tachadas: [1, 4], tiempo: 65_000 });
+    g.guardar({ fallos: 2 });
+    expect(new Guardado(m, caso(1)).partida).toEqual(g.partida);
+    expect(g.partida).toMatchObject({ tablero: { '0-3': 'si' }, tachadas: [1, 4], tiempo: 65_000, fallos: 2, fin: null });
+  });
+
+  it('al día siguiente empieza de cero y mantiene la racha; fallar no la toca', () => {
+    const m = memoria();
+    for (const n of [1, 2]) {
+      const g = new Guardado(m, caso(n));
+      expect(g.partida).toMatchObject({ tablero: {}, fallos: 0, tiempo: 0, fin: null });
+      g.guardar({ fallos: 5 });
+      g.cerrar('resuelto');
+    }
+    expect(new Guardado(m, caso(3)).racha).toEqual({ actual: 2, mejor: 2, ultimo: 2 });
+  });
+
+  it('no aprovecha una partida si las pistas del caso han cambiado', () => {
+    const m = memoria();
+    new Guardado(m, caso(1)).guardar({ tablero: { '0-3': 'no' } });
+    const otro = { ...caso(1), pistas: caso(2).pistas };
+    expect(new Guardado(m, otro).partida.tablero).toEqual({});
+  });
+
+  it('con dos pestañas, el caso cuenta una vez y no se reabre', () => {
+    const m = memoria();
+    const [a, b] = [new Guardado(m, caso(1)), new Guardado(m, caso(1))];
+    a.cerrar('resuelto');
+    b.guardar({ tablero: { '0-3': 'no' } });
+    expect(new Guardado(m, caso(1)).partida.fin).toBe('resuelto');
+    b.cerrar('resuelto');
+    expect(new Guardado(m, caso(1)).racha).toEqual({ actual: 1, mejor: 1, ultimo: 1 });
+  });
+
+  it('una pestaña olvidada de ayer no pisa la partida de hoy', () => {
+    const m = memoria();
+    const ayer = new Guardado(m, caso(1));
+    const hoy = new Guardado(m, caso(2));
+    hoy.guardar({ tablero: { '0-3': 'si' } });
+    ayer.guardar({ tiempo: 9000 });
+    expect(new Guardado(m, caso(2)).partida.tablero).toEqual({ '0-3': 'si' });
+  });
+
+  it.each([
+    'no es json', '[]', '7', '{"partida":null,"racha":"mucha"}',
+    '{"racha":{"actual":-3,"mejor":1.5,"ultimo":"x"}}',
+  ])('sobrevive a datos rotos: %s', (roto) => {
+    const g = new Guardado(memoria(roto), caso(1));
+    expect(g.racha).toEqual({ actual: 0, mejor: 0, ultimo: 0 });
+    expect(g.partida.tablero).toEqual({});
+  });
+
+  it('descarta un tablero imposible', () => {
+    for (const tablero of [{ '0-3': 'si', '0-4': 'si' }, { '0-1': 'no' }, { '3-0': 'no' }, { '0-3': 'quizá' }]) {
+      const m = memoria();
+      const { partida, racha } = new Guardado(m, caso(1));
+      m.datos.set(CLAVE, JSON.stringify({ partida: { ...partida, tablero }, racha }));
+      expect(new Guardado(m, caso(1)).partida.tablero).toEqual({});
+    }
+  });
+
+  it('sin almacén, o con uno que falla, se juega igual', () => {
+    const roto: Almacen = { getItem: () => { throw new Error('no'); }, setItem: () => { throw new Error('no'); } };
+    for (const almacen of [null, roto]) {
+      const g = new Guardado(almacen, caso(1));
+      expect(g.funciona).toBe(false);
+      g.guardar({ tablero: { '0-3': 'no' } });
+      g.cerrar('resuelto');
+      expect(g.racha.actual).toBe(1);
+      expect(g.partida).toMatchObject({ tablero: { '0-3': 'no' }, fin: 'resuelto' });
+    }
+  });
+});
+
+describe('tiempo', () => {
+  it('solo cuenta mientras corre', () => {
+    let t = 0;
+    const c = new Cronometro(1000, () => t);
+    t = 5000;
+    expect(c.ms).toBe(1000);
+    c.seguir();
+    t = 7000;
+    c.seguir();
+    t = 8000;
+    expect(c.ms).toBe(4000);
+    c.parar();
+    t = 99_000;
+    c.parar();
+    expect(c.ms).toBe(4000);
+  });
+
+  it('se escribe como en el mensaje de compartir', () => {
+    expect([0, 9_999, 220_000, 3_725_000].map(formatoTiempo)).toEqual(['0:00', '0:09', '3:40', '1:02:05']);
+  });
+});

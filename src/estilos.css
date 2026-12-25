@@ -57,7 +57,8 @@ html, body { height: 100%; overscroll-behavior: none; }
 }
 .portada { height: 100%; overflow-y: auto; display: flex; flex-direction: column; padding-block: 6px 14px; }
 .portada > * { flex: none; }
-.portada .principal { margin-top: 0; }
+.estado { padding: 0 6px 10px; color: var(--papel); font: 600 20px/1.200 var(--rotulo); text-align: center; }
+.estado:empty { display: none; }
 .portada .discreto { border-color: var(--papel); color: var(--papel); }
 .portada::before, .portada::after { content: ''; margin: auto; }
 .mesa { height: 100%; overflow-y: auto; display: flex; flex-direction: column; }
@@ -228,6 +229,9 @@ legend { padding: 0 0 6px; font: 400 22px/1.100 var(--titulo); }
 .sentencia { margin-bottom: 22px; padding: 16px 12px; border: 3px double var(--rojo); text-align: center; }
 .sentencia h2 { font: 400 34px/1.050 var(--titulo); color: var(--rojo); outline: 0; }
 .sentencia p { margin-top: 6px; font-size: 20px; }
+
+.epilogo { margin: -10px 0 22px; text-align: center; }
+.confirmar { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--linea); }
 .pasos { margin: 8px 0 24px; }
 .pasos li { position: relative; padding: 9px 0 9px 30px; border-bottom: 1px solid var(--papel-viejo); }
 .pasos li::before { position: absolute; left: 2px; font-weight: 700; }

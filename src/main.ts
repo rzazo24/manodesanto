@@ -1,19 +1,72 @@
 import './estilos.css';
-import { FECHA_CASO_1, fechaMadrid } from './logica/fecha.ts';
+import { FECHA_CASO_1, fechaMadrid, numeroDeCaso } from './logica/fecha.ts';
 import { generarCaso } from './logica/generador.ts';
 import { crearCuadricula } from './ui/cuadricula.ts';
 import { el } from './ui/dom.ts';
+import { CLAVE, Cronometro, Guardado, formatoTiempo, rachaVigente } from './ui/guardado.ts';
 import { crearAcusacion, crearFichas, crearPistas } from './ui/paneles.ts';
+import { Historial } from './ui/partida.ts';
 import { crearTutorial } from './ui/tutorial.ts';
 
-// Hasta el estreno se juega siempre el caso #1.
-const hoy = fechaMadrid(new Date());
-const caso = generarCaso(hoy < FECHA_CASO_1 ? FECHA_CASO_1 : hoy);
+// Solo en desarrollo: ?dia=2027-01-02 simula otro día y ?cero borra lo guardado.
+const pruebas = import.meta.env.DEV ? new URLSearchParams(location.search) : null;
+
+/** Hasta el estreno se juega siempre el caso #1. */
+function fechaDeHoy(): string {
+  const hoy = pruebas?.get('dia') ?? fechaMadrid(new Date());
+  return hoy < FECHA_CASO_1 ? FECHA_CASO_1 : hoy;
+}
+
+function almacen(): Storage | null {
+  try {
+    if (pruebas?.has('cero')) localStorage.removeItem(CLAVE);
+    return localStorage;
+  } catch {
+    return null;
+  }
+}
+
+const caso = generarCaso(fechaDeHoy());
+const guardado = new Guardado(almacen(), caso);
+const historial = new Historial(guardado.partida.tablero, guardado.partida.pasado);
+const crono = new Cronometro(guardado.partida.tiempo, () => performance.now());
+
+const dias = (n: number): string => (n === 1 ? '1 día' : `${n} días`);
+const racha = (): number => rachaVigente(guardado.racha, caso.numero);
+const hayCasoNuevo = (): boolean => numeroDeCaso(fechaDeHoy()) > caso.numero;
+
+const acusacion = crearAcusacion(caso, {
+  fallos: guardado.partida.fallos,
+  fin: guardado.partida.fin,
+  alFallar: () => guardado.guardar({ fallos: guardado.partida.fallos + 1, tiempo: crono.ms }),
+  alCerrar: (fin) => {
+    crono.parar();
+    guardado.guardar({ tiempo: crono.ms });
+    guardado.cerrar(fin);
+  },
+  avisoRendirse: () => (racha() > 0
+    ? `Si ve la solución, pierde su racha de ${dias(racha())}. Fallar, en cambio, no cuesta nada.`
+    : 'Si ve la solución, el caso no contará para la racha. Fallar, en cambio, no cuesta nada.'),
+  epilogo: () => [
+    el('p', {}, guardado.partida.fin === 'resuelto'
+      ? `Resuelto en ${formatoTiempo(guardado.partida.tiempo)}. ${textoRacha()}`
+      : 'Hoy la racha se queda a cero. Mañana habrá otro muerto y otra oportunidad.'),
+    hayCasoNuevo()
+      ? el('button', { type: 'button', class: 'discreto', click: () => location.reload() }, 'Ya hay caso nuevo: abrirlo')
+      : el('p', {}, 'El próximo caso llega a medianoche, hora de Madrid.'),
+  ],
+});
+
+function textoRacha(): string {
+  const { mejor } = guardado.racha;
+  if (racha() === 0) return mejor > 0 ? `Su mejor racha: ${dias(mejor)}.` : '';
+  return `Racha: ${dias(racha())}.${mejor > racha() ? ` La mejor, ${dias(mejor)}.` : ''}`;
+}
 
 const paneles = [
-  { id: 'pistas', nombre: 'Pistas', contenido: crearPistas(caso) },
+  { id: 'pistas', nombre: 'Pistas', contenido: crearPistas(caso, guardado.partida.tachadas, (tachadas) => guardado.guardar({ tachadas, tiempo: crono.ms })) },
   { id: 'fichas', nombre: 'Fichas', contenido: crearFichas(caso, () => aprender(mesa)) },
-  { id: 'acusar', nombre: 'Acusar', contenido: crearAcusacion(caso) },
+  { id: 'acusar', nombre: 'Acusar', contenido: acusacion },
 ].map(({ id, nombre, contenido }) => ({
   id,
   /** Por dónde iba leyendo: al volver a la pestaña sigue ahí. */
@@ -30,7 +83,10 @@ const mesa = el('main', { class: 'mesa', hidden: true },
     el('span', { class: 'marca-casa' }, 'Mano de Santo'),
     el('span', { class: 'numero-caso' }, `Caso n.º ${caso.numero}`),
     el('button', { type: 'button', class: 'enlace', click: () => aprender(mesa) }, 'Cómo se juega')),
-  crearCuadricula(caso).nodo,
+  crearCuadricula(caso, {
+    historial,
+    alCambiar: () => guardado.guardar({ tablero: historial.actual, pasado: historial.pasado, tiempo: crono.ms }),
+  }).nodo,
   ...paneles.map((p) => p.panel),
   pestanas,
 );
@@ -67,6 +123,22 @@ mesa.addEventListener('cerrado', () => {
   for (const p of paneles) if (!p.panel.hidden) queSeMueve(p.panel).scrollTop = 0;
 });
 
+const estado = el('p', { class: 'estado' });
+const entrar = el('button', { type: 'button', class: 'principal', click: () => irA(mesa) });
+
+function pintarPortada(): void {
+  const { fin, tiempo, tablero, tachadas, fallos } = guardado.partida;
+  const empezado = tiempo > 0 || fallos > 0 || tachadas.length > 0 || Object.keys(tablero).length > 0;
+  entrar.textContent = fin ? 'Repasar el caso' : empezado ? 'Seguir con el caso' : 'Abrir el caso';
+  estado.textContent = [
+    fin === 'resuelto' && `Resuelto en ${formatoTiempo(tiempo)}.`,
+    fin === 'rendido' && 'Caso cerrado sin resolver.',
+    textoRacha(),
+    fin && 'El próximo, a medianoche.',
+    !guardado.funciona && 'Este navegador no deja guardar: si cierra la página, se pierde la partida.',
+  ].filter(Boolean).join(' ');
+}
+
 const portada = el('main', { class: 'portada' },
   el('header', { class: 'etiqueta' },
     el('h1', {}, 'Mano de Santo'),
@@ -76,7 +148,7 @@ const portada = el('main', { class: 'portada' },
     el('p', {}, 'Ha fallecido ', el('b', {}, caso.victima.nombre), '. ', caso.victima.esquela),
     el('p', { class: 'reglas' }, 'Cada sospechoso llevaba un veneno distinto y estaba en un lugar distinto. Averigüe quién fue, con qué y dónde.'),
     el('p', { class: 'reglas' }, 'Todas las pistas son ciertas. Toque una para tacharla cuando ya no le sirva.')),
-  el('button', { type: 'button', class: 'principal', click: () => irA(mesa) }, 'Abrir el caso'),
+  estado, entrar,
   el('button', { type: 'button', class: 'discreto', click: () => aprender(portada) }, 'Aprender a jugar'),
 );
 
@@ -85,8 +157,9 @@ const juego = document.querySelector('#juego')!;
 function irA(pantalla: HTMLElement): void {
   if (!mesa.hidden) recordarSitio();
   for (const p of [portada, mesa]) p.hidden = p !== pantalla;
-  if (pantalla !== mesa) return;
-  const vista = mesa.dataset.vista ?? 'pistas';
+  if (pantalla !== mesa) return pintarPortada();
+  contarTiempo();
+  const vista = mesa.dataset.vista ?? (guardado.partida.fin ? 'acusar' : 'pistas');
   // Los paneles se ocultan antes de abrir para no pisar el sitio recordado.
   for (const p of paneles) p.panel.hidden = true;
   abrir(vista);
@@ -101,8 +174,25 @@ function aprender(desde: HTMLElement): void {
     irA(desde);
   });
   portada.hidden = mesa.hidden = true;
+  contarTiempo();
   juego.append(tutorial);
   document.scrollingElement!.scrollTop = 0;
 }
 
+/** El tiempo corre solo con el caso abierto y a la vista. */
+function contarTiempo(): void {
+  if (!mesa.hidden && !document.hidden && !guardado.partida.fin) return crono.seguir();
+  crono.parar();
+  if (!guardado.partida.fin) guardado.guardar({ tiempo: crono.ms });
+}
+
+document.addEventListener('visibilitychange', () => {
+  // Al volver otro día: si no hay nada a medias, se abre el caso nuevo.
+  if (!document.hidden && hayCasoNuevo() && (guardado.partida.fin || crono.ms === 0)) return location.reload();
+  contarTiempo();
+});
+window.addEventListener('pagehide', () => { crono.parar(); if (!guardado.partida.fin) guardado.guardar({ tiempo: crono.ms }); });
+window.addEventListener('pageshow', contarTiempo);
+
+pintarPortada();
 juego.append(portada, mesa);

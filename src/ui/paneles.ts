@@ -3,12 +3,20 @@ import { mayuscula, nombreDe } from '../logica/pistas.ts';
 import { explicar, explicarForense, solucionPorSospechoso } from '../logica/texto.ts';
 import { type Categoria, type Entidad, LUGAR, SOSPECHOSO, VENENO, miembros } from '../logica/tipos.ts';
 import { dibujo, el } from './dom.ts';
+import type { Fin } from './guardado.ts';
 
-export function crearPistas(caso: Caso): HTMLElement {
+export function crearPistas(
+  caso: Caso, tachadas: readonly number[], alTachar: (tachadas: number[]) => void,
+): HTMLElement {
+  const marcadas = new Set(tachadas);
   const pista = (texto: string, i: number, forense = false) => {
     const boton = el('button', {
-      type: 'button', class: 'pista', 'aria-pressed': 'false',
-      click: () => boton.setAttribute('aria-pressed', String(boton.getAttribute('aria-pressed') !== 'true')),
+      type: 'button', class: 'pista', 'aria-pressed': String(marcadas.has(i)),
+      click: () => {
+        if (!marcadas.delete(i)) marcadas.add(i);
+        boton.setAttribute('aria-pressed', String(marcadas.has(i)));
+        alTachar([...marcadas].sort());
+      },
     }, el('span', { class: 'numero' }, String(i + 1)), el('span', { class: 'texto' }, forense && el('b', {}, 'Informe forense. '), texto));
     return el('li', {}, boton);
   };
@@ -57,11 +65,23 @@ const NEGATIVAS = [
   'El juez mira el reloj. Repase las pistas: algo falla.',
 ];
 
-export function crearAcusacion(caso: Caso): HTMLElement {
+export interface Juicio {
+  fallos: number;
+  /** Si el caso ya estaba cerrado, cómo acabó. */
+  fin: Fin | null;
+  alFallar: () => void;
+  alCerrar: (fin: Fin) => void;
+  /** Lo que se pierde al ver la solución. */
+  avisoRendirse: () => string;
+  /** Lo que se dice bajo la sentencia: tiempo, racha… */
+  epilogo: () => Node[];
+}
+
+export function crearAcusacion(caso: Caso, juicio: Juicio): HTMLElement {
   const raiz = el('div', {});
   const verdadera = [SOSPECHOSO, VENENO, LUGAR].map((c) =>
     miembros(c as Categoria).find((e) => caso.solucion[e] === caso.culpable)!);
-  let fallos = 0;
+  let { fallos } = juicio;
 
   const eleccion = (titulo: string, nombre: string, cat: Categoria) => el('fieldset', {},
     el('legend', {}, titulo),
@@ -70,7 +90,24 @@ export function crearAcusacion(caso: Caso): HTMLElement {
       el('span', {}, mayuscula(nombreDe(caso, e)))))));
 
   const veredicto = el('p', { class: 'veredicto', role: 'status' });
-  const rendirse = el('button', { type: 'button', class: 'discreto', hidden: true, click: () => cerrar(false) }, 'Ver la solución');
+  const rendirse = el('button', {
+    type: 'button', class: 'discreto', hidden: fallos === 0,
+    click: () => {
+      aviso.textContent = juicio.avisoRendirse();
+      rendirse.hidden = true;
+      confirmar.hidden = false;
+      confirmar.scrollIntoView({ block: 'nearest' });
+      sigo.focus({ preventScroll: true });
+    },
+  }, 'Ver la solución');
+  const aviso = el('p', {});
+  const sigo = el('button', {
+    type: 'button', class: 'discreto',
+    click: () => { confirmar.hidden = true; rendirse.hidden = false; rendirse.focus(); },
+  }, 'Seguir intentándolo');
+  const confirmar = el('div', { class: 'confirmar', role: 'group', 'aria-label': 'Confirmar', hidden: true },
+    aviso, sigo,
+    el('button', { type: 'button', class: 'discreto', click: () => cerrar('rendido') }, 'Sí, ver la solución'));
 
   const formulario = el('form', {
     submit: (ev) => {
@@ -81,9 +118,10 @@ export function crearAcusacion(caso: Caso): HTMLElement {
         veredicto.textContent = 'Falta elegir. Una acusación lleva persona, veneno y lugar.';
         return;
       }
-      if (elegido.every((x, i) => Number(x) === verdadera[i])) return cerrar(true);
+      if (elegido.every((x, i) => Number(x) === verdadera[i])) return cerrar('resuelto');
       veredicto.textContent = NEGATIVAS[fallos++ % NEGATIVAS.length]!;
-      rendirse.hidden = false;
+      juicio.alFallar();
+      rendirse.hidden = !confirmar.hidden;
     },
     change: () => { veredicto.textContent = ''; },
   },
@@ -92,16 +130,23 @@ export function crearAcusacion(caso: Caso): HTMLElement {
     eleccion('¿Dónde?', 'lugar', LUGAR),
     veredicto,
     el('button', { type: 'submit', class: 'principal' }, 'Acusar'),
-    rendirse,
+    rendirse, confirmar,
   );
 
-  function cerrar(acierto: boolean): void {
+  function cerrar(fin: Fin): void {
+    juicio.alCerrar(fin);
+    mostrarSolucion(fin);
+    raiz.dispatchEvent(new CustomEvent('cerrado', { bubbles: true }));
+    raiz.querySelector('h2')!.focus({ preventScroll: true });
+  }
+
+  function mostrarSolucion(fin: Fin): void {
     const [quien, veneno, lugar] = verdadera.map((e) => nombreDe(caso, e)) as [string, string, string];
-    const titulo = el('h2', { tabindex: '-1' }, acierto ? 'Caso resuelto' : 'La solución');
     raiz.replaceChildren(
       el('div', { class: 'sentencia' },
-        titulo,
+        el('h2', { tabindex: '-1' }, fin === 'resuelto' ? 'Caso resuelto' : 'La solución'),
         el('p', {}, `${mayuscula(quien)}, con ${veneno}, en ${lugar}.`)),
+      el('div', { class: 'epilogo' }, ...juicio.epilogo()),
       el('h3', {}, 'Cómo se deduce'),
       el('ol', { class: 'pasos' },
         ...explicar(caso, caso.pasos).map((p) => el('li', { class: p.startsWith('✓') ? 'si' : 'no' }, p.slice(2))),
@@ -109,10 +154,9 @@ export function crearAcusacion(caso: Caso): HTMLElement {
       el('h3', {}, 'Los tres, en su sitio'),
       el('ul', { class: 'reparto' }, ...solucionPorSospechoso(caso).map((s) => el('li', {}, el('b', {}, mayuscula(s.nombre)), ` ${s.veneno}, ${s.lugar}`))),
     );
-    raiz.dispatchEvent(new CustomEvent('cerrado', { bubbles: true }));
-    titulo.focus({ preventScroll: true });
   }
 
-  raiz.append(formulario);
+  if (juicio.fin) mostrarSolucion(juicio.fin);
+  else raiz.append(formulario);
   return raiz;
 }

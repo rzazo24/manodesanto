@@ -30,8 +30,13 @@ export function tocar(t: Tablero, a: Entidad, b: Entidad): Tablero {
 
 /** Tablero con deshacer. Borrar también se puede deshacer. */
 export class Historial {
-  private pasado: Tablero[] = [];
-  actual: Tablero = {};
+  actual: Tablero;
+  pasado: Tablero[];
+
+  constructor(actual: Tablero = {}, pasado: readonly Tablero[] = []) {
+    this.actual = actual;
+    this.pasado = [...pasado];
+  }
 
   poner(t: Tablero): void {
     if (t === this.actual) return;

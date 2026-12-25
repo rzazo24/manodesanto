@@ -19,16 +19,20 @@ export interface Cuadricula {
 /** Cuadrícula en L: sospechosos y lugares en filas, venenos y lugares en columnas. */
 export function crearCuadricula(
   caso: Reparto,
-  { alCambiar, mandos }: { alCambiar?: () => void; mandos?: HTMLElement[] } = {},
+  { alCambiar, mandos, historial = new Historial() }: {
+    alCambiar?: () => void;
+    mandos?: HTMLElement[];
+    /** Partida de la que se parte; la cuadrícula la va actualizando. */
+    historial?: Historial;
+  } = {},
 ): Cuadricula {
-  const historial = new Historial();
   const filas = [...miembros(SOSPECHOSO), ...miembros(LUGAR)];
   const columnas = [...miembros(VENENO), ...miembros(LUGAR)];
   const casillas: { a: Entidad; b: Entidad; boton: HTMLButtonElement }[] = [];
 
   const aviso = el('p', { class: 'aviso', role: 'status' });
-  const deshacer = el('button', { type: 'button', click: () => { historial.deshacer(); pintar(); } }, 'Deshacer');
-  const borrar = el('button', { type: 'button', click: () => { historial.borrar(); pintar(); } }, 'Borrar todo');
+  const deshacer = el('button', { type: 'button', click: () => { historial.deshacer(); pintar(); alCambiar?.(); } }, 'Deshacer');
+  const borrar = el('button', { type: 'button', click: () => { historial.borrar(); pintar(); alCambiar?.(); } }, 'Borrar todo');
 
   let reloj = 0;
   function avisar(texto: string): void {

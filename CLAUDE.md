@@ -54,6 +54,7 @@ Estado actual: **fase 1 aprobada. Fase 2 en curso, en la rama `fase-2-interfaz`.
 ## Comandos
 
 - `npm run dev`: el juego en este ordenador. `npm run movil`: también desde la red local, en el puerto 5173.
+- Solo en desarrollo: `?dia=2027-01-02` simula otro día y `?cero` borra lo guardado.
 - `npm run build`: comprueba tipos y genera `dist/`.
 - `npm test`: todos los tests.
 - `npm run tipos`: comprobación de tipos.
@@ -86,10 +87,11 @@ Estado actual: **fase 1 aprobada. Fase 2 en curso, en la rama `fase-2-interfaz`.
 - Estética de botica de 1890: etiquetas de frasco y papel viejo, siempre legible.
 - Tutorial opcional con el caso de doña Remedios. Cada paso tiene que deducirse de las pistas ya leídas; lo vigila `tests/tutorial.test.ts`.
 - Al poner un ✓ se tacha solo el resto de su fila y su columna.
-- Fallar una acusación no rompe la racha; ver la solución, sí.
 - Cuadrícula con casillas vacía / ✗ / ✓ y pistas tachables.
 - Ficha con los síntomas de cada veneno, y los rasgos de sospechosos y lugares que usan las pistas.
 - Acusación final con la explicación del caso.
-- Progreso y racha en `localStorage`.
+- Progreso y racha en `localStorage`, solo a través de `src/ui/guardado.ts`. Cada caso cuenta una vez; lo leído se valida siempre; sin almacenamiento, el juego funciona igual.
+- La racha se rompe al saltarse un día o ver la solución (con confirmación). Fallar no la rompe.
+- El tiempo solo cuenta con el caso abierto y a la vista.
 - Botón de compartir sin spoilers, con este formato exacto:
   `Mano de Santo #12: caso resuelto en 3:40 💀`
