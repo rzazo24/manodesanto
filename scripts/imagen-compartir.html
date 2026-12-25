@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  Original de public/compartir.jpg, la imagen que sale al pegar el enlace en un chat.
+  Para rehacerla: abrir este archivo en el navegador a 1200 × 630 y capturarlo.
+  Lo importante va en el cuadrado central: algunas aplicaciones recortan los lados.
+-->
+<html lang="es">
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Abril; src: url('../public/fuentes/abril-fatface-latin-400-normal.woff2'); }
+  @font-face { font-family: Old; font-style: italic; src: url('../public/fuentes/old-standard-tt-latin-400-italic.woff2'); }
+  @font-face { font-family: Sofia; font-weight: 700; src: url('../public/fuentes/sofia-sans-extra-condensed-latin-700-normal.woff2'); }
+  body { margin: 0; }
+  svg { display: block; }
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" text-anchor="middle">
+  <defs>
+    <linearGradient id="vidrio">
+      <stop offset="0" stop-color="#0c1b4f" /><stop offset=".05" stop-color="#14296f" />
+      <stop offset=".09" stop-color="#3554b8" /><stop offset=".12" stop-color="#2743a0" />
+      <stop offset=".19" stop-color="#14296f" /><stop offset=".8" stop-color="#14296f" />
+      <stop offset=".92" stop-color="#213c98" /><stop offset="1" stop-color="#0c1b4f" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#dccb9d" />
+  <!-- Los demás frascos del estante. -->
+  <g fill="#c3ae78">
+    <path d="M50 236h64v26h-10v44q44 14 44 62v212H16V368q0-48 44-62v-44H50z" />
+    <path d="M196 300h48v22h-8v70l28 40v148h-88V432l28-40v-70h-8z" />
+    <path d="M956 300h48v22h-8v70l28 40v148h-88V432l28-40v-70h-8z" />
+    <path d="M1086 236h64v26h-10v44q44 14 44 62v212h-132V368q0-48 44-62v-44h-10z" />
+  </g>
+  <path d="M0 580h1200v50H0z" fill="#463a24" />
+  <!-- El frasco. -->
+  <path d="M526 14h148l-12 50H538z" fill="#8d7b52" />
+  <path d="M506 50h188v30h-20v44q0 14 18 20l148 42q50 16 50 66v348q0 14-14 14H324q-14 0-14-14V252q0-50 50-66l148-42q18-6 18-20V80h-20z" fill="url(#vidrio)" />
+  <!-- La etiqueta. -->
+  <path d="M368 206h464a26 26 0 0 0 26 26v304a26 26 0 0 0-26 26H368a26 26 0 0 0-26-26V232a26 26 0 0 0 26-26z" fill="#efe3c2" stroke="#1d1710" stroke-width="4" />
+  <path d="M378 218h444a32 32 0 0 0 24 24v284a32 32 0 0 0-24 24H378a32 32 0 0 0-24-24V242a32 32 0 0 0 24-24z" fill="none" stroke="#1d1710" stroke-width="2" />
+  <text x="600" y="323" font-family="Abril" font-size="66" fill="#1d1710">Mano de Santo</text>
+  <text x="600" y="385" font-family="Old" font-style="italic" font-size="41" fill="#1d1710">Agítese antes de matar</text>
+  <path d="M356 430h488v86H356z" fill="#a3201a" />
+  <text x="600" y="489" font-family="Sofia" font-weight="700" font-size="50" fill="#f9f1da">Un envenenamiento al día</text>
+</svg>
+</html>
