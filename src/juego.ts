@@ -7,7 +7,7 @@ import { crearCuadricula } from './ui/cuadricula.ts';
 import { el } from './ui/dom.ts';
 import { CLAVE, Cronometro, Guardado, almacenLocal, rachaVigente } from './ui/guardado.ts';
 import { fechaDeHoy, pruebas } from './ui/hoy.ts';
-import { crearCambioDeIdioma, enSuIdioma, t } from './ui/idioma.ts';
+import { crearCambioDeIdioma, direccion, enSuIdioma, t } from './ui/idioma.ts';
 import { crearInstalar } from './ui/instalar.ts';
 import { crearAcusacion, crearFichas, crearMarcas, crearPistas } from './ui/paneles.ts';
 import { Historial } from './ui/partida.ts';
@@ -58,7 +58,7 @@ function montar(): void {
       el('p', {}, guardado.partida.fin === 'resuelto'
         ? `${mayuscula(resumen(guardado.partida.tiempo, fallos()))}. ${textoRacha()}`
         : textos.final.rendido),
-      ...(guardado.partida.fin === 'resuelto' ? [crearCompartir(textoCompartir(caso.numero, guardado.partida.tiempo, fallos(), location.origin))] : []),
+      ...(guardado.partida.fin === 'resuelto' ? [crearCompartir(textoCompartir(caso.numero, guardado.partida.tiempo, fallos(), direccion()))] : []),
       hayCasoNuevo()
         ? el('button', { type: 'button', class: 'discreto', click: () => location.reload() }, textos.final.casoNuevo)
         : el('p', {}, textos.final.proximo),
@@ -155,6 +155,7 @@ function montar(): void {
     el('header', { class: 'etiqueta' },
       el('h1', {}, 'Mano de Santo'),
       el('p', { class: 'lema' }, textos.lema),
+      textos.nota && el('p', { class: 'nota' }, textos.nota),
       el('p', { class: 'casa' }, `${textos.casa}. ${textos.numeroDeCaso(caso.numero)}`)),
     el('section', { class: 'esquela' },
       el('p', {}, textos.portada.haFallecido, el('b', {}, caso.victima.nombre), '. ', caso.victima.esquela),

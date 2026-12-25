@@ -3,7 +3,7 @@ import { FECHA_CASO_1 } from '../logica/fecha.ts';
 import { crearCompartir } from './compartir.ts';
 import { el } from './dom.ts';
 import { abierto, diasParaAbrir, fechaDeHoy } from './hoy.ts';
-import { crearCambioDeIdioma, t } from './idioma.ts';
+import { crearCambioDeIdioma, direccion, t } from './idioma.ts';
 import { crearInstalar } from './instalar.ts';
 import { crearTutorial } from './tutorial.ts';
 
@@ -26,13 +26,14 @@ export function mostrarEspera(raiz: Element): void {
       el('header', { class: 'etiqueta' },
         el('h1', {}, 'Mano de Santo'),
         el('p', { class: 'lema' }, t().lema),
+        t().nota && el('p', { class: 'nota' }, t().nota),
         el('p', { class: 'casa' }, t().casa)),
       el('section', { class: 'esquela espera' },
         el('h2', {}, textos.abrimos(estreno())),
         el('p', {}, textos.queEs),
         cuenta),
       el('button', { type: 'button', class: 'principal', click: practicar }, textos.practicar),
-      crearCompartir(textoInvitacion(location.origin), textos.avisar, 'discreto'),
+      crearCompartir(textoInvitacion(direccion()), textos.avisar, 'discreto'),
       crearInstalar(),
     );
     alDia();

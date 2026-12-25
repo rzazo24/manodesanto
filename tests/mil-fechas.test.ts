@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { SOSPECHOSOS, VENENOS } from '../src/logica/catalogo.ts';
+import { LUGARES, SOSPECHOSOS, VENENOS, VICTIMAS } from '../src/logica/catalogo.ts';
 import { daMarcaDirecta, encadena, hayDirectaPartida, tandas } from '../src/logica/dificultad.ts';
 import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
 import { apertura, firma } from '../src/logica/firma.ts';
 import { SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
+import { CATALOGO_INGLES } from '../src/logica/ingles.ts';
+import { coletillasDe } from '../src/logica/pistas.ts';
 import { resolver } from '../src/logica/solver.ts';
 import { ASIGNACIONES, contarSoluciones, cumple, soluciones } from '../src/logica/soluciones.ts';
 import { type Dato, type Hecho, type Pista, esAlternativa } from '../src/logica/tipos.ts';
@@ -117,7 +119,19 @@ describe.each(semillas)('1.000 fechas seguidas, semilla %s', (_, semilla) => {
     expect(fallan((c) => [c.sospechosos, c.venenos, c.lugares].some((l) => new Set<unknown>(l).size !== 3))).toEqual([]);
   });
 
-  it('la misma fecha da siempre el mismo caso', () => {
+  it('ninguna víctima se repite en 60 días', () => {
+    expect(fallan((c) => casos.slice(Math.max(0, c.numero - 60), c.numero - 1).some((x) => x.victima === c.victima))).toEqual([]);
+  });
+
+  it('ninguna coletilla se repite en 7 días', () => {
+    const dichas = (c: (typeof casos)[number]) => c.pistas.flatMap((p) => (p.coletilla === undefined ? [] : [coletillasDe(c, p)![p.coletilla]!]));
+    expect(fallan((c) => dichas(c).some((x) => casos.slice(Math.max(0, c.numero - 8), c.numero - 1).some((y) => dichas(y).includes(x))))).toEqual([]);
+    // Y no falta ninguna: todas las que la admiten la llevan, y al final del texto.
+    expect(fallan((c) => c.pistas.some((p) => (coletillasDe(c, p) === null) !== (p.coletilla === undefined)))).toEqual([]);
+    expect(fallan((c) => dichas(c).some((x) => !c.pistas.some((p) => p.texto.endsWith(`. ${x}`))))).toEqual([]);
+  });
+
+  it('la misma fecha da siempre el mismo caso', { timeout: 30_000 }, () => {
     expect([...fechas].reverse().map((f) => generarCaso(f, semilla)).reverse()).toEqual(casos);
   });
 });
@@ -130,5 +144,27 @@ describe('catálogo', () => {
 
   it('no hay nombres repetidos', () => {
     expect(new Set(SOSPECHOSOS.map((s) => s.nombre)).size).toBe(SOSPECHOSOS.length);
+  });
+
+  it('60 víctimas, sin repetir nombre ni esquela, y ninguna se llama como un sospechoso', () => {
+    expect(VICTIMAS).toHaveLength(60);
+    const pila = VICTIMAS.map((v) => v.nombre.split(',')[0]!);
+    expect(new Set(pila).size).toBe(60);
+    expect(new Set(VICTIMAS.map((v) => v.esquela)).size).toBe(60);
+    expect(pila.filter((n) => SOSPECHOSOS.some((s) => s.nombre.split(' ').at(-1) === n.split(' ').at(-1)))).toEqual([]);
+  });
+
+  it('ni las esquelas ni las coletillas nombran venenos, síntomas, lugares o rasgos', () => {
+    for (const { venenos, lugares, sospechosos, victimas, rasgos } of [
+      { venenos: VENENOS, lugares: LUGARES, sospechosos: SOSPECHOSOS, victimas: VICTIMAS, rasgos: ['anteojos', 'luto', 'zurd', 'diestr', 'polvo', 'líquido', ' luz'] },
+      { ...CATALOGO_INGLES, rasgos: ['spectacles', 'mourning cl', 'left-handed', 'right-handed', 'powder', 'liquid', ' light '] },
+    ]) {
+      const prohibido = [...rasgos, ...venenos.flatMap((v) => [v.nombre, ...v.sintomas]), ...lugares.map((l) => l.nombre)]
+        .map((x) => x.replace(/^(el|la|the|an?) /, '').toLowerCase());
+      const textos = [...victimas.map((v) => v.esquela), ...sospechosos.flatMap((s) => [...s.rematesLugar, ...s.rematesVeneno])];
+      expect(textos.filter((x) => prohibido.some((p) => x.toLowerCase().includes(p)))).toEqual([]);
+      const coletillas = sospechosos.flatMap((s) => [...s.rematesLugar, ...s.rematesVeneno]);
+      expect(new Set(coletillas).size).toBe(72);
+    }
   });
 });

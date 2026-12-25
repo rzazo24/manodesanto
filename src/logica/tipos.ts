@@ -40,6 +40,8 @@ export interface Pista {
   tipo: TipoPista;
   datos: Dato[];
   texto: string;
+  /** Cuál de las coletillas del sospechoso remata el texto, si lleva alguna. */
+  coletilla?: number;
 }
 
 export interface PistaForense {

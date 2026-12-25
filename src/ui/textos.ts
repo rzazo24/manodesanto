@@ -5,7 +5,11 @@
 const plural = (n: number, uno: string, varios: string): string => `${n} ${n === 1 ? uno : varios}`;
 
 const ES = {
+  /** El de la pestaña. Tiene que ser el mismo que en el HTML de cada idioma. */
+  titulo: 'Mano de Santo',
   lema: 'Agítese antes de matar',
+  /** Va bajo el lema: explica el nombre a quien no sabe español. */
+  nota: '',
   casa: 'Botica de Madrid, 1890',
   aprender: 'Aprender a jugar',
   comoSeJuega: 'Cómo se juega',
@@ -182,7 +186,9 @@ const ES = {
 export type Textos = typeof ES;
 
 const EN: Textos = {
+  titulo: 'Mano de Santo: a poisoning a day in Madrid, 1890',
   lema: 'Shake well before killing',
+  nota: 'Mano de santo: Spanish for a cure that works like magic. This one works too well.',
   casa: 'An apothecary’s shop in Madrid, 1890',
   aprender: 'Learn to play',
   comoSeJuega: 'How to play',

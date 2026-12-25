@@ -1,13 +1,13 @@
 import { Azar } from './azar.ts';
-import { type Victima, LUGARES, SOSPECHOSOS, VENENOS, VICTIMAS } from './catalogo.ts';
+import { type Coletillas, type Sospechoso, type Victima, LUGARES, SOSPECHOSOS, VENENOS, VICTIMAS } from './catalogo.ts';
 import {
   type Descarte, MAX_TANDAS, PISTAS_LOGICAS, culpablePronto, defectos, descartesALaVista, hayRedundancia, partenUnaDirecta,
   tandas,
 } from './dificultad.ts';
-import { numeroDeCaso } from './fecha.ts';
+import { FECHA_CASO_1, numeroDeCaso, sumarDias } from './fecha.ts';
 import { type Apertura, APERTURAS, apertura } from './firma.ts';
 import { type Reparto, ESPANOL } from './lengua.ts';
-import { pistaForense, pistasPosibles } from './pistas.ts';
+import { coletillasDe, conColetilla, pistaForense, pistasPosibles } from './pistas.ts';
 import { type Paso, resolver } from './solver.ts';
 import { type Compatibles, ASIGNACIONES, compatibles, cruzar, cuantas } from './soluciones.ts';
 import {
@@ -96,20 +96,25 @@ function proponerPistas(
   return elegidas.map((c) => c.pista);
 }
 
-/** El caso del día. La fecha es la de Madrid, como AAAA-MM-DD. */
-export function generarCaso(fecha: string, semilla: string): Caso {
+const azarDelDia = (fecha: string, semilla: string): Azar => new Azar(`${semilla}/${fecha}`);
+
+/** Los sospechosos son lo primero que se sortea: se pueden saber sin generar el caso. */
+const elenco = (azar: Azar): Sospechoso[] => azar.barajar(SOSPECHOSOS).slice(0, 3);
+
+/** El caso entero salvo las coletillas, que dependen de los días anteriores. */
+function casoSinColetillas(fecha: string, semilla: string): Caso {
   const numero = numeroDeCaso(fecha);
-  const azar = new Azar(`${semilla}/${fecha}`);
+  const azar = azarDelDia(fecha, semilla);
 
   const reparto: Reparto = {
-    sospechosos: azar.barajar(SOSPECHOSOS).slice(0, 3),
+    sospechosos: elenco(azar),
     venenos: azar.barajar(VENENOS).slice(0, 3),
     lugares: azar.barajar(LUGARES).slice(0, 3),
     lengua: ESPANOL,
   };
-  // Rotación fija (5 y 12 son primos entre sí): ninguna víctima repite en 12 días.
+  // Rotación fija (23 y 60 son primos entre sí): ninguna víctima repite en 60 días.
   const n = VICTIMAS.length;
-  const victima = VICTIMAS[(((numero * 5) % n) + n) % n]!;
+  const victima = VICTIMAS[(((numero * 23) % n) + n) % n]!;
   const solucion = azar.elegir(ASIGNACIONES);
   const culpable = azar.entero(3);
 
@@ -136,4 +141,36 @@ export function generarCaso(fecha: string, semilla: string): Caso {
     };
   }
   throw new Error(`No se ha encontrado un caso válido para ${fecha}`);
+}
+
+/**
+ * Qué coletilla toca hoy. Se mira en qué días anteriores salió otra de la misma
+ * lista, hasta dar con una semana sin ninguna, y se sigue el turno desde ahí.
+ * No repite mientras no coincidan más de cuatro en 7 días (lo vigila un test).
+ */
+function turnoDe(lista: Coletillas, numero: number, semilla: string): number {
+  let turno = 0;
+  let primero = numero;
+  for (let n = numero - 1; n >= 1 && primero - n <= 7; n--) {
+    const fecha = sumarDias(FECHA_CASO_1, n - 1);
+    // Primero lo barato: la mayoría de los días ese sospechoso ni aparece.
+    if (!elenco(azarDelDia(fecha, semilla)).some((s) => s.rematesLugar === lista || s.rematesVeneno === lista)) continue;
+    const c = casoSinColetillas(fecha, semilla);
+    if (!c.pistas.some((p) => coletillasDe(c, p) === lista)) continue;
+    turno++;
+    primero = n;
+  }
+  return (Math.abs(primero) + turno) % lista.length;
+}
+
+/** El caso del día. La fecha es la de Madrid, como AAAA-MM-DD. */
+export function generarCaso(fecha: string, semilla: string): Caso {
+  const caso = casoSinColetillas(fecha, semilla);
+  return {
+    ...caso,
+    pistas: caso.pistas.map((p) => {
+      const lista = coletillasDe(caso, p);
+      return lista ? conColetilla(caso, p, turnoDe(lista, caso.numero, semilla)) : p;
+    }),
+  };
 }

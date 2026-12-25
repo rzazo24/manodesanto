@@ -1,7 +1,8 @@
 <!doctype html>
 <!--
-  Original de public/compartir.jpg, la imagen que sale al pegar el enlace en un chat.
-  Para rehacerla: abrir este archivo en el navegador a 1200 × 630 y capturarlo.
+  Original de public/compartir.jpg, la imagen que sale al pegar el enlace en un chat,
+  y de public/compartir-en.jpg, la inglesa: es este archivo con #en en la dirección.
+  Para rehacerlas: abrirlo en el navegador a 1200 × 630 y capturarlo.
   Lo importante va en el cuadrado central: algunas aplicaciones recortan los lados.
 -->
 <html lang="es">
@@ -38,8 +39,15 @@
   <path d="M368 206h464a26 26 0 0 0 26 26v304a26 26 0 0 0-26 26H368a26 26 0 0 0-26-26V232a26 26 0 0 0 26-26z" fill="#efe3c2" stroke="#1d1710" stroke-width="4" />
   <path d="M378 218h444a32 32 0 0 0 24 24v284a32 32 0 0 0-24 24H378a32 32 0 0 0-24-24V242a32 32 0 0 0 24-24z" fill="none" stroke="#1d1710" stroke-width="2" />
   <text x="600" y="323" font-family="Abril" font-size="66" fill="#1d1710">Mano de Santo</text>
-  <text x="600" y="385" font-family="Old" font-style="italic" font-size="41" fill="#1d1710">Agítese antes de matar</text>
+  <text id="lema" x="600" y="385" font-family="Old" font-style="italic" font-size="41" fill="#1d1710">Agítese antes de matar</text>
   <path d="M356 430h488v86H356z" fill="#a3201a" />
-  <text x="600" y="489" font-family="Sofia" font-weight="700" font-size="50" fill="#f9f1da">Un envenenamiento al día</text>
+  <text id="banda" x="600" y="489" font-family="Sofia" font-weight="700" font-size="50" fill="#f9f1da">Un envenenamiento al día</text>
 </svg>
+<script>
+  if (location.hash === '#en') {
+    document.documentElement.lang = 'en';
+    document.querySelector('#lema').textContent = 'Shake well before killing';
+    document.querySelector('#banda').textContent = 'A poisoning a day';
+  }
+</script>
 </html>

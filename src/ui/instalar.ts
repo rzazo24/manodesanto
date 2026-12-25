@@ -3,7 +3,8 @@
  * instalar desde la página, o en iPhone y iPad, donde se explica cómo.
  */
 import { el } from './dom.ts';
-import { t } from './idioma.ts';
+import { almacenLocal, guardarIdioma } from './guardado.ts';
+import { idioma, t } from './idioma.ts';
 
 /** Aún no está en los tipos de TypeScript: solo lo tienen los navegadores basados en Chromium. */
 interface AvisoDeInstalar extends Event {
@@ -23,7 +24,11 @@ export function vigilarInstalacion(): void {
     e.preventDefault();
     cambia(e as AvisoDeInstalar);
   });
-  window.addEventListener('appinstalled', () => cambia(null));
+  window.addEventListener('appinstalled', () => {
+    cambia(null);
+    // La aplicación siempre arranca en «/»: que lo haga en el idioma en que se instaló.
+    guardarIdioma(almacenLocal(), idioma());
+  });
 }
 
 /** Los iPad modernos dicen ser un Mac, pero con pantalla táctil. */

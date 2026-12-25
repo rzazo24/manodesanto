@@ -1,9 +1,10 @@
-/** Todas las pistas verdaderas que se pueden dar sobre una solución. */
+/** Todas las pistas verdaderas que se pueden dar sobre una solución, sin coletilla. */
+import type { Coletillas } from './catalogo.ts';
 import { type Reparto, mayuscula } from './lengua.ts';
 import {
   type Asignacion, type Categoria, type Entidad, type Hecho, type Pista,
   type PistaForense, type TipoPista,
-  ENTIDADES, LUGAR, SOSPECHOSO, VENENO, categoriaDe, miembros,
+  ENTIDADES, LUGAR, SOSPECHOSO, VENENO, categoriaDe, esAlternativa, miembros,
 } from './tipos.ts';
 
 const frase = (s: string): string => `${mayuscula(s)}.`;
@@ -29,14 +30,8 @@ export function pistasPosibles(r: Reparto, solucion: Asignacion): Record<TipoPis
   for (const a of ENTIDADES) for (const b of ENTIDADES) {
     if (categoriaDe(a) >= categoriaDe(b)) continue;
     const valor = juntos(a, b);
-    let texto = frase(lengua.dato(r, a, b, valor));
-    if (!valor && categoriaDe(a) === SOSPECHOSO) {
-      const s = r.sospechosos[a]!;
-      texto += ` ${categoriaDe(b) === LUGAR ? s.remateLugar : s.remateVeneno}`;
-    }
-    salida[valor ? 'afirmacion' : 'negacion'].push({
-      tipo: valor ? 'afirmacion' : 'negacion', datos: [{ a, b, valor }], texto,
-    });
+    const tipo = valor ? 'afirmacion' : 'negacion';
+    salida[tipo].push({ tipo, datos: [{ a, b, valor }], texto: frase(lengua.dato(r, a, b, valor)) });
   }
 
   for (const a of ENTIDADES) {
@@ -87,6 +82,18 @@ export function pistasPosibles(r: Reparto, solucion: Asignacion): Record<TipoPis
     salida.alternativa.push({ tipo: 'alternativa', datos: [{ una, otra }], texto: lengua.alternativa(r, { una, otra }) });
   }));
   return salida;
+}
+
+/** Las coletillas que admite una pista: solo las hay para «Fulano no estuvo en…» y «Fulano no llevaba…». */
+export function coletillasDe(r: Reparto, { tipo, datos: [dato] }: Pista): Coletillas | null {
+  if (tipo !== 'negacion' || !dato || esAlternativa(dato) || categoriaDe(dato.a) !== SOSPECHOSO) return null;
+  const s = r.sospechosos[dato.a]!;
+  return categoriaDe(dato.b) === LUGAR ? s.rematesLugar : s.rematesVeneno;
+}
+
+export function conColetilla(r: Reparto, pista: Pista, coletilla: number | undefined): Pista {
+  const suya = coletilla === undefined ? undefined : coletillasDe(r, pista)?.[coletilla];
+  return suya ? { ...pista, texto: `${pista.texto} ${suya}`, coletilla } : pista;
 }
 
 export function pistaForense(r: Reparto, tipo: PistaForense['tipo'], revela: Entidad): PistaForense {

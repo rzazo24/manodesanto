@@ -1,5 +1,5 @@
 MANO DE SANTO #1 (2027-01-01)
-Víctima: doña Gertrudis, casamentera. Unió a cuarenta parejas. Lo raro es que haya tardado tanto.
+Víctima: doña Filomena, cantante de zarzuela. Su último agudo rompió dos copas y una amistad.
 
 SOSPECHOSOS
 - Baltasar [luto, mano zurda]. Sepulturero. Pregunta por la salud con interés profesional.
@@ -40,7 +40,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #2 (2027-01-02)
-Víctima: don Saturnino, sastre. Tomó medidas a todo Madrid. Hoy se las toman a él.
+Víctima: don Baldomero, explorador. Descubrió un río que ya tenía nombre y dueño.
 
 SOSPECHOSOS
 - Baltasar [luto, mano zurda]. Sepulturero. Pregunta por la salud con interés profesional.
@@ -57,7 +57,7 @@ LUGARES
 
 PISTAS
 1. El arsénico no estuvo en la azotea.
-2. Don Práxedes no llevaba el acónito. Preguntó el precio y pidió otro más barato.
+2. Don Práxedes no llevaba el acónito. Ese no da intereses.
 3. Don Práxedes, quien llevaba el arsénico y quien estaba en el desván eran tres personas distintas.
 4. Quien estaba en el desván era de mano zurda.
 5. Forense: La víctima murió en el portal.
@@ -81,7 +81,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #3 (2027-01-03)
-Víctima: el coronel Barrientos, retirado. Sobrevivió a dos guerras y a ninguna merienda.
+Víctima: doña Casta, vidente. Vio venir muchas desgracias. Esta la pilló de espaldas.
 
 SOSPECHOSOS
 - Casilda [mano zurda]. Criada. Sabe qué manchas salen y cuáles conviene no mencionar.
@@ -122,7 +122,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #4 (2027-01-04)
-Víctima: don Hermógenes, maestro. Suspendió a medio barrio. El otro medio no iba a la escuela.
+Víctima: don Teófilo, filósofo. Dudaba de todo. De la cena, no lo suficiente.
 
 SOSPECHOSOS
 - Don Anselmo [anteojos, mano diestra]. Boticario. Despacha remedios y, cuando no funcionan, pésames.
@@ -161,7 +161,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #5 (2027-01-05)
-Víctima: doña Leocadia, tía rica. Llevaba veinte años anunciando su testamento. Alguien se cansó de esperar.
+Víctima: don Severo, censor. Tachaba todo lo que leía. Hoy lo tachan a él.
 
 SOSPECHOSOS
 - Eulalia [luto, mano diestra]. Cigarrera de Lavapiés. Fuma, jura y hereda, por ese orden.
@@ -201,7 +201,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #6 (2027-01-06)
-Víctima: don Cosme, inventor de un tónico. Su tónico lo curaba todo. No le dio tiempo a probarlo.
+Víctima: doña Brígida, suegra. Vino a pasar quince días en 1874. Por fin se marcha.
 
 SOSPECHOSOS
 - Doña Virtudes [anteojos, luto, mano diestra]. Beata de misa diaria. Reza por sus enemigos, con nombre y fecha.
@@ -241,7 +241,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #7 (2027-01-07)
-Víctima: don Abundio, invitado perpetuo. Repitió postre. No debió.
+Víctima: doña Leonor, escritora de folletines. Mataba a un personaje por entrega. Esta entrega era la suya.
 
 SOSPECHOSOS
 - Don Práxedes [anteojos, mano zurda]. Prestamista. Fía a los vivos y cobra a los herederos.
@@ -260,7 +260,7 @@ PISTAS
 1. Casilda no estuvo en el portal ni llevaba la cicuta.
 2. Quien llevaba la cicuta estaba en el patio.
 3. El arsénico no estuvo en el portal.
-4. Don Práxedes no llevaba la cicuta. Preguntó el precio y pidió otro más barato.
+4. Don Práxedes no llevaba la cicuta. Se lo ofrecieron como aval y no lo aceptó.
 5. Forense: La víctima presentaba vómitos, dolor de vientre y aliento a ajo.
 
 SOLUCIÓN
@@ -323,7 +323,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #9 (2027-01-09)
-Víctima: doña Casta, vidente. Vio venir muchas desgracias. Esta la pilló de espaldas.
+Víctima: don Ceferino, pintor de retratos. Sacaba favorecido a todo el mundo, menos a uno.
 
 SOSPECHOSOS
 - Don Anselmo [anteojos, mano diestra]. Boticario. Despacha remedios y, cuando no funcionan, pésames.
@@ -342,7 +342,7 @@ PISTAS
 1. Quien estaba en la azotea llevaba un veneno líquido.
 2. Quien llevaba el láudano estaba en el sótano.
 3. Una de dos: o don Anselmo llevaba el aceite fosforado, o la belladona estaba en la azotea. Las dos cosas, no.
-4. Doña Virtudes no llevaba el láudano. Ese lo reserva para la Cuaresma.
+4. Doña Virtudes no llevaba el láudano. Ese no viene en el devocionario.
 5. Forense: La víctima presentaba pupilas como alfileres, sueño invencible y respiración lentísima.
 
 SOLUCIÓN
@@ -365,7 +365,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #10 (2027-01-10)
-Víctima: don Melquíades, crítico teatral. Deja una reseña a medias y a nadie con pena.
+Víctima: don Honorio, juez jubilado. Dictó mil sentencias. Esta no admite recurso.
 
 SOSPECHOSOS
 - Don Práxedes [anteojos, mano zurda]. Prestamista. Fía a los vivos y cobra a los herederos.
@@ -407,7 +407,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #11 (2027-01-11)
-Víctima: Nicanor, organillero. Tocaba siempre la misma pieza. El barrio guarda un silencio agradecido.
+Víctima: don Leandro, poeta. Juraba que moriría de amor. Se le adelantaron.
 
 SOSPECHOSOS
 - Doña Virtudes [anteojos, luto, mano diestra]. Beata de misa diaria. Reza por sus enemigos, con nombre y fecha.
@@ -424,7 +424,7 @@ LUGARES
 
 PISTAS
 1. Doña Virtudes estaba en un sitio sin luz natural.
-2. Don Práxedes no estuvo en el desván. No pisa sitio que no pueda embargar.
+2. Don Práxedes no estuvo en el desván. Gastar suela sin cobrar intereses le parece un derroche.
 3. Quien llevaba la belladona no era doña Virtudes ni estuvo en el portal.
 4. Una de dos: o doña Virtudes estaba en el portal, o don Anselmo llevaba la cicuta. Las dos cosas, no.
 5. Forense: La víctima presentaba convulsiones, espalda arqueada y sonrisa forzada.
@@ -446,7 +446,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #12 (2027-01-12)
-Víctima: don Eufrasio, casero. Subía la renta cada vez que bajaba un ataúd.
+Víctima: don Liborio, orador. Prometió ser breve durante cuarenta años. Hoy lo ha sido.
 
 SOSPECHOSOS
 - Casilda [mano zurda]. Criada. Sabe qué manchas salen y cuáles conviene no mencionar.
@@ -485,7 +485,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #13 (2027-01-13)
-Víctima: doña Gertrudis, casamentera. Unió a cuarenta parejas. Lo raro es que haya tardado tanto.
+Víctima: don Pantaleón, prestidigitador. Hizo desaparecer un reloj en 1881. El dueño no lo olvidó.
 
 SOSPECHOSOS
 - Doña Virtudes [anteojos, luto, mano diestra]. Beata de misa diaria. Reza por sus enemigos, con nombre y fecha.
@@ -525,7 +525,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #14 (2027-01-14)
-Víctima: don Saturnino, sastre. Tomó medidas a todo Madrid. Hoy se las toman a él.
+Víctima: don Rufino, cobrador de tranvía. Avisaba de todas las paradas. De esta, no.
 
 SOSPECHOSOS
 - Doña Remedios [luto, mano diestra]. Viuda de tres maridos. El luto ya le sale a cuenta.
@@ -564,7 +564,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #15 (2027-01-15)
-Víctima: el coronel Barrientos, retirado. Sobrevivió a dos guerras y a ninguna merienda.
+Víctima: don Eleuterio, astrónomo. Predijo tres eclipses y el fin del mundo. Acertó a medias.
 
 SOSPECHOSOS
 - Doña Virtudes [anteojos, luto, mano diestra]. Beata de misa diaria. Reza por sus enemigos, con nombre y fecha.
@@ -583,7 +583,7 @@ PISTAS
 1. Don Fulgencio y Baltasar eran, no se sabe en qué orden, quien llevaba el ácido prúsico y quien estaba en la cocina.
 2. Quien llevaba la belladona estaba en un sitio con luz natural.
 3. Quien llevaba el ácido prúsico estaba en un sitio con luz natural.
-4. Don Fulgencio no estuvo en la azotea. No hace visitas sin cobrar antes.
+4. Don Fulgencio no estuvo en la azotea. Nadie le garantizó la merienda.
 5. Forense: La víctima presentaba pupilas dilatadas, boca seca y delirio.
 
 SOLUCIÓN
@@ -646,7 +646,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #17 (2027-01-17)
-Víctima: doña Leocadia, tía rica. Llevaba veinte años anunciando su testamento. Alguien se cansó de esperar.
+Víctima: doña Milagros, curandera. Curaba de palabra. No tuvo la última.
 
 SOSPECHOSOS
 - Doña Virtudes [anteojos, luto, mano diestra]. Beata de misa diaria. Reza por sus enemigos, con nombre y fecha.
@@ -688,7 +688,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #18 (2027-01-18)
-Víctima: don Cosme, inventor de un tónico. Su tónico lo curaba todo. No le dio tiempo a probarlo.
+Víctima: don Ovidio, traductor. Tradujo a los clásicos. Los clásicos no lo han perdonado.
 
 SOSPECHOSOS
 - Don Práxedes [anteojos, mano zurda]. Prestamista. Fía a los vivos y cobra a los herederos.
@@ -707,7 +707,7 @@ PISTAS
 1. Quien llevaba el ácido prúsico no vestía de luto.
 2. Quien estaba en el portal era de mano zurda.
 3. Don Práxedes y sor Escolástica eran, no se sabe en qué orden, quien llevaba el aceite fosforado y quien estaba en la azotea.
-4. Don Práxedes no estuvo en el portal. No pisa sitio que no pueda embargar.
+4. Don Práxedes no estuvo en el portal. Tasó el sitio de lejos y no valía el viaje.
 5. Forense: La víctima murió en la azotea.
 
 SOLUCIÓN
@@ -727,7 +727,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #19 (2027-01-19)
-Víctima: don Abundio, invitado perpetuo. Repitió postre. No debió.
+Víctima: don Cipriano, sereno. Abría todas las puertas del barrio y contaba lo que veía.
 
 SOSPECHOSOS
 - Baltasar [luto, mano zurda]. Sepulturero. Pregunta por la salud con interés profesional.
@@ -745,7 +745,7 @@ LUGARES
 PISTAS
 1. Baltasar no estuvo en el desván ni llevaba la digital.
 2. Quien llevaba la estricnina estaba en el desván.
-3. Don Práxedes no estuvo en la azotea. No pisa sitio que no pueda embargar.
+3. Don Práxedes no estuvo en la azotea. Allí no le debe dinero nadie, y se siente un extraño.
 4. Una de dos: o Baltasar estaba en el desván, o la digital estaba en la azotea. Las dos cosas, no.
 5. Forense: La víctima presentaba convulsiones, espalda arqueada y sonrisa forzada.
 
@@ -771,7 +771,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #20 (2027-01-20)
-Víctima: don Tadeo, notario. Dio fe de todo menos de lo suyo.
+Víctima: don Primitivo, dentista. Decía siempre que no iba a doler. Nadie le creyó nunca.
 
 SOSPECHOSOS
 - Don Fulgencio [anteojos, mano diestra]. Médico. Firma la defunción antes de la visita, por ir ganando tiempo.
@@ -814,7 +814,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #21 (2027-01-21)
-Víctima: doña Casta, vidente. Vio venir muchas desgracias. Esta la pilló de espaldas.
+Víctima: el coronel Barrientos, retirado. Sobrevivió a dos guerras y a ninguna merienda.
 
 SOSPECHOSOS
 - Don Práxedes [anteojos, mano zurda]. Prestamista. Fía a los vivos y cobra a los herederos.
@@ -832,7 +832,7 @@ LUGARES
 PISTAS
 1. Quien estaba en el oratorio no vestía de luto.
 2. Don Anselmo y doña Virtudes eran, no se sabe en qué orden, quien llevaba la digital y quien estaba en el desván.
-3. Don Anselmo no llevaba la digital. Ese lo vende; regalarlo, jamás.
+3. Don Anselmo no llevaba la digital. Ese lo tiene contado. Los clientes, no tanto.
 4. El aceite fosforado no estuvo en el oratorio.
 5. Forense: La víctima presentaba aliento que brilla a oscuras, piel amarilla y quemazón en la garganta.
 
@@ -854,7 +854,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #22 (2027-01-22)
-Víctima: don Melquíades, crítico teatral. Deja una reseña a medias y a nadie con pena.
+Víctima: don Perfecto, inspector de pesos y medidas. Encontraba defectos en todo. Alguien se los encontró a él.
 
 SOSPECHOSOS
 - Don Fulgencio [anteojos, mano diestra]. Médico. Firma la defunción antes de la visita, por ir ganando tiempo.
@@ -894,7 +894,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #23 (2027-01-23)
-Víctima: Nicanor, organillero. Tocaba siempre la misma pieza. El barrio guarda un silencio agradecido.
+Víctima: doña Paz, pleiteante. Tenía once pleitos abiertos. Se archivan todos.
 
 SOSPECHOSOS
 - Don Práxedes [anteojos, mano zurda]. Prestamista. Fía a los vivos y cobra a los herederos.
@@ -911,7 +911,7 @@ LUGARES
 
 PISTAS
 1. Una de dos: o doña Virtudes estaba en la cocina, o la belladona estaba en el oratorio. Las dos cosas, no.
-2. Doña Virtudes no estuvo en la cocina. Solo entra donde haya alguien a quien criticar.
+2. Doña Virtudes no estuvo en la cocina. No va a ninguna parte sin que la vean llegar.
 3. Eulalia no estuvo en la cocina ni llevaba la cicuta.
 4. Quien llevaba la cicuta era de mano diestra.
 5. Forense: La víctima presentaba aliento que brilla a oscuras, piel amarilla y quemazón en la garganta.
@@ -934,7 +934,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #24 (2027-01-24)
-Víctima: don Eufrasio, casero. Subía la renta cada vez que bajaba un ataúd.
+Víctima: doña Petronila, profesora de piano. Enseñó paciencia a tres generaciones de vecinos. Piano, a ninguna.
 
 SOSPECHOSOS
 - Sor Escolástica [mano zurda]. Monja enfermera, de hábito blanco. Ningún paciente se le ha quejado dos veces.
@@ -973,7 +973,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #25 (2027-01-25)
-Víctima: doña Gertrudis, casamentera. Unió a cuarenta parejas. Lo raro es que haya tardado tanto.
+Víctima: doña Amparo, madrina de medio barrio. Tenía cincuenta ahijados y un solo testamento.
 
 SOSPECHOSOS
 - Baltasar [luto, mano zurda]. Sepulturero. Pregunta por la salud con interés profesional.
@@ -990,7 +990,7 @@ LUGARES
 
 PISTAS
 1. Quien llevaba la digital estaba en un sitio sin luz natural.
-2. Casilda no estuvo en el portal. Ese suelo no lo friega ni muerta.
+2. Casilda no estuvo en el portal. Por lo que le pagan, allí no entra.
 3. Quien llevaba el arsénico vestía de luto.
 4. Quien estaba en el portal no era doña Virtudes ni llevaba el arsénico.
 5. Forense: La víctima presentaba piernas paralizadas, frío que sube desde los pies y cabeza clara hasta el final.
@@ -1015,7 +1015,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #26 (2027-01-26)
-Víctima: don Saturnino, sastre. Tomó medidas a todo Madrid. Hoy se las toman a él.
+Víctima: don Zoilo, genealogista. Le encontró un abuelo pirata a quien no debía.
 
 SOSPECHOSOS
 - Don Anselmo [anteojos, mano diestra]. Boticario. Despacha remedios y, cuando no funcionan, pésames.
@@ -1032,7 +1032,7 @@ LUGARES
 
 PISTAS
 1. Quien llevaba la belladona no vestía de luto.
-2. Eulalia no estuvo en la alcoba. Habría dejado ceniza: fuma como una locomotora.
+2. Eulalia no estuvo en la alcoba. Trabaja a destajo y no pierde el jornal en paseos.
 3. Una de dos: o don Anselmo llevaba el aceite fosforado, o Eulalia llevaba la belladona. Las dos cosas, no.
 4. Quien estaba en el portal no era Casilda ni llevaba el ácido prúsico.
 5. Forense: La víctima murió en la alcoba.
@@ -1054,7 +1054,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #27 (2027-01-27)
-Víctima: el coronel Barrientos, retirado. Sobrevivió a dos guerras y a ninguna merienda.
+Víctima: doña Obdulia, espiritista. Hablaba con los muertos. Ahora tendrá que escucharlos.
 
 SOSPECHOSOS
 - Don Anselmo [anteojos, mano diestra]. Boticario. Despacha remedios y, cuando no funcionan, pésames.
@@ -1096,7 +1096,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #28 (2027-01-28)
-Víctima: don Hermógenes, maestro. Suspendió a medio barrio. El otro medio no iba a la escuela.
+Víctima: doña Pura, vecina enterada. Lo sabía todo de todos. Era demasiado para una sola persona.
 
 SOSPECHOSOS
 - Don Práxedes [anteojos, mano zurda]. Prestamista. Fía a los vivos y cobra a los herederos.
@@ -1136,7 +1136,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #29 (2027-01-29)
-Víctima: doña Leocadia, tía rica. Llevaba veinte años anunciando su testamento. Alguien se cansó de esperar.
+Víctima: Nicanor, organillero. Tocaba siempre la misma pieza. El barrio guarda un silencio agradecido.
 
 SOSPECHOSOS
 - Casilda [mano zurda]. Criada. Sabe qué manchas salen y cuáles conviene no mencionar.
@@ -1180,7 +1180,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #30 (2027-01-30)
-Víctima: don Cosme, inventor de un tónico. Su tónico lo curaba todo. No le dio tiempo a probarlo.
+Víctima: don Gervasio, jugador de cartas. Guardaba siempre un as en la manga. No era el que hacía falta.
 
 SOSPECHOSOS
 - Eulalia [luto, mano diestra]. Cigarrera de Lavapiés. Fuma, jura y hereda, por ese orden.
@@ -1220,7 +1220,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #31 (2027-01-31)
-Víctima: don Abundio, invitado perpetuo. Repitió postre. No debió.
+Víctima: doña Angustias, hipocondríaca. Llevaba cuarenta años avisando. Tenía razón.
 
 SOSPECHOSOS
 - Don Anselmo [anteojos, mano diestra]. Boticario. Despacha remedios y, cuando no funcionan, pésames.
@@ -1237,7 +1237,7 @@ LUGARES
 
 PISTAS
 1. El acónito no estuvo en el oratorio.
-2. Don Anselmo no estuvo en el oratorio. Cobra por desplazamiento y nadie le pagó.
+2. Don Anselmo no estuvo en el oratorio. No va donde no pueda colgar la lista de precios.
 3. Quien llevaba la belladona gastaba anteojos.
 4. Don Anselmo y don Fulgencio eran, no se sabe en qué orden, quien llevaba la estricnina y quien estaba en la azotea.
 5. Forense: La víctima presentaba pupilas dilatadas, boca seca y delirio.
@@ -1260,7 +1260,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #32 (2027-02-01)
-Víctima: don Tadeo, notario. Dio fe de todo menos de lo suyo.
+Víctima: doña Engracia, modista. Nunca entregó un vestido a tiempo. A su entierro llegará puntual.
 
 SOSPECHOSOS
 - Baltasar [luto, mano zurda]. Sepulturero. Pregunta por la salud con interés profesional.
@@ -1301,7 +1301,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #33 (2027-02-02)
-Víctima: doña Casta, vidente. Vio venir muchas desgracias. Esta la pilló de espaldas.
+Víctima: doña Hortensia, florista. Vendía coronas al por mayor. Hoy se lleva una de balde.
 
 SOSPECHOSOS
 - Don Anselmo [anteojos, mano diestra]. Boticario. Despacha remedios y, cuando no funcionan, pésames.
@@ -1320,7 +1320,7 @@ PISTAS
 1. Don Anselmo y don Fulgencio eran, no se sabe en qué orden, quien llevaba el acónito y quien estaba en la rebotica.
 2. Una de dos: o doña Remedios llevaba la digital, o don Fulgencio estaba en la rebotica. Las dos cosas, no.
 3. Quien llevaba la belladona gastaba anteojos.
-4. Doña Remedios no estuvo en el desván. Con esas faldas habría barrido hasta las pruebas.
+4. Doña Remedios no estuvo en el desván. Allí no conoció a ninguno de sus maridos.
 5. Forense: La víctima presentaba hormigueo en la lengua, cara entumecida y sudor frío.
 
 SOLUCIÓN
@@ -1360,7 +1360,7 @@ PISTAS
 1. Casilda, quien llevaba el ácido prúsico y quien estaba en el oratorio eran tres personas distintas.
 2. Quien estaba en el portal gastaba anteojos.
 3. Quien estaba en el oratorio era de mano zurda.
-4. Don Práxedes no llevaba el láudano. Preguntó el precio y pidió otro más barato.
+4. Don Práxedes no llevaba el láudano. Ese no da intereses.
 5. Forense: La víctima murió en el portal.
 
 SOLUCIÓN
@@ -1380,7 +1380,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #35 (2027-02-04)
-Víctima: Nicanor, organillero. Tocaba siempre la misma pieza. El barrio guarda un silencio agradecido.
+Víctima: doña Sinforosa, ama de huéspedes. Aguaba el caldo y contaba los garbanzos. Faltaba uno.
 
 SOSPECHOSOS
 - Don Anselmo [anteojos, mano diestra]. Boticario. Despacha remedios y, cuando no funcionan, pésames.
@@ -1422,7 +1422,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #36 (2027-02-05)
-Víctima: don Eufrasio, casero. Subía la renta cada vez que bajaba un ataúd.
+Víctima: don Macario, ajedrecista. Veía venir diez jugadas. Fue la undécima.
 
 SOSPECHOSOS
 - Sor Escolástica [mano zurda]. Monja enfermera, de hábito blanco. Ningún paciente se le ha quejado dos veces.
@@ -1462,7 +1462,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #37 (2027-02-06)
-Víctima: doña Gertrudis, casamentera. Unió a cuarenta parejas. Lo raro es que haya tardado tanto.
+Víctima: don Abundio, invitado perpetuo. Repitió postre. No debió.
 
 SOSPECHOSOS
 - Eulalia [luto, mano diestra]. Cigarrera de Lavapiés. Fuma, jura y hereda, por ese orden.
@@ -1481,7 +1481,7 @@ PISTAS
 1. Una de dos: o Eulalia estaba en el sótano, o el ácido prúsico estaba en la azotea. Las dos cosas, no.
 2. El ácido prúsico no estuvo en el portal.
 3. Quien llevaba la estricnina estaba en la azotea.
-4. Don Práxedes no llevaba la estricnina. Preguntó el precio y pidió otro más barato.
+4. Don Práxedes no llevaba la estricnina. Se lo ofrecieron como aval y no lo aceptó.
 5. Forense: La víctima presentaba aliento a almendras amargas, piel sonrosada y muerte fulminante.
 
 SOLUCIÓN
@@ -1503,7 +1503,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #38 (2027-02-07)
-Víctima: don Saturnino, sastre. Tomó medidas a todo Madrid. Hoy se las toman a él.
+Víctima: don Isidoro, corrector de imprenta. Murió como vivió: señalando una errata.
 
 SOSPECHOSOS
 - Don Fulgencio [anteojos, mano diestra]. Médico. Firma la defunción antes de la visita, por ir ganando tiempo.
@@ -1543,7 +1543,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #39 (2027-02-08)
-Víctima: el coronel Barrientos, retirado. Sobrevivió a dos guerras y a ninguna merienda.
+Víctima: doña Rita, lotera. Repartió la suerte entre los demás. No se guardó ninguna.
 
 SOSPECHOSOS
 - Don Anselmo [anteojos, mano diestra]. Boticario. Despacha remedios y, cuando no funcionan, pésames.
@@ -1584,7 +1584,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #40 (2027-02-09)
-Víctima: don Hermógenes, maestro. Suspendió a medio barrio. El otro medio no iba a la escuela.
+Víctima: don Nemesio, padrino de duelos. Asistió a treinta duelos sin un rasguño. Se confió.
 
 SOSPECHOSOS
 - Casilda [mano zurda]. Criada. Sabe qué manchas salen y cuáles conviene no mencionar.
@@ -1625,7 +1625,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #41 (2027-02-10)
-Víctima: doña Leocadia, tía rica. Llevaba veinte años anunciando su testamento. Alguien se cansó de esperar.
+Víctima: don Ambrosio, barbero. Hablaba sin parar, navaja en mano. Nadie le llevó nunca la contraria.
 
 SOSPECHOSOS
 - Baltasar [luto, mano zurda]. Sepulturero. Pregunta por la salud con interés profesional.
@@ -1706,7 +1706,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #43 (2027-02-12)
-Víctima: don Abundio, invitado perpetuo. Repitió postre. No debió.
+Víctima: el capitán Olmedo, navegante. Sobrevivió a cuatro naufragios. A Madrid, que no tiene mar, no.
 
 SOSPECHOSOS
 - Don Práxedes [anteojos, mano zurda]. Prestamista. Fía a los vivos y cobra a los herederos.
@@ -1725,7 +1725,7 @@ PISTAS
 1. Quien estaba en la cocina llevaba un veneno en polvo.
 2. Una de dos: o Casilda estaba en el patio, o el ácido prúsico estaba en el patio. Las dos cosas, no.
 3. El láudano no estuvo en el portal.
-4. Don Práxedes no llevaba el arsénico. Preguntó el precio y pidió otro más barato.
+4. Don Práxedes no llevaba el arsénico. Ese no se puede empeñar dos veces.
 5. Forense: La víctima presentaba vómitos, dolor de vientre y aliento a ajo.
 
 SOLUCIÓN
@@ -1747,7 +1747,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #44 (2027-02-13)
-Víctima: don Tadeo, notario. Dio fe de todo menos de lo suyo.
+Víctima: don Plácido, funcionario. Lo dejaba todo para mañana. Por una vez, no ha habido.
 
 SOSPECHOSOS
 - Doña Virtudes [anteojos, luto, mano diestra]. Beata de misa diaria. Reza por sus enemigos, con nombre y fecha.
@@ -1786,7 +1786,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #45 (2027-02-14)
-Víctima: doña Casta, vidente. Vio venir muchas desgracias. Esta la pilló de espaldas.
+Víctima: don Blas, relojero. Siempre llegaba con diez minutos de adelanto. Hoy también.
 
 SOSPECHOSOS
 - Don Práxedes [anteojos, mano zurda]. Prestamista. Fía a los vivos y cobra a los herederos.
@@ -1827,7 +1827,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #46 (2027-02-15)
-Víctima: don Melquíades, crítico teatral. Deja una reseña a medias y a nadie con pena.
+Víctima: don Fermín, cartero. Leía las postales antes de entregarlas. Una se lo tomó a mal.
 
 SOSPECHOSOS
 - Eulalia [luto, mano diestra]. Cigarrera de Lavapiés. Fuma, jura y hereda, por ese orden.
@@ -1869,7 +1869,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #47 (2027-02-16)
-Víctima: Nicanor, organillero. Tocaba siempre la misma pieza. El barrio guarda un silencio agradecido.
+Víctima: doña Leocadia, tía rica. Llevaba veinte años anunciando su testamento. Alguien se cansó de esperar.
 
 SOSPECHOSOS
 - Sor Escolástica [mano zurda]. Monja enfermera, de hábito blanco. Ningún paciente se le ha quejado dos veces.
@@ -1908,7 +1908,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #48 (2027-02-17)
-Víctima: don Eufrasio, casero. Subía la renta cada vez que bajaba un ataúd.
+Víctima: don Evaristo, político retirado. Cumplió una sola promesa: la de no volver a presentarse.
 
 SOSPECHOSOS
 - Eulalia [luto, mano diestra]. Cigarrera de Lavapiés. Fuma, jura y hereda, por ese orden.
@@ -1926,7 +1926,7 @@ LUGARES
 PISTAS
 1. Doña Virtudes, quien llevaba el arsénico y quien estaba en el sótano eran tres personas distintas.
 2. Doña Virtudes estaba en un sitio sin luz natural.
-3. Don Práxedes no llevaba la cicuta. Preguntó el precio y pidió otro más barato.
+3. Don Práxedes no llevaba la cicuta. Ese no da intereses.
 4. Doña Virtudes no llevaba la cicuta. Ese lo reserva para la Cuaresma.
 5. Forense: La víctima murió en el sótano.
 
@@ -1947,7 +1947,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #49 (2027-02-18)
-Víctima: doña Gertrudis, casamentera. Unió a cuarenta parejas. Lo raro es que haya tardado tanto.
+Víctima: doña Visitación, visita de los jueves. Nunca encontraba el momento de irse. Se lo han encontrado.
 
 SOSPECHOSOS
 - Eulalia [luto, mano diestra]. Cigarrera de Lavapiés. Fuma, jura y hereda, por ese orden.
@@ -1963,8 +1963,8 @@ LUGARES
 - La rebotica [sin luz natural]. Donde se preparan las fórmulas y se rebajan los jarabes.
 
 PISTAS
-1. Eulalia no estuvo en el patio. Habría dejado ceniza: fuma como una locomotora.
-2. Eulalia no llevaba el ácido prúsico. Con ese no hay quien líe un cigarro.
+1. Eulalia no estuvo en el patio. Allí no dejan jurar en voz alta.
+2. Eulalia no llevaba el ácido prúsico. Por ese no da ni una colilla.
 3. Eulalia y doña Virtudes eran, no se sabe en qué orden, quien llevaba la belladona y quien estaba en el sótano.
 4. Quien estaba en el patio era de mano diestra.
 5. Forense: La víctima presentaba pulso irregular, visión amarillenta y halos alrededor de las luces.
@@ -2003,7 +2003,7 @@ LUGARES
 
 PISTAS
 1. El aceite fosforado no estuvo en el oratorio.
-2. Don Anselmo no llevaba el ácido prúsico. Ese lo vende; regalarlo, jamás.
+2. Don Anselmo no llevaba el ácido prúsico. Ese no sale sin factura.
 3. Sor Escolástica no estuvo en el portal ni llevaba el ácido prúsico.
 4. Quien llevaba el láudano estaba en la azotea.
 5. Forense: La víctima murió en el portal.
@@ -2027,7 +2027,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #51 (2027-02-20)
-Víctima: el coronel Barrientos, retirado. Sobrevivió a dos guerras y a ninguna merienda.
+Víctima: doña Prudencia, domadora de leones. Metió mil veces la cabeza en la boca del león. Se confió con las visitas.
 
 SOSPECHOSOS
 - Doña Remedios [luto, mano diestra]. Viuda de tres maridos. El luto ya le sale a cuenta.
@@ -2043,7 +2043,7 @@ LUGARES
 - El oratorio [sin luz natural]. Para pedir perdón. Hay quien lo pide por adelantado.
 
 PISTAS
-1. Doña Virtudes no estuvo en el portal. Solo entra donde haya alguien a quien criticar.
+1. Doña Virtudes no estuvo en el portal. No va a ninguna parte sin que la vean llegar.
 2. Quien llevaba el ácido prúsico era de mano diestra.
 3. El láudano no estuvo en el portal.
 4. Sor Escolástica, quien llevaba la estricnina y quien estaba en el sótano eran tres personas distintas.
@@ -2067,7 +2067,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #52 (2027-02-21)
-Víctima: don Hermógenes, maestro. Suspendió a medio barrio. El otro medio no iba a la escuela.
+Víctima: doña Candelaria, actriz. Ensayó esta escena cientos de veces. Hoy no ha salido a saludar.
 
 SOSPECHOSOS
 - Don Práxedes [anteojos, mano zurda]. Prestamista. Fía a los vivos y cobra a los herederos.
@@ -2106,7 +2106,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #53 (2027-02-22)
-Víctima: doña Leocadia, tía rica. Llevaba veinte años anunciando su testamento. Alguien se cansó de esperar.
+Víctima: el marqués de Valdehueca, arruinado. Lo vendió todo menos el escudo. Nadie hizo oferta.
 
 SOSPECHOSOS
 - Don Práxedes [anteojos, mano zurda]. Prestamista. Fía a los vivos y cobra a los herederos.
@@ -2123,7 +2123,7 @@ LUGARES
 
 PISTAS
 1. Quien estaba en la cocina no era sor Escolástica ni llevaba el acónito.
-2. Sor Escolástica no llevaba el láudano. La superiora se lo tiene racionado.
+2. Sor Escolástica no llevaba el láudano. Ese no lo cubre la limosna.
 3. El láudano no estuvo en la cocina.
 4. Don Fulgencio no estuvo en el desván ni llevaba la cicuta.
 5. Forense: La víctima presentaba piernas paralizadas, frío que sube desde los pies y cabeza clara hasta el final.
@@ -2147,7 +2147,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #54 (2027-02-23)
-Víctima: don Cosme, inventor de un tónico. Su tónico lo curaba todo. No le dio tiempo a probarlo.
+Víctima: don Lucas, torero retirado. Dejó los toros para morir de viejo. No era mala idea.
 
 SOSPECHOSOS
 - Don Anselmo [anteojos, mano diestra]. Boticario. Despacha remedios y, cuando no funcionan, pésames.
@@ -2187,7 +2187,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #55 (2027-02-24)
-Víctima: don Abundio, invitado perpetuo. Repitió postre. No debió.
+Víctima: doña Gertrudis, casamentera. Unió a cuarenta parejas. Lo raro es que haya tardado tanto.
 
 SOSPECHOSOS
 - Eulalia [luto, mano diestra]. Cigarrera de Lavapiés. Fuma, jura y hereda, por ese orden.
@@ -2228,7 +2228,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #56 (2027-02-25)
-Víctima: don Tadeo, notario. Dio fe de todo menos de lo suyo.
+Víctima: doña Úrsula, maestra de urbanidad. Tenía una norma para cada ocasión. Para esta, ninguna.
 
 SOSPECHOSOS
 - Casilda [mano zurda]. Criada. Sabe qué manchas salen y cuáles conviene no mencionar.
@@ -2267,7 +2267,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #57 (2027-02-26)
-Víctima: doña Casta, vidente. Vio venir muchas desgracias. Esta la pilló de espaldas.
+Víctima: doña Consuelo, optimista. Decía que lo peor ya había pasado.
 
 SOSPECHOSOS
 - Doña Virtudes [anteojos, luto, mano diestra]. Beata de misa diaria. Reza por sus enemigos, con nombre y fecha.
@@ -2286,7 +2286,7 @@ PISTAS
 1. Doña Virtudes, quien llevaba el ácido prúsico y quien estaba en la alcoba eran tres personas distintas.
 2. Quien llevaba la estricnina era de mano diestra.
 3. Doña Virtudes no estuvo en la cocina. Solo entra donde haya alguien a quien criticar.
-4. Don Anselmo no estuvo en la alcoba. Cobra por desplazamiento y nadie le pagó.
+4. Don Anselmo no estuvo en la alcoba. Preguntó si había clientes y perdió el interés.
 5. Forense: La víctima presentaba pupilas como alfileres, sueño invencible y respiración lentísima.
 
 SOLUCIÓN
@@ -2306,7 +2306,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #58 (2027-02-27)
-Víctima: don Melquíades, crítico teatral. Deja una reseña a medias y a nadie con pena.
+Víctima: doña Tránsito, plañidera. Lloró en trescientos entierros. En este no llora nadie.
 
 SOSPECHOSOS
 - Baltasar [luto, mano zurda]. Sepulturero. Pregunta por la salud con interés profesional.
@@ -2346,7 +2346,7 @@ CÓMO SE DEDUCE
 ============================================================
 
 MANO DE SANTO #59 (2027-02-28)
-Víctima: Nicanor, organillero. Tocaba siempre la misma pieza. El barrio guarda un silencio agradecido.
+Víctima: doña Cayetana, coleccionista de abanicos. Tenía trescientos abanicos y una sola lengua. Le bastaba.
 
 SOSPECHOSOS
 - Sor Escolástica [mano zurda]. Monja enfermera, de hábito blanco. Ningún paciente se le ha quejado dos veces.
@@ -2363,7 +2363,7 @@ LUGARES
 
 PISTAS
 1. Casilda, una de dos: o llevaba el arsénico o estaba en la azotea. Las dos cosas, no.
-2. Sor Escolástica no estuvo en el sótano. Las monjas van de dos en dos y no encontró pareja.
+2. Sor Escolástica no estuvo en el sótano. La regla del convento no lo prohíbe, pero lo insinúa.
 3. Doña Remedios, quien llevaba la estricnina y quien estaba en el desván eran tres personas distintas.
 4. Casilda estaba en un sitio sin luz natural.
 5. Forense: La víctima presentaba convulsiones, espalda arqueada y sonrisa forzada.

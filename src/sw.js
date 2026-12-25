@@ -19,9 +19,9 @@ self.addEventListener('activate', (e) => {
 });
 
 /** La red, salvo que falle o tarde demasiado: entonces, la copia guardada. */
-async function pagina(peticion) {
+async function pagina(peticion, ruta) {
   const red = fetch(peticion);
-  const copia = await guardado('/').catch(() => undefined);
+  const copia = await guardado(ruta).catch(() => undefined);
   if (!copia) return red;
   const tarde = new Promise((listo) => { setTimeout(() => listo(copia), PACIENCIA); });
   return Promise.race([red.then((r) => (r.status >= 500 ? copia : r)), tarde]).catch(() => copia);
@@ -31,7 +31,9 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/_vercel/')) return;
   if (e.request.mode === 'navigate') {
-    if (url.pathname === '/') e.respondWith(pagina(e.request));
+    // Una página por idioma, y las dos se guardan juntas.
+    const ruta = { '/': '/', '/en': '/en/', '/en/': '/en/' }[url.pathname];
+    if (ruta) e.respondWith(pagina(e.request, ruta));
     return;
   }
   e.respondWith(guardado(e.request).catch(() => undefined).then((copia) => copia ?? fetch(e.request)));

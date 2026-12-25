@@ -23,7 +23,7 @@ const sinConexion: Plugin = {
       .sort();
     const suma = createHash('sha256');
     for (const a of archivos) suma.update(a).update(readFileSync(join(dir, a)));
-    const rutas = archivos.map((a) => (a === 'index.html' ? '/' : `/${a}`));
+    const rutas = archivos.map((a) => `/${a}`.replace(/\/index\.html$/, '/'));
     const plantilla = readFileSync('src/sw.js', 'utf8');
     writeFileSync(join(dir, 'sw.js'), plantilla
       .replace('__VERSION__', suma.update(plantilla).digest('hex').slice(0, 12))
@@ -36,5 +36,9 @@ export default defineConfig(({ command, mode }) => {
   if (command === 'build' && !loadEnv(mode, process.cwd(), 'VITE_').VITE_SEMILLA) {
     throw new Error('Falta VITE_SEMILLA. En local va en .env.local; en Vercel, en Settings > Environment Variables.');
   }
-  return { plugins: [visitas, sinConexion] };
+  return {
+    plugins: [visitas, sinConexion],
+    // Una página por idioma. Solo cambia la cabecera: el juego es el mismo.
+    build: { rolldownOptions: { input: ['index.html', 'en/index.html'] } },
+  };
 });

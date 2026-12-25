@@ -44,6 +44,8 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 
 - **Firma**: tipos de pista más orden de deducción por tandas, sin nombres. **Apertura**: dónde sale el primer ✓ y si lo regala una pista. Están en `src/logica/firma.ts`.
 - Ni la firma ni la apertura se repiten en días consecutivos. La apertura de cada día sale de un calendario por bloques, sin generar el caso de la víspera.
+- **Víctimas**: 60, en rotación fija; ninguna repite en 60 días. La esquela no puede dar pistas: ni venenos, ni síntomas, ni lugares, ni rasgos.
+- **Coletillas** (el remate de «no estuvo en…» y «no llevaba…»): cuatro por sospechoso y tipo, por turnos; ninguna repite en 7 días. El turno se saca de los días anteriores, después de generar el caso: no toca ni el sorteo ni la solución. Valen para cualquier lugar o veneno y no aportan datos.
 - En 365 días: más de 200 firmas y ninguna por encima del 5 %. Si la firma o la apertura más común supera el 20 %, parar y avisar.
 
 ## Reglas del código de lógica
@@ -98,7 +100,10 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - La redacción de pistas y explicaciones está en `src/logica/lengua.ts` (español) e `ingles.ts`; la interfaz, en `src/ui/textos.ts`. Ningún texto visible va suelto en otro archivo.
 - Texto nuevo en español, texto nuevo en inglés: sin él no compila o falla `tests/ingles.test.ts`, que además lee las pistas inglesas y comprueba que dicen lo mismo.
 - El inglés se adapta, no se calca: el mismo humor seco, y ninguna pista ambigua. Los nombres propios no se traducen.
-- El botón de idioma está solo en la portada y en el cartel de espera. Manda lo último elegido; si no hay nada, español, salvo que el navegador pida inglés y ninguna lengua de España.
+- Cada idioma tiene su dirección, `/` y `/en/`: es el mismo juego, con la misma partida, racha y copia sin conexión. `en/index.html` solo cambia los textos de la cabecera; lo vigila `tests/paginas.test.ts`. La imagen inglesa es `public/compartir-en.jpg`.
+- `/en/` abre siempre en inglés, sin cambiar lo que el jugador tenga elegido. Al cambiar de idioma, cambia la dirección.
+- Bajo el lema inglés va una nota que explica el nombre. En español no hace falta.
+- El botón de idioma está solo en la portada y en el cartel de espera. En `/` manda lo último elegido; si no hay nada, español, salvo que el navegador pida inglés y ninguna lengua de España.
 - Cambiar de idioma no toca la partida, el tiempo ni la racha.
 - El README también está en los dos idiomas (`README.md` y `README.en.md`): se cambian a la vez.
 
@@ -118,6 +123,6 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - Botón de compartir sin spoilers, con este formato exacto y, en la línea siguiente, la dirección de la web:
   `Mano de Santo #1: resuelto en 3:40, a la primera 💀`
   `Mano de Santo #1: resuelto en 3:40, con 2 acusaciones fallidas 💀` (en singular, «con 1 acusación fallida»)
-- En inglés: `solved in 3:40, at the first attempt 💀`, `with 1 failed accusation`, `with 2 failed accusations`.
+- En inglés, con la dirección de `/en/`: `solved in 3:40, at the first attempt 💀`, `with 1 failed accusation`, `with 2 failed accusations`.
 - Repetir una acusación ya fallada no suma otro fallo, tampoco tras recargar: se avisa con «Eso ya se lo dijo al juez.»
 - En Acusar se ven los ✓ del jugador; en pantallas anchas, la cuadrícula entera.

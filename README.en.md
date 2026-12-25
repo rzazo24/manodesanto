@@ -4,11 +4,11 @@
 
 *Shake well before killing.*
 
-[![A blue apothecary’s bottle with a label in Spanish: “Mano de Santo. Shake before killing”](public/compartir.jpg)](https://manodesanto.vercel.app)
+[![A blue apothecary’s bottle labelled “Mano de Santo. Shake well before killing”](public/compartir-en.jpg)](https://manodesanto.vercel.app/en/)
 
 A daily deduction game, in Spanish and English. An apothecary’s shop in Madrid, 1890: every day a corpse turns up, along with three suspects, three poisons and three places. Find out who did it, with what and where.
 
-**[Play at manodesanto.vercel.app](https://manodesanto.vercel.app)**. The first case comes out on 1 January 2027; until then, you can practise with the tutorial.
+**[Play at manodesanto.vercel.app/en](https://manodesanto.vercel.app/en/)**. The first case comes out on 1 January 2027; until then, you can practise with the tutorial.
 
 *Mano de santo*, literally “a saint’s hand”, is what Spanish speakers call a remedy that works wonders. Here, results vary.
 
