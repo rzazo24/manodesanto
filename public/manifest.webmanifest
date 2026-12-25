@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Mano de Santo",
+  "short_name": "Mano de Santo",
+  "description": "Un caso de envenenamiento al día en una botica de Madrid, 1890. Agítese antes de matar.",
+  "lang": "es-ES",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#14296f",
+  "theme_color": "#14296f",
+  "categories": ["games"],
+  "icons": [
+    { "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/iconos/icono-recortable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

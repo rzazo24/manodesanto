@@ -1,0 +1,12 @@
+<!-- Original de public/iconos/*.png. El frasco cabe en el círculo central: Android puede recortar el resto. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="v"><stop offset="0" stop-color="#0c1b4f"/><stop offset=".08" stop-color="#14296f"/><stop offset=".16" stop-color="#3554b8"/><stop offset=".28" stop-color="#14296f"/><stop offset=".8" stop-color="#14296f"/><stop offset=".92" stop-color="#213c98"/><stop offset="1" stop-color="#0c1b4f"/></linearGradient>
+  </defs>
+  <path d="M0 0h512v512H0z" fill="#dccb9d"/>
+  <g transform="translate(56 62.250) scale(12.500)">
+    <path d="M12 2h8v3h-1v5l6 5v14H7V15l6-5V5h-1z" fill="url(#v)"/>
+    <path d="M9 17h14v9H9z" fill="#f9f1da"/>
+    <path d="M12.500 18.800l7 5.400M19.500 18.800l-7 5.400" stroke="#a3201a" stroke-width="2"/>
+  </g>
+</svg>

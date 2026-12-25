@@ -14,6 +14,7 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 
 - Vite + TypeScript estricto. Sin backend. Despliegue estático en Vercel.
 - Repo: https://github.com/rzazo24/manodesanto
+- Instalable (PWA) y jugable sin conexión, sin paquetes: `public/manifest.webmanifest`, y `src/sw.js`, que `vite.config.ts` completa al compilar. Con conexión manda siempre la red. En desarrollo no se registra.
 - Visitas con Vercel Analytics: un script de la propia web, sin paquete, que `vite.config.ts` añade solo en producción. No se le mandan datos de la partida.
 - Antes de añadir una dependencia de ejecución, pregunta.
 
