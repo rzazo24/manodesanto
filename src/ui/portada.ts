@@ -1,4 +1,4 @@
-/** Qué dicen los botones de la portada del caso. Sin DOM, para poder comprobarlo. */
+/** Qué dicen los botones de la portada del caso y del cartel de espera. Sin DOM, para poder comprobarlo. */
 import type { Guardado } from './guardado.ts';
 import type { Textos } from './textos.ts';
 
@@ -23,3 +23,8 @@ export function botones({ partida, iniciado }: Pick<Guardado, 'partida' | 'inici
     trasTutorial: aMedias ?? textos.tutorial.abrirHoy,
   };
 }
+
+/** Los dos primeros del cartel de espera: el principal y el segundo. */
+export const botonesDeEspera = (aprendido: boolean, textos: Textos): { que: 'tutorial' | 'ensayos'; rotulo: string }[] => (aprendido
+  ? [{ que: 'ensayos', rotulo: textos.ensayos.jugar }, { que: 'tutorial', rotulo: textos.aprender }]
+  : [{ que: 'tutorial', rotulo: textos.portada.aprenderPrimero }, { que: 'ensayos', rotulo: textos.ensayos.yaSabe }]);

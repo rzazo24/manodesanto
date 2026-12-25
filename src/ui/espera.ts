@@ -6,6 +6,7 @@ import { almacenLocal, estaIniciado, marcarIniciado } from './guardado.ts';
 import { abierto, diasParaAbrir, fechaDeHoy } from './hoy.ts';
 import { crearCambioDeIdioma, direccion, t } from './idioma.ts';
 import { crearInstalar } from './instalar.ts';
+import { botonesDeEspera } from './portada.ts';
 import { abrirPracticas } from './practicas.ts';
 import { crearTutorial } from './tutorial.ts';
 
@@ -36,12 +37,9 @@ export function mostrarEspera(raiz: Element): void {
         el('h2', {}, textos.abrimos(estreno())),
         el('p', {}, textos.queEs),
         cuenta),
-      ...(aprendido
-        ? [
-          el('button', { type: 'button', class: 'principal', click: ensayar }, t().ensayos.jugar),
-          el('button', { type: 'button', class: 'discreto', click: aprender }, t().aprender),
-        ]
-        : [el('button', { type: 'button', class: 'principal', click: aprender }, t().portada.aprenderPrimero)]),
+      ...botonesDeEspera(aprendido, t()).map(({ que, rotulo }, i) => el('button', {
+        type: 'button', class: i === 0 ? 'principal' : 'discreto', click: que === 'tutorial' ? aprender : ensayar,
+      }, rotulo)),
       crearCompartir(textoInvitacion(direccion()), textos.avisar, 'discreto'),
       crearInstalar(),
     );

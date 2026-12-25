@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
 import { SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
 import { type Almacen, CLAVE, Guardado, marcarIniciado } from '../src/ui/guardado.ts';
-import { botones } from '../src/ui/portada.ts';
+import { botones, botonesDeEspera } from '../src/ui/portada.ts';
 import { TEXTOS } from '../src/ui/textos.ts';
 
 const caso = (n: number) => generarCaso(sumarDias(FECHA_CASO_1, n - 1), SEMILLA_DE_PRUEBA);
@@ -51,6 +51,20 @@ describe('botones de la portada', () => {
     expect(botones(g, TEXTOS.es)).toMatchObject({ nuevo: false, entrar: 'Seguir con el caso', trasTutorial: 'Seguir con el caso' });
     g.cerrar('resuelto');
     expect(botones(g, TEXTOS.es)).toMatchObject({ nuevo: false, entrar: 'Repasar el caso', trasTutorial: 'Repasar el caso' });
+  });
+});
+
+describe('botones del cartel de espera', () => {
+  const rotulos = (aprendido: boolean, idioma: 'es' | 'en') => botonesDeEspera(aprendido, TEXTOS[idioma]).map((b) => [b.que, b.rotulo]);
+
+  it('sin el tutorial hecho, manda el tutorial, pero se puede ir a los ensayos', () => {
+    expect(rotulos(false, 'es')).toEqual([['tutorial', 'Aprender a jugar (2 minutos)'], ['ensayos', 'Ya sé jugar: probar un ensayo']]);
+    expect(rotulos(false, 'en')).toEqual([['tutorial', 'Learn to play (2 minutes)'], ['ensayos', 'I know how to play: try a practice case']]);
+  });
+
+  it('con el tutorial hecho, mandan los ensayos', () => {
+    expect(rotulos(true, 'es')).toEqual([['ensayos', 'Jugar un ensayo'], ['tutorial', 'Aprender a jugar']]);
+    expect(rotulos(true, 'en')).toEqual([['ensayos', 'Play a practice case'], ['tutorial', 'Learn to play']]);
   });
 });
 
