@@ -101,7 +101,7 @@ h1 { font: 400 clamp(34px, 10.500vw, 48px)/1 var(--titulo); }
   .portada .etiqueta { margin-block: 8px 6px; }
   .portada .esquela { padding-block: 8px; margin-bottom: 6px; }
   .portada .reglas { margin-top: 5px; }
-  /* La primera vez hay dos botones que ver; la segunda regla sale ya en la siguiente visita. */
+  /* La primera vez hay dos botones que ver; la segunda regla está también al final del tutorial. */
   .primera-vez .reglas + .reglas { display: none; }
   .nota { margin-top: 3px; font: 600 17px/1.150 var(--rotulo); }
 }

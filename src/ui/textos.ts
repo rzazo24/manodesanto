@@ -144,6 +144,7 @@ const ES = {
       ['«Una de dos». ', 'Se cumple una opción y solo una. Cuando descarte la primera, la segunda es ✓, y al revés.'],
       ['«Tres personas distintas». ', 'Ninguna coincide con otra: son tres ✗ de una vez.'],
       ['Luto, anteojos, mano zurda, polvo, luz natural. ', 'Cuando una pista hable de esto, mire las fichas.'],
+      ['Las pistas se tachan. ', 'Toque una cuando ya no le sirva. Si se arrepiente, tóquela otra vez.'],
       ['Deshacer ', 'devuelve cualquier descuido, incluido un «Borrar todo».'],
     ],
     /** Uno por paso, en el orden de tutorial-pasos.ts. */
@@ -326,6 +327,7 @@ const EN: Textos = {
       ['“One or the other”. ', 'One option is true, and only one. Once you rule out the first, the second is ✓, and vice versa.'],
       ['“Three different people”. ', 'None of them is any of the others: that is three ✗ at once.'],
       ['Mourning, spectacles, left hand, powder, natural light. ', 'When a clue mentions these, look at the files.'],
+      ['Clues can be crossed out. ', 'Tap one when you are done with it. If you change your mind, tap it again.'],
       ['Undo ', 'brings back any slip, even a “Clear all”.'],
     ],
     pasos: [
