@@ -1,10 +1,11 @@
 import { Azar } from './azar.ts';
 import { type Victima, LUGARES, SOSPECHOSOS, VENENOS, VICTIMAS } from './catalogo.ts';
-import { defectos } from './dificultad.ts';
+import { PISTAS_LOGICAS, culpablePronto, defectos, hayDirectaPartida, hayRedundancia } from './dificultad.ts';
 import { numeroDeCaso } from './fecha.ts';
+import { type Apertura, APERTURAS, apertura } from './firma.ts';
 import { type Reparto, pistaForense, pistasPosibles } from './pistas.ts';
 import { type Paso, resolver } from './solver.ts';
-import { ASIGNACIONES, soluciones } from './soluciones.ts';
+import { type Compatibles, ASIGNACIONES, compatibles, cuantas } from './soluciones.ts';
 import {
   type Asignacion, type Entidad, type Pista, type PistaForense, type TipoPista,
   LUGAR, VENENO, miembros,
@@ -24,28 +25,63 @@ export interface Caso extends Reparto {
 
 const VERSION = 'mano-de-santo/1';
 const MAX_INTENTOS = 20_000;
-const TIPOS: readonly TipoPista[] = ['afirmacion', 'negacion', 'negacion', 'doble', 'doble', 'rasgo'];
+const TIPOS: readonly TipoPista[] = ['afirmacion', 'negacion', 'negacion', 'doble', 'rasgo', 'terna', 'alternativa'];
+
+/** Tipos más enrevesados: como mucho una pista de cada por caso. */
+const SOLO_UNA: readonly TipoPista[] = ['terna', 'alternativa'];
+
+/**
+ * La apertura que toca cada día. Va por bloques de 7 días barajados, sin mirar
+ * el caso anterior, y nunca coincide con la de la víspera. Como la firma
+ * incluye la apertura, tampoco la firma se repite en días consecutivos.
+ */
+export function aperturaDelDia(numero: number): Apertura {
+  const n = APERTURAS.length;
+  const bloque = Math.floor((numero - 1) / n);
+  const orden = (b: number) => new Azar(`${VERSION}/aperturas/${b}`).barajar(APERTURAS);
+  const hoy = orden(bloque);
+  // El cambio solo toca los dos primeros, así que el último de cada bloque es fijo.
+  if (hoy[0] === orden(bloque - 1).at(-1)) [hoy[0], hoy[1]] = [hoy[1]!, hoy[0]!];
+  return hoy[numero - 1 - bloque * n]!;
+}
+
+/** Una pista con las asignaciones que admite, precalculadas. */
+interface Candidata {
+  pista: Pista;
+  compatibles: Compatibles;
+}
+
+const cruzar = (x: Compatibles, y: Compatibles): Compatibles =>
+  ({ bajas: x.bajas & y.bajas, altas: x.altas & y.altas });
 
 /** Añade pistas que aporten algo hasta que la solución sea única y luego poda. */
-function proponerPistas(azar: Azar, posibles: Record<TipoPista, Pista[]>): Pista[] {
-  const hechosDe = (ps: readonly Pista[]) => ps.flatMap((p) => p.hechos);
-  let elegidas: Pista[] = [];
-  let quedan = ASIGNACIONES.length;
-  for (let i = 0; i < 40 && quedan > 1; i++) {
-    const tipo = azar.elegir(TIPOS);
+function proponerPistas(
+  azar: Azar,
+  posibles: Record<TipoPista, Candidata[]>,
+  tipos: readonly TipoPista[],
+): Pista[] {
+  let elegidas: Candidata[] = [];
+  let quedan = compatibles([]);
+  for (let i = 0; i < 40 && cuantas(quedan) > 1; i++) {
+    const tipo = azar.elegir(tipos);
     if (posibles[tipo].length === 0) continue;
-    const candidata = [...elegidas, azar.elegir(posibles[tipo])];
-    const n = soluciones(hechosDe(candidata)).length;
-    if (n < quedan) {
-      elegidas = candidata;
-      quedan = n;
+    if (SOLO_UNA.includes(tipo) && elegidas.some((c) => c.pista.tipo === tipo)) continue;
+    const candidata = azar.elegir(posibles[tipo]);
+    const conElla = cruzar(quedan, candidata.compatibles);
+    if (cuantas(conElla) < cuantas(quedan)) {
+      elegidas.push(candidata);
+      quedan = conElla;
     }
   }
-  for (const p of azar.barajar(elegidas)) {
-    const sinElla = elegidas.filter((x) => x !== p);
-    if (soluciones(hechosDe(sinElla)).length === 1) elegidas = sinElla;
+  // Con cuatro o menos no se poda: si alguna sobra, el caso se descarta entero.
+  if (elegidas.length > PISTAS_LOGICAS) {
+    for (const c of azar.barajar(elegidas)) {
+      const sinElla = elegidas.filter((x) => x !== c);
+      if (cuantas(sinElla.map((x) => x.compatibles).reduce(cruzar)) === 1) elegidas = sinElla;
+    }
+    elegidas = azar.barajar(elegidas);
   }
-  return azar.barajar(elegidas);
+  return elegidas.map((c) => c.pista);
 }
 
 /** El caso del día. La fecha es la de Madrid, como AAAA-MM-DD. */
@@ -66,13 +102,20 @@ export function generarCaso(fecha: string): Caso {
 
   const tipoForense = numero % 2 === 0 ? 'lugar' : 'sintomas';
   const revela = miembros(tipoForense === 'lugar' ? LUGAR : VENENO).find((e) => solucion[e] === culpable)!;
-  const posibles = pistasPosibles(reparto, solucion);
+  const aperturaDeHoy = aperturaDelDia(numero);
+  // Una afirmación siempre abre con ✓ directa: si hoy no toca, ni se propone.
+  const tipos = aperturaDeHoy.startsWith('directa') ? TIPOS : TIPOS.filter((t) => t !== 'afirmacion');
+  const posibles = Object.fromEntries(
+    Object.entries(pistasPosibles(reparto, solucion)).map(([tipo, pistas]) =>
+      [tipo, pistas.map((pista) => ({ pista, compatibles: compatibles(pista.datos) }))]),
+  ) as Record<TipoPista, Candidata[]>;
 
   for (let i = 0; i < MAX_INTENTOS; i++) {
-    const pistas = proponerPistas(azar, posibles);
-    if (defectos(pistas).length > 0) continue;
-    // Una sola pista no puede regalar al culpable junto con la forense.
-    if (pistas.some((p) => resolver([p]).cuadricula[culpable]![revela] === true)) continue;
+    const pistas = proponerPistas(azar, posibles, tipos);
+    // Primero lo barato: casi todas las propuestas caen aquí.
+    if (pistas.length !== PISTAS_LOGICAS || hayDirectaPartida(pistas) || hayRedundancia(pistas) || culpablePronto(pistas, revela)) continue;
+    if (apertura(pistas) !== aperturaDeHoy) continue;
+    if (defectos(pistas, revela).length > 0) continue;
     return {
       ...reparto, fecha, numero, victima, pistas, solucion, culpable,
       forense: pistaForense(reparto, tipoForense, revela),

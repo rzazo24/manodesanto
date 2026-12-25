@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { daMarcaDirecta, defectos, encadena, hayRedundancia } from '../src/logica/dificultad.ts';
+import { culpablePronto, daMarcaDirecta, defectos, encadena, hayDirectaPartida, hayRedundancia, tandas } from '../src/logica/dificultad.ts';
 import { resolver } from '../src/logica/solver.ts';
 import { soluciones } from '../src/logica/soluciones.ts';
-import type { Hecho } from '../src/logica/tipos.ts';
+import type { Dato, Hecho } from '../src/logica/tipos.ts';
 
 const si = (a: number, b: number): Hecho => ({ a, b, valor: true });
 const no = (a: number, b: number): Hecho => ({ a, b, valor: false });
-const pista = (...hechos: Hecho[]) => ({ hechos });
-const todos = (ps: { hechos: Hecho[] }[]) => ps.flatMap((p) => p.hechos);
+const pista = (...datos: Dato[]) => ({ datos });
+const todos = (ps: { datos: Dato[] }[]) => ps.flatMap((p) => p.datos);
 
 describe('caso de referencia: Anselmo, Remedios y Casilda', () => {
   const [ANSELMO, REMEDIOS, CASILDA, ARSENICO, BELLADONA, ESTRICNINA, REBOTICA, SOTANO, PATIO] =
@@ -42,7 +42,9 @@ describe('caso de referencia: Anselmo, Remedios y Casilda', () => {
   it('cumple todas las reglas de dificultad', () => {
     expect(pistas.map(daMarcaDirecta)).toEqual([true, false, false, false]);
     expect(encadena(pistas)).toBe(true);
-    expect(defectos(pistas)).toEqual([]);
+    expect(tandas(pistas)).toBe(3);
+    expect(culpablePronto(pistas, BELLADONA)).toBe(false);
+    expect(defectos(pistas, BELLADONA)).toEqual([]);
   });
 });
 
@@ -64,7 +66,8 @@ describe('segundo caso: Virtudes, Práxedes y Escolástica', () => {
   });
 
   it('no pasa el filtro de dificultad: da dos ✓ directas', () => {
-    expect(defectos(pistas)).toEqual(['demasiadas ✓ directas']);
+    expect(culpablePronto(pistas, PATIO)).toBe(false);
+    expect(defectos(pistas, PATIO)).toEqual(['demasiadas ✓ directas']);
   });
 });
 
@@ -72,6 +75,11 @@ describe('filtros', () => {
   it('una doble negación sobre la misma línea cuenta como ✓ directa', () => {
     expect(daMarcaDirecta(pista(no(0, 3), no(0, 4)))).toBe(true);
     expect(daMarcaDirecta(pista(no(0, 3), no(0, 6)))).toBe(false);
+  });
+
+  it('detecta una ✓ directa partida en dos pistas', () => {
+    expect(hayDirectaPartida([pista(no(3, 6)), pista(no(3, 7))])).toBe(true);
+    expect(hayDirectaPartida([pista(no(3, 6)), pista(no(4, 6)), pista(no(0, 6))])).toBe(false);
   });
 
   it('detecta media pista redundante', () => {
@@ -86,7 +94,22 @@ describe('filtros', () => {
     ];
     expect(soluciones(todos(pistas))).toHaveLength(1);
     expect(resolver(pistas).resuelto).toBe(false);
-    expect(defectos(pistas)).toContain('obliga a probar hipótesis');
+    expect(defectos(pistas, 3)).toContain('obliga a probar hipótesis');
+  });
+
+  it('descarta el caso si dos pistas y la forense señalan al culpable', () => {
+    // Caso #1 de la primera versión: 0 lleva 3 y 2 no lleva 4, luego 1 lleva 4.
+    const pistas = [pista(no(2, 4)), pista(no(5, 8)), pista(no(0, 6), no(5, 6)), pista(si(0, 3))];
+    expect(culpablePronto(pistas, 4)).toBe(true);
+    expect(defectos(pistas, 4)).toEqual(['el culpable sale con dos pistas']);
+  });
+
+  it('«una de dos»: el solver espera a saber una mitad para deducir la otra', () => {
+    const opcion = pista({ una: si(0, 3), otra: si(1, 7) });
+    expect(resolver([opcion]).pasos).toEqual([]);
+    expect(resolver([opcion, pista(no(1, 7))]).cuadricula[0]![3]).toBe(true);
+    expect(resolver([opcion, pista(si(1, 7))]).cuadricula[0]![3]).toBe(false);
+    expect(soluciones(opcion.datos).every((x) => (x[3] === 0) !== (x[7] === 1))).toBe(true);
   });
 
   it('el solver avisa si las pistas se contradicen', () => {

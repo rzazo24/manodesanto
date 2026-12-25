@@ -56,7 +56,7 @@ const RASGOS: Record<Categoria, readonly Rasgo[]> = {
 
 export function pistasPosibles(r: Reparto, solucion: Asignacion): Record<TipoPista, Pista[]> {
   const juntos = (a: Entidad, b: Entidad): boolean => solucion[a] === solucion[b];
-  const salida: Record<TipoPista, Pista[]> = { afirmacion: [], negacion: [], doble: [], rasgo: [] };
+  const salida: Record<TipoPista, Pista[]> = { afirmacion: [], negacion: [], doble: [], rasgo: [], terna: [], alternativa: [] };
 
   for (const a of ENTIDADES) for (const b of ENTIDADES) {
     if (categoriaDe(a) >= categoriaDe(b)) continue;
@@ -68,7 +68,7 @@ export function pistasPosibles(r: Reparto, solucion: Asignacion): Record<TipoPis
       texto += ` ${categoriaDe(b) === LUGAR ? s.remateLugar : s.remateVeneno}`;
     }
     salida[valor ? 'afirmacion' : 'negacion'].push({
-      tipo: valor ? 'afirmacion' : 'negacion', hechos: [{ a, b, valor }], texto,
+      tipo: valor ? 'afirmacion' : 'negacion', datos: [{ a, b, valor }], texto,
     });
   }
 
@@ -82,7 +82,7 @@ export function pistasPosibles(r: Reparto, solucion: Asignacion): Record<TipoPis
       if (juntos(a, b) || juntos(a, c)) continue;
       salida.doble.push({
         tipo: 'doble',
-        hechos: [{ a, b, valor: false }, { a, b: c, valor: false }],
+        datos: [{ a, b, valor: false }, { a, b: c, valor: false }],
         texto: frase(`${sujeto(r, a)} ${predicado(r, b, false)} ${predicado(r, c, false).replace(/^no /, 'ni ')}`),
       });
     }
@@ -92,12 +92,37 @@ export function pistasPosibles(r: Reparto, solucion: Asignacion): Record<TipoPis
       const valor = rasgo.tiene(r, suyo);
       const encajan = miembros(cat).filter((e) => rasgo.tiene(r, e) === valor);
       if (encajan.length === 3) continue;
-      const hechos: Hecho[] = encajan.length === 1
+      const datos: Hecho[] = encajan.length === 1
         ? [{ a, b: suyo, valor: true }]
         : miembros(cat).filter((e) => !encajan.includes(e)).map((b) => ({ a, b, valor: false }));
-      salida.rasgo.push({ tipo: 'rasgo', hechos, texto: frase(`${sujeto(r, a)} ${valor ? rasgo.si : rasgo.no}`) });
+      salida.rasgo.push({ tipo: 'rasgo', datos, texto: frase(`${sujeto(r, a)} ${valor ? rasgo.si : rasgo.no}`) });
     }
   }
+
+  // Tres identidades que son tres personas distintas, contado de dos maneras.
+  for (const s of miembros(SOSPECHOSO)) for (const v of miembros(VENENO)) for (const l of miembros(LUGAR)) {
+    if (juntos(s, v) || juntos(s, l) || juntos(v, l)) continue;
+    const datos: Hecho[] = [{ a: s, b: v, valor: false }, { a: s, b: l, valor: false }, { a: v, b: l, valor: false }];
+    const [x, y] = miembros(SOSPECHOSO).filter((e) => e !== s) as [Entidad, Entidad];
+    salida.terna.push(
+      { tipo: 'terna', datos, texto: frase(`${sujeto(r, s)}, ${sujeto(r, v)} y ${sujeto(r, l)} eran tres personas distintas`) },
+      { tipo: 'terna', datos, texto: frase(`${sujeto(r, x)} y ${sujeto(r, y)} eran, no se sabe en qué orden, ${sujeto(r, v)} y ${sujeto(r, l)}`) },
+    );
+  }
+
+  // «Una de dos»: una mitad es verdad y la otra no.
+  const pares = ENTIDADES.flatMap((a) => ENTIDADES.filter((b) => categoriaDe(a) < categoriaDe(b)).map((b) => ({ a, b, valor: true })));
+  pares.forEach((una, i) => pares.slice(i + 1).forEach((otra) => {
+    if (juntos(una.a, una.b) === juntos(otra.a, otra.b)) return;
+    // En la misma línea equivaldría a una negación corriente.
+    const mismaCuadricula = categoriaDe(una.a) === categoriaDe(otra.a) && categoriaDe(una.b) === categoriaDe(otra.b);
+    if (mismaCuadricula && (una.a === otra.a || una.b === otra.b)) return;
+    const mitad = ({ a, b }: Hecho) => `${categoriaDe(a) === VENENO ? nombreDe(r, a) : sujeto(r, a)} ${predicado(r, b, true)}`;
+    const texto = una.a === otra.a && categoriaDe(una.a) === SOSPECHOSO
+      ? `${sujeto(r, una.a)}, una de dos: o ${predicado(r, una.b, true)} o ${predicado(r, otra.b, true)}`
+      : `una de dos: o ${mitad(una)}, o ${mitad(otra)}`;
+    salida.alternativa.push({ tipo: 'alternativa', datos: [{ una, otra }], texto: `${frase(texto)} Las dos cosas, no.` });
+  }));
   return salida;
 }
 

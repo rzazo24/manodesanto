@@ -8,7 +8,7 @@ Ambientación: una botica de Madrid en 1890, con humor negro.
 1. **Fase 1: solo lógica, sin interfaz.** Termina enseñando 3 casos en texto. Ahí se para.
 2. **Fase 2: interfaz.** No se empieza, ni se adelanta código suyo, hasta que el usuario apruebe la fase 1 de forma explícita.
 
-Estado actual: **fase 1 terminada, pendiente de que el usuario la apruebe. La fase 2 no está aprobada.** Actualiza esta línea al cambiar de fase.
+Estado actual: **fase 1 aprobada. Fase 2 en curso, en la rama `fase-2-interfaz`.** Actualiza esta línea al cambiar de fase.
 
 ## Stack
 
@@ -30,10 +30,19 @@ Estado actual: **fase 1 terminada, pendiente de que el usuario la apruebe. La fa
 - 4 pistas lógicas más 1 forense, siempre.
 - Como máximo una pista que dé una ✓ directa: la que, aplicada sola a una cuadrícula vacía, ya coloca un ✓.
 - Se resuelve encadenando deducciones, sin probar hipótesis. Encadenar es cruzar cuadrículas: si dos de las tres se completan por separado, el caso se descarta.
-- Ninguna pista puede dar por sí sola la ✓ que, junto con la forense, delata al culpable.
+- Ningún subconjunto de 2 pistas lógicas más la forense puede determinar al culpable. Se comprueba por fuerza bruta.
+- Tampoco vale una ✓ directa partida en dos pistas («X no estuvo en A» y «X no estuvo en B»).
+- Como mucho 5 tandas de deducción (una tanda es todo lo que se puede deducir a la vez).
+- Como mucho una pista «una de dos» y una de «tres personas distintas» por caso.
 - Ninguna pista redundante, ni entera ni a medias: al quitar cualquier dato de cualquier pista tiene que haber más de una solución.
 - La pista forense alterna según el número de caso: impar, **síntomas** (revelan el veneno); par, **lugar de la muerte**.
 - La referencia de dificultad es el caso de Anselmo, Remedios y Casilda, en `tests/referencia.test.ts`.
+
+## Variedad
+
+- **Firma**: tipos de pista más orden de deducción por tandas, sin nombres. **Apertura**: dónde sale el primer ✓ y si lo regala una pista. Están en `src/logica/firma.ts`.
+- Ni la firma ni la apertura se repiten en días consecutivos. La apertura de cada día sale de un calendario por bloques, sin generar el caso de la víspera.
+- En 365 días: más de 200 firmas y ninguna por encima del 5 %. Si la firma o la apertura más común supera el 20 %, parar y avisar.
 
 ## Reglas del código de lógica
 
@@ -41,7 +50,6 @@ Estado actual: **fase 1 terminada, pendiente de que el usuario la apruebe. La fa
 - Prohibido `Math.random()`. Solo el generador con semilla del proyecto, con operaciones enteras para que dé lo mismo en cualquier navegador.
 - El solver humano y la comprobación de solución única son implementaciones independientes: una vigila a la otra.
 - El solver devuelve los pasos que ha dado, no solo el resultado. La explicación del caso sale de esos pasos.
-- Una vez publicado el juego, un caso ya jugado no puede cambiar. Tocar textos, el orden de los catálogos o el generador puede alterar casos pasados.
 
 ## Comandos
 
@@ -49,11 +57,18 @@ Estado actual: **fase 1 terminada, pendiente de que el usuario la apruebe. La fa
 - `npm run tipos`: comprobación de tipos.
 - `npm run casos -- 2027-01-01 3`: imprime 3 casos en texto desde esa fecha, con solución y pasos.
 
+## Cambios tras publicar
+
+- Un caso ya jugado no puede cambiar. Tocar textos, catálogos, orden de las listas o generador altera casos.
+- Tras publicar, cualquier cambio del generador o de los catálogos se aplica **solo a fechas futuras**: se conserva intacta la versión anterior y se elige versión según la fecha del caso.
+- `tests/casos-fijados.txt` guarda los 60 primeros días. Antes de publicar se puede regenerar si el cambio es intencionado; después, nunca.
+
 ## Tests obligatorios
 
 - El caso de referencia (Anselmo, Remedios, Casilda), con su solución y las reglas de dificultad.
 - El caso de Virtudes, Práxedes y Escolástica: solo como segundo test de solución única. Da dos ✓ directas, así que no vale como referencia de dificultad.
 - 1.000 fechas seguidas: solución única, resoluble sin hipótesis, sin pistas redundantes y reproducible.
+- Los casos de los primeros 60 días, fijados.
 - No se relaja un test para que pase: se arregla el generador.
 
 ## Textos

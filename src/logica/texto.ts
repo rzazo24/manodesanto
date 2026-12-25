@@ -40,7 +40,7 @@ export function explicar(r: Reparto, pasos: readonly Paso[]): string[] {
   const porClave = new Map(pasos.map((p) => [clave(p.hecho), p]));
   const cita = (h: Hecho): string => {
     const origen = porClave.get(clave(h));
-    return origen?.pista === undefined ? '' : ` (pista ${origen.pista + 1})`;
+    return origen?.regla !== 'pista' ? '' : ` (pista ${origen.pista! + 1})`;
   };
   return pasosNecesarios(pasos).flatMap((p) => {
     if (p.regla === 'exclusion') return [];
@@ -48,11 +48,16 @@ export function explicar(r: Reparto, pasos: readonly Paso[]): string[] {
       return p.hecho.valor ? [`✓ ${mayuscula(describirHecho(r, p.hecho))}${cita(p.hecho)}.`] : [];
     }
     const conclusion = `${p.hecho.valor ? '✓' : '✗'} ${mayuscula(describirHecho(r, p.hecho))}`;
+    if (p.regla === 'alternativa') {
+      const otra = p.porque[0]!;
+      const motivo = p.hecho.valor ? 'la otra opción no se cumple' : 'ya se cumple la otra opción';
+      return [`${conclusion}: de las dos opciones de la pista ${p.pista! + 1}, ${motivo} (${describirHecho(r, otra)}).`];
+    }
     if (p.regla === 'cruce') {
       return [`${conclusion}, porque ${p.porque.map((h) => describirHecho(r, h) + cita(h)).join(' y ')}.`];
     }
-    const [x, y] = p.porque.map((h) => nombreDe(r, h.b) + cita(h));
-    return [`${conclusion}: descartados ${x} y ${y}, no queda otra opción.`];
+    const [x, y] = p.porque.map((h) => (categoriaDe(h.b) === SOSPECHOSO ? 'a ' : '') + nombreDe(r, h.b) + cita(h));
+    return [`${conclusion}: al descartar ${x} y ${y}, no queda otra opción.`];
   });
 }
 

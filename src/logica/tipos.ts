@@ -20,14 +20,25 @@ export interface Hecho {
   valor: boolean;
 }
 
+/** De los dos hechos se cumple uno y solo uno. */
+export interface Alternativa {
+  una: Hecho;
+  otra: Hecho;
+}
+
+/** La unidad mínima de información de una pista. */
+export type Dato = Hecho | Alternativa;
+
+export const esAlternativa = (d: Dato): d is Alternativa => 'una' in d;
+
 /** Para cada entidad, el sospechoso (0-2) al que pertenece. */
 export type Asignacion = readonly number[];
 
-export type TipoPista = 'afirmacion' | 'negacion' | 'doble' | 'rasgo';
+export type TipoPista = 'afirmacion' | 'negacion' | 'doble' | 'rasgo' | 'terna' | 'alternativa';
 
 export interface Pista {
   tipo: TipoPista;
-  hechos: Hecho[];
+  datos: Dato[];
   texto: string;
 }
 

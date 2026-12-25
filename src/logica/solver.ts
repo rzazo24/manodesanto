@@ -1,10 +1,10 @@
 /**
  * Solver que razona como una persona con la cuadrícula delante.
- * Solo conoce tres deducciones y nunca prueba hipótesis.
+ * Solo conoce cuatro deducciones y nunca prueba hipótesis.
  */
 import {
   type Categoria, type Entidad, type Hecho, type Pista,
-  ENTIDADES, categoriaDe, miembros,
+  ENTIDADES, categoriaDe, esAlternativa, miembros,
 } from './tipos.ts';
 
 export type Regla =
@@ -14,13 +14,15 @@ export type Regla =
   | 'exclusion'
   /** Dos ✗ en una línea dejan un solo hueco: ✓. */
   | 'descarte'
+  /** «Una de dos»: sabida una mitad, se sabe la otra. */
+  | 'alternativa'
   /** Si a va con b, lo que se sepa de b y c vale para a y c. */
   | 'cruce';
 
 export interface Paso {
   regla: Regla;
   hecho: Hecho;
-  /** Índice de la pista, si la regla es 'pista'. */
+  /** Índice de la pista, si la regla es 'pista' o 'alternativa'. */
   pista?: number;
   /** Hechos ya sabidos en los que se apoya. */
   porque: Hecho[];
@@ -39,7 +41,7 @@ const CATEGORIAS: readonly Categoria[] = [0, 1, 2];
 
 /** Con `cruzar: false` trabaja cada cuadrícula por separado; sirve para medir la dificultad. */
 export function resolver(
-  pistas: readonly Pick<Pista, 'hechos'>[],
+  pistas: readonly Pick<Pista, 'datos'>[],
   { cruzar = true }: { cruzar?: boolean } = {},
 ): Resolucion {
   const cuadricula: (boolean | null)[][] = ENTIDADES.map(() => ENTIDADES.map(() => null));
@@ -90,6 +92,21 @@ export function resolver(
     return null;
   };
 
+  const alternativa = (): Paso | null => {
+    for (const [i, p] of pistas.entries()) for (const d of p.datos) {
+      if (!esAlternativa(d)) continue;
+      for (const [sabida, otra] of [[d.una, d.otra], [d.otra, d.una]] as const) {
+        const v = ver(sabida.a, sabida.b);
+        if (v === null) continue;
+        const valor = v === sabida.valor ? !otra.valor : otra.valor;
+        if (ver(otra.a, otra.b) !== valor) {
+          return { regla: 'alternativa', pista: i, hecho: { ...otra, valor }, porque: [{ ...sabida, valor: v }] };
+        }
+      }
+    }
+    return null;
+  };
+
   const cruce = (): Paso | null => {
     for (const a of ENTIDADES) for (const b of ENTIDADES) {
       if (ver(a, b) !== true) continue;
@@ -105,12 +122,14 @@ export function resolver(
   };
 
   pistas.forEach((p, i) => {
-    for (const hecho of p.hechos) anotar({ regla: 'pista', hecho, pista: i, porque: [] });
+    for (const d of p.datos) {
+      if (!esAlternativa(d)) anotar({ regla: 'pista', hecho: d, pista: i, porque: [] });
+    }
   });
 
   // Siempre la deducción más sencilla disponible, como haría un jugador.
   while (!contradiccion) {
-    const paso = exclusion() ?? descarte() ?? (cruzar ? cruce() : null);
+    const paso = exclusion() ?? descarte() ?? (cruzar ? alternativa() ?? cruce() : null);
     if (!paso || contradiccion) break;
     anotar(paso);
   }

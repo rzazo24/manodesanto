@@ -1,0 +1,26 @@
+/**
+ * Los casos de los primeros 60 días, tal como los ve el jugador (fichas,
+ * pistas, solución y explicación), guardados en casos-fijados.txt.
+ *
+ * Si falla, algo ha cambiado casos ya fijados. Antes de publicar se puede
+ * regenerar, solo si el cambio era intencionado:
+ *   npm run --silent casos -- 2027-01-01 60 > tests/casos-fijados.txt
+ * Después de publicar no se regenera nunca: ver «Cambios tras publicar» en CLAUDE.md.
+ */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
+import { generarCaso } from '../src/logica/generador.ts';
+import { casoEnTexto } from '../src/logica/texto.ts';
+
+const fijados = readFileSync(new URL('./casos-fijados.txt', import.meta.url), 'utf8')
+  .split(/\n+={60}\n+/)
+  .filter(Boolean);
+
+describe('casos fijados', () => {
+  it('están los 60', () => expect(fijados).toHaveLength(60));
+
+  it.each(fijados.map((texto, i) => [sumarDias(FECHA_CASO_1, i), texto] as const))('%s no ha cambiado', (fecha, texto) => {
+    expect(casoEnTexto(generarCaso(fecha))).toBe(texto);
+  });
+});

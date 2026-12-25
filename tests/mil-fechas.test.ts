@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { SOSPECHOSOS, VENENOS } from '../src/logica/catalogo.ts';
-import { daMarcaDirecta, encadena } from '../src/logica/dificultad.ts';
+import { daMarcaDirecta, encadena, hayDirectaPartida, tandas } from '../src/logica/dificultad.ts';
 import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
+import { apertura, firma } from '../src/logica/firma.ts';
 import { generarCaso } from '../src/logica/generador.ts';
 import { resolver } from '../src/logica/solver.ts';
-import { soluciones } from '../src/logica/soluciones.ts';
+import { ASIGNACIONES, contarSoluciones, cumple, soluciones } from '../src/logica/soluciones.ts';
+import { type Dato, type Hecho, esAlternativa } from '../src/logica/tipos.ts';
 
 const fechas = Array.from({ length: 1000 }, (_, i) => sumarDias(FECHA_CASO_1, i));
 const casos = fechas.map(generarCaso);
@@ -14,9 +16,17 @@ const fallan = (malo: (c: (typeof casos)[number]) => boolean) => casos.filter(ma
 describe('1.000 fechas seguidas', () => {
   it('solución única, y es la del caso', () => {
     expect(fallan((c) => {
-      const s = soluciones(c.pistas.flatMap((p) => p.hechos));
+      const s = soluciones(c.pistas.flatMap((p) => p.datos));
       return s.length !== 1 || String(s[0]) !== String(c.solucion);
     })).toEqual([]);
+  });
+
+  it('las máscaras de bits dan lo mismo que comprobar las 36 asignaciones una a una', () => {
+    expect(fallan((c) => c.pistas.some((_, i) => {
+      const datos = c.pistas.slice(0, i + 1).flatMap((p) => p.datos);
+      const lento = ASIGNACIONES.filter((x) => datos.every((d) => cumple(x, d)));
+      return String(soluciones(datos)) !== String(lento) || contarSoluciones(datos) !== lento.length;
+    }))).toEqual([]);
   });
 
   it('el solver humano las resuelve sin hipótesis y coincide con la fuerza bruta', () => {
@@ -27,19 +37,52 @@ describe('1.000 fechas seguidas', () => {
     })).toEqual([]);
   });
 
-  it('4 pistas lógicas, una ✓ directa como mucho y hay que encadenar', () => {
+  it('4 pistas lógicas, una ✓ directa como mucho (ni partida) y hay que encadenar', () => {
     expect(fallan((c) =>
-      c.pistas.length !== 4 || c.pistas.filter(daMarcaDirecta).length > 1 || !encadena(c.pistas),
+      c.pistas.length !== 4 || c.pistas.filter(daMarcaDirecta).length > 1 || !encadena(c.pistas)
+      || hayDirectaPartida(c.pistas),
     )).toEqual([]);
+  });
+
+  it('ningún caso pasa de 5 tandas de deducción', () => {
+    expect(fallan((c) => tandas(c.pistas) > 5)).toEqual([]);
   });
 
   it('ninguna pista redundante, ni entera ni a medias', () => {
     expect(fallan((c) => {
       const enteras = c.pistas.some((p) =>
-        soluciones(c.pistas.filter((x) => x !== p).flatMap((x) => x.hechos)).length === 1);
-      const hechos = c.pistas.flatMap((p) => p.hechos);
+        soluciones(c.pistas.filter((x) => x !== p).flatMap((x) => x.datos)).length === 1);
+      const hechos = c.pistas.flatMap((p) => p.datos);
       return enteras || hechos.some((h) => soluciones(hechos.filter((x) => x !== h)).length === 1);
     })).toEqual([]);
+  });
+
+  it('ningún par de pistas lógicas, con la forense, determina al culpable', () => {
+    expect(fallan((c) => c.pistas.some((p) => c.pistas.some((q) => p !== q
+      && new Set(soluciones([...p.datos, ...q.datos]).map((s) => s[c.forense.revela])).size === 1,
+    )))).toEqual([]);
+  });
+
+  it('ni la firma ni la apertura se repiten en días consecutivos', () => {
+    const vispera = (c: (typeof casos)[number]) => casos[c.numero - 2];
+    expect(fallan((c) => c.numero > 1 && firma(c.pistas) === firma(vispera(c)!.pistas))).toEqual([]);
+    expect(fallan((c) => c.numero > 1 && apertura(c.pistas) === apertura(vispera(c)!.pistas))).toEqual([]);
+  });
+
+  it('en 365 días hay variedad: más de 200 firmas y ninguna pasa del 5 %', () => {
+    const cuenta = new Map<string, number>();
+    for (const c of casos.slice(0, 365)) cuenta.set(firma(c.pistas), (cuenta.get(firma(c.pistas)) ?? 0) + 1);
+    expect(cuenta.size).toBeGreaterThan(200);
+    expect(Math.max(...cuenta.values()) / 365).toBeLessThan(0.05);
+  });
+
+  it('la firma no depende de los nombres ni de su orden en la lista', () => {
+    const girar = (e: number) => Math.floor(e / 3) * 3 + ((e + 1) % 3);
+    const h = (x: Hecho): Hecho => ({ a: girar(x.a), b: girar(x.b), valor: x.valor });
+    const d = (x: Dato): Dato => (esAlternativa(x) ? { una: h(x.una), otra: h(x.otra) } : h(x));
+    expect(fallan((c) =>
+      firma(c.pistas) !== firma(c.pistas.map((p) => ({ ...p, datos: p.datos.map(d) })).reverse()),
+    )).toEqual([]);
   });
 
   it('la forense alterna síntomas y lugar, y señala solo al culpable', () => {
