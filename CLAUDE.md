@@ -1,6 +1,6 @@
 # Mano de Santo
 
-Juego diario de deducción en español. Lema: **«Agítese antes de matar»**.
+Juego diario de deducción en español, con versión inglesa. Lema: **«Agítese antes de matar»**.
 Ambientación: una botica de Madrid en 1890, con humor negro.
 
 ## Fases (no saltárselas)
@@ -87,10 +87,20 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 
 ## Textos
 
-- Todo lo que ve el jugador va en español de España, con ortografía cuidada.
+- El original es el español de España, con ortografía cuidada. Todo lo que ve el jugador está también en inglés británico (ver «Idiomas»).
 - Textos y personajes originales. Nada copiado ni calcado de otros juegos, y sin personas reales.
 - Humor negro seco, de esquela y prospecto. La gracia nunca puede volver ambigua una pista: la lógica manda sobre el chiste.
 - Coherencia con 1890: ni objetos, ni marcas, ni expresiones posteriores.
+
+## Idiomas
+
+- El caso se genera siempre en español. `src/logica/ingles.ts` lo vuelve a contar sin tocar datos, solución ni pasos: el inglés nunca puede cambiar un caso.
+- La redacción de pistas y explicaciones está en `src/logica/lengua.ts` (español) e `ingles.ts`; la interfaz, en `src/ui/textos.ts`. Ningún texto visible va suelto en otro archivo.
+- Texto nuevo en español, texto nuevo en inglés: sin él no compila o falla `tests/ingles.test.ts`, que además lee las pistas inglesas y comprueba que dicen lo mismo.
+- El inglés se adapta, no se calca: el mismo humor seco, y ninguna pista ambigua. Los nombres propios no se traducen.
+- El botón de idioma está solo en la portada y en el cartel de espera. Manda lo último elegido; si no hay nada, español, salvo que el navegador pida inglés y ninguna lengua de España.
+- Cambiar de idioma no toca la partida, el tiempo ni la racha.
+- El README también está en los dos idiomas (`README.md` y `README.en.md`): se cambian a la vez.
 
 ## Fase 2
 
@@ -108,5 +118,6 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - Botón de compartir sin spoilers, con este formato exacto y, en la línea siguiente, la dirección de la web:
   `Mano de Santo #1: resuelto en 3:40, a la primera 💀`
   `Mano de Santo #1: resuelto en 3:40, con 2 acusaciones fallidas 💀` (en singular, «con 1 acusación fallida»)
+- En inglés: `solved in 3:40, at the first attempt 💀`, `with 1 failed accusation`, `with 2 failed accusations`.
 - Repetir una acusación ya fallada no suma otro fallo, tampoco tras recargar: se avisa con «Eso ya se lo dijo al juez.»
 - En Acusar se ven los ✓ del jugador; en pantallas anchas, la cuadrícula entera.

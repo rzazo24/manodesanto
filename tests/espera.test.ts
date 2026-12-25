@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 vi.stubGlobal('location', { search: '' });
 const { abierto, diasParaAbrir } = await import('../src/ui/hoy.ts');
 const { cuentaAtras, textoInvitacion } = await import('../src/ui/espera.ts');
+const { ponerIdioma } = await import('../src/ui/idioma.ts');
 
 describe('cartel de espera', () => {
   it('abre el 1 de enero, ni antes ni después', () => {
@@ -17,5 +18,12 @@ describe('cartel de espera', () => {
 
   it('la invitación lleva la fecha y la dirección', () => {
     expect(textoInvitacion('https://ejemplo.es')).toMatch(/abre el 1 de enero: .+💀\nhttps:\/\/ejemplo\.es$/);
+  });
+
+  it('en inglés también', () => {
+    ponerIdioma('en');
+    expect(cuentaAtras(7)).toContain('7 days');
+    expect(textoInvitacion('https://ejemplo.es')).toMatch(/opens on 1 January: .+💀\nhttps:\/\/ejemplo\.es$/);
+    ponerIdioma('es');
   });
 });

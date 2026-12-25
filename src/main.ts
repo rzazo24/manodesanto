@@ -1,7 +1,9 @@
 import './estilos.css';
 import { abierto, fechaDeHoy } from './ui/hoy.ts';
+import { recordarIdioma } from './ui/idioma.ts';
 import { vigilarInstalacion } from './ui/instalar.ts';
 
+recordarIdioma();
 vigilarInstalacion();
 
 // Antes del estreno no se genera ningún caso: solo hay cartel y tutorial.

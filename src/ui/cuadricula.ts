@@ -1,13 +1,12 @@
-import { type Reparto, mayuscula, nombreDe } from '../logica/pistas.ts';
+import { type Reparto, mayuscula, nombreDe } from '../logica/lengua.ts';
 import { describirHecho } from '../logica/texto.ts';
 import { type Entidad, LUGAR, SOSPECHOSO, VENENO, miembros } from '../logica/tipos.ts';
 import { dibujo, el } from './dom.ts';
+import { t } from './idioma.ts';
 import { type Tablero, Historial, marcaEn, tachadaPor, tocar } from './partida.ts';
 
 const EQUIS = ['M7 8 C12 13 18 18 25 25', 'M25 7 C19 13 13 18 7 25'];
 const VISTO = ['M6 17 C9 19 11 22 13 26 C16 18 20 11 27 6'];
-
-const sinArticulo = (n: string): string => mayuscula(n.replace(/^(el|la) /, ''));
 
 export interface Cuadricula {
   nodo: HTMLElement;
@@ -26,13 +25,15 @@ export function crearCuadricula(
     historial?: Historial;
   } = {},
 ): Cuadricula {
+  const textos = t().cuadricula;
+  const { sinArticulo } = caso.lengua;
   const filas = [...miembros(SOSPECHOSO), ...miembros(LUGAR)];
   const columnas = [...miembros(VENENO), ...miembros(LUGAR)];
   const casillas: { a: Entidad; b: Entidad; boton: HTMLButtonElement }[] = [];
 
   const aviso = el('p', { class: 'aviso', role: 'status' });
-  const deshacer = el('button', { type: 'button', click: () => { historial.deshacer(); pintar(); alCambiar?.(); } }, 'Deshacer');
-  const borrar = el('button', { type: 'button', click: () => { historial.borrar(); pintar(); alCambiar?.(); } }, 'Borrar todo');
+  const deshacer = el('button', { type: 'button', click: () => { historial.deshacer(); pintar(); alCambiar?.(); } }, textos.deshacer);
+  const borrar = el('button', { type: 'button', click: () => { historial.borrar(); pintar(); alCambiar?.(); } }, textos.borrar);
 
   let reloj = 0;
   function avisar(texto: string): void {
@@ -50,8 +51,7 @@ export function crearCuadricula(
       if (boton.dataset.estado === estado) continue;
       boton.dataset.estado = estado;
       boton.replaceChildren(...(estado === 'vacia' ? [] : [dibujo('marca', '0 0 32 32', ...(marca === 'si' ? VISTO : EQUIS))]));
-      const leido = { vacia: 'vacía', no: 'no', si: 'sí', heredada: 'no, descartada por un sí' }[estado];
-      boton.setAttribute('aria-label', `${nombreDe(caso, a)}, ${nombreDe(caso, b)}: ${leido}`);
+      boton.setAttribute('aria-label', `${nombreDe(caso, a)}, ${nombreDe(caso, b)}: ${textos.estados[estado]}`);
     }
     deshacer.disabled = !historial.sePuedeDeshacer;
     borrar.disabled = Object.keys(historial.actual).length === 0;
@@ -64,14 +64,14 @@ export function crearCuadricula(
     const culpa = tachadaPor(antes, a, b);
     if (historial.actual === antes && culpa) {
       const [x, y] = culpa;
-      avisar(`Descartada: ya ha marcado que ${describirHecho(caso, { a: x, b: y, valor: true })}.`);
+      avisar(textos.descartada(describirHecho(caso, { a: x, b: y, valor: true })));
     }
     if (historial.actual !== antes) alCambiar?.();
   }
 
-  const tabla = el('div', { class: 'cuadricula', role: 'group', 'aria-label': 'Cuadrícula de deducción' },
-    el('span', { class: 'grupo grupo-v' }, 'Venenos'),
-    el('span', { class: 'grupo grupo-l' }, 'Lugares'),
+  const tabla = el('div', { class: 'cuadricula', role: 'group', 'aria-label': textos.grupo },
+    el('span', { class: 'grupo grupo-v' }, t().fichas.venenos),
+    el('span', { class: 'grupo grupo-l' }, t().fichas.lugares),
     ...columnas.map((c, i) => el('span', { class: 'columna', style: `grid-column:${i + 2}` },
       el('span', {}, sinArticulo(nombreDe(caso, c))))),
   );
@@ -92,7 +92,7 @@ export function crearCuadricula(
   tabla.append(el('div', { class: 'mandos' }, ...(mandos ?? [deshacer, borrar])));
   pintar();
   return {
-    nodo: el('section', { class: 'hoja', 'aria-label': 'Cuadrícula' }, tabla, aviso),
+    nodo: el('section', { class: 'hoja', 'aria-label': textos.nombre }, tabla, aviso),
     tablero: () => historial.actual,
     iluminar: (cuales) => {
       for (const { a, b, boton } of casillas) {

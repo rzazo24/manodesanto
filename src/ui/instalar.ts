@@ -3,6 +3,7 @@
  * instalar desde la página, o en iPhone y iPad, donde se explica cómo.
  */
 import { el } from './dom.ts';
+import { t } from './idioma.ts';
 
 /** Aún no está en los tipos de TypeScript: solo lo tienen los navegadores basados en Chromium. */
 interface AvisoDeInstalar extends Event {
@@ -38,7 +39,7 @@ export function crearInstalar(): HTMLElement {
       type: 'button', class: 'discreto',
       click: async () => {
         if (!aviso) {
-          ayuda.textContent = 'Pulse Compartir en el navegador y elija «Añadir a pantalla de inicio». Una vez instalado, el juego lleva su propia racha, aparte de la de aquí.';
+          ayuda.textContent = t().instalar.enIOS;
           ayuda.scrollIntoView({ block: 'nearest' });
           return;
         }
@@ -47,7 +48,7 @@ export function crearInstalar(): HTMLElement {
         cambia(null);
         await este.prompt().catch(() => {});
       },
-    }, 'Instalar'),
+    }, t().instalar.boton),
     ayuda);
   const pintar = (): void => { caja.hidden = instalada || !(aviso || ios); };
   alCambiar.add(pintar);

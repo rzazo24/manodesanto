@@ -7,6 +7,7 @@ import { type Entidad, categoriaDe } from '../logica/tipos.ts';
 import { type Tablero, tachadaPor } from './partida.ts';
 
 export const CLAVE = 'mano-de-santo';
+const CLAVE_IDIOMA = 'mano-de-santo-idioma';
 const MAX_DESHACER = 60;
 
 export type Fin = 'resuelto' | 'rendido';
@@ -33,6 +34,32 @@ export interface Racha {
 }
 
 export type Almacen = Pick<Storage, 'getItem' | 'setItem'>;
+
+export type Idioma = 'es' | 'en';
+
+/** null si el navegador no deja usarlo. */
+export function almacenLocal(): Storage | null {
+  try {
+    return localStorage;
+  } catch {
+    return null;
+  }
+}
+
+export function leerIdioma(almacen: Almacen | null): Idioma | null {
+  try {
+    const x = almacen?.getItem(CLAVE_IDIOMA);
+    return x === 'es' || x === 'en' ? x : null;
+  } catch {
+    return null;
+  }
+}
+
+export function guardarIdioma(almacen: Almacen | null, idioma: Idioma): void {
+  try {
+    almacen?.setItem(CLAVE_IDIOMA, idioma);
+  } catch { /* Vale para esta visita y no se recuerda. */ }
+}
 
 const SIN_RACHA: Racha = { actual: 0, mejor: 0, ultimo: 0 };
 

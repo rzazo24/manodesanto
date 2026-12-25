@@ -1,24 +1,29 @@
-import { mayuscula, nombreDe, pistaForense } from '../logica/pistas.ts';
+import { traducirReparto } from '../logica/ingles.ts';
+import { mayuscula, nombreDe } from '../logica/lengua.ts';
+import { pistaForense } from '../logica/pistas.ts';
 import { type Categoria, type Entidad, LUGAR, SOSPECHOSO, VENENO, miembros } from '../logica/tipos.ts';
 import { crearCuadricula } from './cuadricula.ts';
 import { el } from './dom.ts';
+import { idioma, t } from './idioma.ts';
 import { CULPABLE, PASOS, REPARTO, SOLUCION, VENENO_CULPABLE, cumplido } from './tutorial-pasos.ts';
 
 /** Tutorial guiado sobre la cuadrícula de verdad. `salir` lo cierra en cualquier momento. */
 export function crearTutorial(salir: () => void): HTMLElement {
+  const textos = t().tutorial;
+  const reparto = idioma() === 'en' ? traducirReparto(REPARTO) : REPARTO;
   const total = PASOS.length + 1;
   let actual = 0;
 
   const paso = el('p', { class: 'cuenta' });
   const panel = el('div', { class: 'panel leccion', tabindex: '-1' });
-  const seguir = el('button', { type: 'button', class: 'principal', click: () => avanzar() }, 'Siguiente');
+  const seguir = el('button', { type: 'button', class: 'principal', click: () => avanzar() }, textos.siguiente);
   const instruccion = el('p', {});
   const logro = el('p', { class: 'logro', role: 'status' });
   const error = el('p', { class: 'fallo', role: 'status' });
-  const dejarlo = el('button', { type: 'button', class: 'discreto', hidden: true, click: salir }, 'Salir');
-  const cuadricula = crearCuadricula(REPARTO, {
+  const dejarlo = el('button', { type: 'button', class: 'discreto', hidden: true, click: salir }, textos.salir);
+  const cuadricula = crearCuadricula(reparto, {
     alCambiar: comprobar,
-    mandos: [paso, el('button', { type: 'button', click: salir }, 'Salir')],
+    mandos: [paso, el('button', { type: 'button', click: salir }, textos.salir)],
   });
 
   function comprobar(): void {
@@ -27,7 +32,7 @@ export function crearTutorial(salir: () => void): HTMLElement {
     // Hecho: se cierra el paso para que un toque de más no lo estropee.
     cuadricula.iluminar([]);
     instruccion.hidden = true;
-    logro.textContent = p.logro;
+    logro.textContent = textos.pasos[actual]!.logro;
     seguir.disabled = false;
     panel.scrollTop = 0;
   }
@@ -40,16 +45,17 @@ export function crearTutorial(salir: () => void): HTMLElement {
   }
 
   function pintar(): void {
-    paso.textContent = `Paso ${Math.min(actual + 1, total)} de ${total}`;
+    paso.textContent = textos.paso(Math.min(actual + 1, total), total);
     logro.textContent = '';
     const p = PASOS[actual];
-    if (!p) return acusar();
+    const dice = textos.pasos[actual];
+    if (!p || !dice) return acusar();
     seguir.disabled = true;
     instruccion.hidden = false;
-    instruccion.textContent = p.texto;
+    instruccion.textContent = dice.texto;
     cuadricula.iluminar(p.marcas);
     panel.replaceChildren(
-      ...(p.pista ? [el('p', { class: 'cita' }, el('b', {}, 'Pista. '), p.pista.texto)] : []),
+      ...(dice.pista ? [el('p', { class: 'cita' }, el('b', {}, textos.pista), dice.pista)] : []),
       instruccion, logro);
   }
 
@@ -68,47 +74,43 @@ export function crearTutorial(salir: () => void): HTMLElement {
           error.textContent = pega;
           error.scrollIntoView({ block: 'nearest' });
         },
-      }, mayuscula(nombreDe(REPARTO, e)))));
-    const forense = el('p', { class: 'cita' }, el('b', {}, 'Informe forense. '), pistaForense(REPARTO, 'sintomas', VENENO_CULPABLE).texto);
+      }, mayuscula(nombreDe(reparto, e)))));
+    const forense = el('p', { class: 'cita' }, el('b', {}, t().mesa.forense), pistaForense(reparto, 'sintomas', VENENO_CULPABLE).texto);
 
     const quien = () => {
       error.textContent = '';
       raiz.dataset.vista = 'pistas';
       dejarlo.hidden = true;
       panel.replaceChildren(forense,
-        el('p', {}, 'Es la belladona. Mire la cuadrícula: ¿quién la llevaba?'),
-        elegir(SOSPECHOSO, CULPABLE, 'Busque el ✓ en la columna de la belladona.', final), error);
+        el('p', {}, textos.quien),
+        elegir(SOSPECHOSO, CULPABLE, textos.otraPersona, final), error);
       panel.scrollTop = 0;
     };
     panel.replaceChildren(forense,
-      el('p', {}, 'La última pista señala el veneno por sus síntomas; otros días dirá dónde murió la víctima. Los síntomas están en las fichas:'),
-      el('ul', { class: 'sintomario' }, ...REPARTO.venenos.map((v) =>
+      el('p', {}, textos.sintomas),
+      el('ul', { class: 'sintomario' }, ...reparto.venenos.map((v) =>
         el('li', {}, el('b', {}, `${mayuscula(v.nombre)}: `), v.sintomas.join(', ')))),
-      el('p', {}, '¿Qué veneno fue?'),
-      elegir(VENENO, VENENO_CULPABLE, 'Esos síntomas no cuadran. Compárelos con el informe.', quien), error);
+      el('p', {}, textos.queVeneno),
+      elegir(VENENO, VENENO_CULPABLE, textos.otroVeneno, quien), error);
   }
 
   function final(): void {
     raiz.dataset.vista = 'final';
     const lugar = miembros(LUGAR).find((e) => SOLUCION[e] === CULPABLE)!;
-    const titulo = el('h2', { tabindex: '-1' }, 'Caso resuelto');
+    const titulo = el('h2', { tabindex: '-1' }, t().final.resuelto);
     panel.replaceChildren(
       el('div', { class: 'sentencia' }, titulo,
-        el('p', {}, `${mayuscula(nombreDe(REPARTO, CULPABLE))}, con ${nombreDe(REPARTO, VENENO_CULPABLE)}, en ${nombreDe(REPARTO, lugar)}. Cuarto marido no habrá.`)),
-      el('h3', {}, 'Antes de ejercer'),
+        el('p', {}, reparto.lengua.sentencia(nombreDe(reparto, CULPABLE), nombreDe(reparto, VENENO_CULPABLE), nombreDe(reparto, lugar)) + textos.remate)),
+      el('h3', {}, textos.antesDeEjercer),
       el('ul', { class: 'consejos' },
-        el('li', {}, el('b', {}, 'Nunca hay que adivinar. '), 'Todas las pistas son ciertas y siempre bastan.'),
-        el('li', {}, el('b', {}, '«Una de dos». '), 'Se cumple una opción y solo una. Cuando descarte la primera, la segunda es ✓, y al revés.'),
-        el('li', {}, el('b', {}, '«Tres personas distintas». '), 'Ninguna coincide con otra: son tres ✗ de una vez.'),
-        el('li', {}, el('b', {}, 'Luto, anteojos, mano zurda, polvo, luz natural. '), 'Cuando una pista hable de esto, mire las fichas.'),
-        el('li', {}, el('b', {}, 'Deshacer '), 'devuelve cualquier descuido, incluido un «Borrar todo».')),
+        ...textos.consejos.map(([titulo, texto]) => el('li', {}, el('b', {}, titulo), texto))),
     );
-    seguir.replaceWith(el('button', { type: 'button', class: 'principal', click: salir }, 'Terminar'));
+    seguir.replaceWith(el('button', { type: 'button', class: 'principal', click: salir }, textos.terminar));
     panel.scrollTop = 0;
     titulo.focus({ preventScroll: true });
   }
 
-  const raiz = el('main', { class: 'mesa tutorial', 'data-vista': 'pistas', 'aria-label': 'Tutorial' },
+  const raiz = el('main', { class: 'mesa tutorial', 'data-vista': 'pistas', 'aria-label': textos.nombre },
     cuadricula.nodo, panel, el('div', { class: 'pie' }, seguir, dejarlo));
   pintar();
   return raiz;

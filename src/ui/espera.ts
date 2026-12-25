@@ -3,34 +3,40 @@ import { FECHA_CASO_1 } from '../logica/fecha.ts';
 import { crearCompartir } from './compartir.ts';
 import { el } from './dom.ts';
 import { abierto, diasParaAbrir, fechaDeHoy } from './hoy.ts';
+import { crearCambioDeIdioma, t } from './idioma.ts';
 import { crearInstalar } from './instalar.ts';
 import { crearTutorial } from './tutorial.ts';
 
-const estreno = new Date(`${FECHA_CASO_1}T12:00:00Z`).toLocaleDateString('es-ES', {
+const estreno = (): string => new Date(`${FECHA_CASO_1}T12:00:00Z`).toLocaleDateString(t().espera.fecha, {
   day: 'numeric', month: 'long', timeZone: 'Europe/Madrid',
 });
 
-export const cuentaAtras = (dias: number): string =>
-  (dias === 1 ? 'Es mañana. Vaya haciendo testamento.' : `Faltan ${dias} días. Le da tiempo a hacer testamento.`);
+export const cuentaAtras = (dias: number): string => t().espera.faltan(dias);
 
-export const textoInvitacion = (direccion: string): string =>
-  `Mano de Santo abre el ${estreno}: un envenenamiento al día en una botica de 1890. Agítese antes de matar 💀\n${direccion}`;
+export const textoInvitacion = (direccion: string): string => `${t().espera.invitacion(estreno())}\n${direccion}`;
 
 export function mostrarEspera(raiz: Element): void {
   const cuenta = el('p', { class: 'reglas' });
-  const cartel = el('main', { class: 'portada' },
-    el('header', { class: 'etiqueta' },
-      el('h1', {}, 'Mano de Santo'),
-      el('p', { class: 'lema' }, 'Agítese antes de matar'),
-      el('p', { class: 'casa' }, 'Botica de Madrid, 1890')),
-    el('section', { class: 'esquela espera' },
-      el('h2', {}, `Abrimos el ${estreno}`),
-      el('p', {}, 'Cada día, un cadáver, tres sospechosos y un veneno. Todo se deduce; nada se adivina.'),
-      cuenta),
-    el('button', { type: 'button', class: 'principal', click: practicar }, 'Practicar mientras tanto'),
-    crearCompartir(textoInvitacion(location.origin), 'Avisar a alguien', 'discreto'),
-    crearInstalar(),
-  );
+  const cartel = el('main', { class: 'portada' });
+
+  function pintar(): void {
+    const textos = t().espera;
+    cartel.replaceChildren(
+      crearCambioDeIdioma(pintar),
+      el('header', { class: 'etiqueta' },
+        el('h1', {}, 'Mano de Santo'),
+        el('p', { class: 'lema' }, t().lema),
+        el('p', { class: 'casa' }, t().casa)),
+      el('section', { class: 'esquela espera' },
+        el('h2', {}, textos.abrimos(estreno())),
+        el('p', {}, textos.queEs),
+        cuenta),
+      el('button', { type: 'button', class: 'principal', click: practicar }, textos.practicar),
+      crearCompartir(textoInvitacion(location.origin), textos.avisar, 'discreto'),
+      crearInstalar(),
+    );
+    alDia();
+  }
 
   function practicar(): void {
     const tutorial = crearTutorial(() => {
@@ -51,7 +57,7 @@ export function mostrarEspera(raiz: Element): void {
     cuenta.textContent = cuentaAtras(diasParaAbrir(hoy));
   }
 
-  alDia();
+  pintar();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) alDia(); });
   setInterval(alDia, 20_000);
   raiz.append(cartel);

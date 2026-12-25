@@ -1,6 +1,6 @@
 /** Versión en texto del caso y de su explicación. */
 import type { Caso } from './generador.ts';
-import { type Reparto, mayuscula, nombreDe } from './pistas.ts';
+import { type Reparto, mayuscula, nombreDe } from './lengua.ts';
 import type { Paso } from './solver.ts';
 import { type Hecho, LUGAR, SOSPECHOSO, VENENO, categoriaDe, miembros } from './tipos.ts';
 
@@ -10,9 +10,7 @@ function enOrden({ a, b, valor }: Hecho): Hecho {
 
 export function describirHecho(r: Reparto, hecho: Hecho): string {
   const { a, b, valor } = enOrden(hecho);
-  const no = valor ? '' : 'no ';
-  const verbo = categoriaDe(b) === VENENO ? 'llevaba' : 'estaba en';
-  return `${nombreDe(r, a)} ${no}${verbo} ${nombreDe(r, b)}`;
+  return r.lengua.hecho(r, a, b, valor);
 }
 
 const clave = (h: Hecho): string => `${Math.min(h.a, h.b)}-${Math.max(h.a, h.b)}`;
@@ -37,10 +35,11 @@ function pasosNecesarios(pasos: readonly Paso[]): Paso[] {
  * no se cuentan aparte: son tachar el resto de la línea al poner un ✓.
  */
 export function explicar(r: Reparto, pasos: readonly Paso[]): string[] {
+  const { lengua } = r;
   const porClave = new Map(pasos.map((p) => [clave(p.hecho), p]));
   const cita = (h: Hecho): string => {
     const origen = porClave.get(clave(h));
-    return origen?.regla !== 'pista' ? '' : ` (pista ${origen.pista! + 1})`;
+    return origen?.regla !== 'pista' ? '' : lengua.cita(origen.pista! + 1);
   };
   return pasosNecesarios(pasos).flatMap((p) => {
     if (p.regla === 'exclusion') return [];
@@ -49,15 +48,12 @@ export function explicar(r: Reparto, pasos: readonly Paso[]): string[] {
     }
     const conclusion = `${p.hecho.valor ? '✓' : '✗'} ${mayuscula(describirHecho(r, p.hecho))}`;
     if (p.regla === 'alternativa') {
-      const otra = p.porque[0]!;
-      const motivo = p.hecho.valor ? 'la otra opción no se cumple' : 'ya se cumple la otra opción';
-      return [`${conclusion}: de las dos opciones de la pista ${p.pista! + 1}, ${motivo} (${describirHecho(r, otra)}).`];
+      return [lengua.porAlternativa(conclusion, p.pista! + 1, p.hecho.valor, describirHecho(r, p.porque[0]!))];
     }
     if (p.regla === 'cruce') {
-      return [`${conclusion}, porque ${p.porque.map((h) => describirHecho(r, h) + cita(h)).join(' y ')}.`];
+      return [lengua.porCruce(conclusion, p.porque.map((h) => describirHecho(r, h) + cita(h)))];
     }
-    const [x, y] = p.porque.map((h) => (categoriaDe(h.b) === SOSPECHOSO ? 'a ' : '') + nombreDe(r, h.b) + cita(h));
-    return [`${conclusion}: al descartar ${x} y ${y}, no queda otra opción.`];
+    return [lengua.porDescarte(conclusion, p.porque.map((h) => ({ nombre: nombreDe(r, h.b), categoria: categoriaDe(h.b), cita: cita(h) })))];
   });
 }
 
@@ -66,8 +62,8 @@ export function explicarForense(c: Caso): string {
   const suyo = (cat: 1 | 2) => nombreDe(c, miembros(cat).find((e) => c.solucion[e] === c.culpable)!);
   const culpable = nombreDe(c, c.culpable);
   return c.forense.tipo === 'sintomas'
-    ? `${c.forense.texto} Eso lo causa ${suyo(VENENO)}, que llevaba ${culpable}. Y ${culpable} estaba en ${suyo(LUGAR)}.`
-    : `${c.forense.texto} Allí estaba ${culpable}, que llevaba ${suyo(VENENO)}.`;
+    ? c.lengua.finPorSintomas(c.forense.texto, culpable, suyo(VENENO), suyo(LUGAR))
+    : c.lengua.finPorLugar(c.forense.texto, culpable, suyo(VENENO));
 }
 
 export function solucionPorSospechoso(c: Caso): { nombre: string; veneno: string; lugar: string; culpable: boolean }[] {

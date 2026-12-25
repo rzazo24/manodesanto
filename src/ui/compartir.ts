@@ -1,10 +1,9 @@
 import { el } from './dom.ts';
 import { formatoTiempo } from './guardado.ts';
+import { t } from './idioma.ts';
 
-export function resumen(tiempo: number, fallos: number): string {
-  const como = fallos === 0 ? 'a la primera' : `con ${fallos} ${fallos === 1 ? 'acusación fallida' : 'acusaciones fallidas'}`;
-  return `resuelto en ${formatoTiempo(tiempo)}, ${como}`;
-}
+export const resumen = (tiempo: number, fallos: number): string =>
+  t().compartir.resumen(formatoTiempo(tiempo), fallos);
 
 /** Sin spoilers: ni nombres, ni venenos, ni lugares. El formato es fijo. */
 export const textoCompartir = (numero: number, tiempo: number, fallos: number, direccion: string): string =>
@@ -33,7 +32,7 @@ async function copiar(texto: string): Promise<boolean> {
 
 /** En el móvil abre el menú de compartir; si no lo hay, copia el texto. */
 export function crearCompartir(
-  texto: string, rotulo = 'Compartir', clase: 'principal' | 'discreto' = 'principal',
+  texto: string, rotulo = t().compartir.boton, clase: 'principal' | 'discreto' = 'principal',
 ): HTMLElement {
   const estado = el('p', { class: 'copiado', role: 'status' });
   const boton = el('button', {
@@ -50,7 +49,7 @@ export function crearCompartir(
       }
       const copiado = await copiar(texto);
       boton.focus({ preventScroll: true });
-      estado.textContent = copiado ? 'Copiado. Péguelo donde quiera.' : `No se ha podido copiar. El texto es: ${texto}`;
+      estado.textContent = copiado ? t().compartir.copiado : t().compartir.noCopiado(texto);
     },
   }, rotulo);
   return el('div', { class: 'compartir' }, boton, estado);

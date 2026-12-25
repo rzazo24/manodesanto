@@ -6,7 +6,8 @@ import {
 } from './dificultad.ts';
 import { numeroDeCaso } from './fecha.ts';
 import { type Apertura, APERTURAS, apertura } from './firma.ts';
-import { type Reparto, pistaForense, pistasPosibles } from './pistas.ts';
+import { type Reparto, ESPANOL } from './lengua.ts';
+import { pistaForense, pistasPosibles } from './pistas.ts';
 import { type Paso, resolver } from './solver.ts';
 import { type Compatibles, ASIGNACIONES, compatibles, cruzar, cuantas } from './soluciones.ts';
 import {
@@ -104,6 +105,7 @@ export function generarCaso(fecha: string, semilla: string): Caso {
     sospechosos: azar.barajar(SOSPECHOSOS).slice(0, 3),
     venenos: azar.barajar(VENENOS).slice(0, 3),
     lugares: azar.barajar(LUGARES).slice(0, 3),
+    lengua: ESPANOL,
   };
   // Rotación fija (5 y 12 son primos entre sí): ninguna víctima repite en 12 días.
   const n = VICTIMAS.length;

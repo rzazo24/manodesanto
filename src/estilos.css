@@ -73,6 +73,10 @@ html, body { height: 100%; overscroll-behavior: none; }
 .enlace { min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .barra :focus-visible, .pie :focus-visible, .portada > :focus-visible { outline-color: var(--papel); }
 
+/* Arriba del todo, aunque el resto de la portada vaya centrado. Los márgenes negativos
+   quitan aire, no zona de toque: en móviles bajos hace falta para ver el botón de abrir. */
+.idioma { order: -1; align-self: flex-end; margin-block: -6px -16px; padding-inline: 10px; color: var(--papel); font: 600 20px/1 var(--rotulo); }
+
 /* Etiqueta del frasco: esquinas mordidas y doble filete. */
 .etiqueta {
   margin: 10px auto 12px;

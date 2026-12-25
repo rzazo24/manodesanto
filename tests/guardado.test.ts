@@ -3,7 +3,7 @@ import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
 import { SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
 import { respuestaDelJuez } from '../src/ui/paneles.ts';
 import {
-  type Almacen, type Racha, CLAVE, Cronometro, Guardado, anotar, formatoTiempo, rachaVigente,
+  type Almacen, type Racha, CLAVE, Cronometro, Guardado, anotar, formatoTiempo, guardarIdioma, leerIdioma, rachaVigente,
 } from '../src/ui/guardado.ts';
 
 const caso = (n: number) => generarCaso(sumarDias(FECHA_CASO_1, n - 1), SEMILLA_DE_PRUEBA);
@@ -149,6 +149,27 @@ describe('acusaciones fallidas', () => {
     for (const [fallidas, quedan] of [[['0-3-6', '0-3-6', '3-0-6', 7, null], ['0-3-6']], ['0-3-6', []], [undefined, []]]) {
       m.datos.set(CLAVE, JSON.stringify({ partida: { ...partida, fallidas }, racha }));
       expect(new Guardado(m, caso(1)).partida.fallidas).toEqual(quedan);
+    }
+  });
+});
+
+describe('idioma', () => {
+  it('se recuerda aparte de la partida, y un valor raro no cuenta', () => {
+    const m = memoria();
+    new Guardado(m, caso(1)).guardar({ tiempo: 5000 });
+    const antes = m.datos.get(CLAVE);
+    expect(leerIdioma(m)).toBeNull();
+    guardarIdioma(m, 'en');
+    expect(leerIdioma(m)).toBe('en');
+    expect(m.datos.get(CLAVE)).toBe(antes);
+    expect(leerIdioma({ getItem: () => 'fr', setItem: () => {} })).toBeNull();
+  });
+
+  it('sin almacén, o con uno que falla, no pasa nada', () => {
+    const roto: Almacen = { getItem: () => { throw new Error('no'); }, setItem: () => { throw new Error('no'); } };
+    for (const almacen of [null, roto]) {
+      expect(() => guardarIdioma(almacen, 'en')).not.toThrow();
+      expect(leerIdioma(almacen)).toBeNull();
     }
   });
 });

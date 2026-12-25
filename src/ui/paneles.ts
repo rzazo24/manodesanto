@@ -1,9 +1,10 @@
 import type { Caso } from '../logica/generador.ts';
-import { mayuscula, nombreDe } from '../logica/pistas.ts';
+import { mayuscula, nombreDe } from '../logica/lengua.ts';
 import { explicar, explicarForense, solucionPorSospechoso } from '../logica/texto.ts';
 import { type Categoria, type Entidad, LUGAR, SOSPECHOSO, VENENO, miembros } from '../logica/tipos.ts';
 import { dibujo, el } from './dom.ts';
 import type { Fin } from './guardado.ts';
+import { t } from './idioma.ts';
 import { type Tablero, vistos } from './partida.ts';
 
 export function crearPistas(
@@ -18,7 +19,7 @@ export function crearPistas(
         boton.setAttribute('aria-pressed', String(marcadas.has(i)));
         alTachar([...marcadas].sort());
       },
-    }, el('span', { class: 'numero' }, String(i + 1)), el('span', { class: 'texto' }, forense && el('b', {}, 'Informe forense. '), texto));
+    }, el('span', { class: 'numero' }, String(i + 1)), el('span', { class: 'texto' }, forense && el('b', {}, t().mesa.forense), texto));
     return el('li', {}, boton);
   };
   return el('ol', { class: 'pistas' },
@@ -31,56 +32,54 @@ const FRASCO = ['M11 2h10v4h-1.500v6l6.500 6v18h-20v-18l6.500-6v-6h-1.500z', 'M9
 const PAPELILLO = ['M4 12l12-7 12 7v20h-24z', 'M4 12l12 10 12-10', 'M9 27h14'];
 
 export function crearFichas(caso: Caso, aprender: () => void): HTMLElement {
+  const textos = t().fichas;
   const grupo = (titulo: string, ...fichas: HTMLElement[]) =>
     el('section', { class: 'grupo-fichas' }, el('h3', {}, titulo), ...fichas);
   const senas = (...lista: (string | false)[]) =>
     el('ul', { class: 'senas' }, ...lista.map((s) => s && el('li', {}, s)));
 
   return el('div', {},
-    grupo('Venenos', ...caso.venenos.map((v) => el('article', { class: 'ficha veneno' },
+    grupo(textos.venenos, ...caso.venenos.map((v) => el('article', { class: 'ficha veneno' },
       dibujo('envase', '0 0 32 38', ...(v.enPolvo ? PAPELILLO : FRASCO)),
       el('div', {},
-        el('div', { class: 'cabeza' }, el('h4', {}, mayuscula(v.nombre)), senas(v.enPolvo ? 'En polvo' : 'Líquido')),
-        el('p', { class: 'sintomas' }, el('b', {}, 'Síntomas: '), `${v.sintomas[0]}, ${v.sintomas[1]} y ${v.sintomas[2]}.`),
+        el('div', { class: 'cabeza' }, el('h4', {}, mayuscula(v.nombre)), senas(v.enPolvo ? textos.polvo : textos.liquido)),
+        el('p', { class: 'sintomas' }, el('b', {}, textos.sintomas), textos.lista(v.sintomas)),
         el('p', { class: 'comentario' }, v.ficha))))),
-    grupo('Sospechosos', ...caso.sospechosos.map((s) => el('article', { class: 'ficha' },
+    grupo(textos.sospechosos, ...caso.sospechosos.map((s) => el('article', { class: 'ficha' },
       el('div', {},
-        el('div', { class: 'cabeza' }, el('h4', {}, mayuscula(s.nombre)), senas(s.anteojos && 'Gasta anteojos', s.luto && 'Viste de luto', s.zurdera ? 'Mano zurda' : 'Mano diestra')),
+        el('div', { class: 'cabeza' }, el('h4', {}, mayuscula(s.nombre)), senas(s.anteojos && textos.anteojos, s.luto && textos.luto, s.zurdera ? textos.zurda : textos.diestra)),
         el('p', { class: 'comentario' }, s.ficha))))),
-    grupo('Lugares', ...caso.lugares.map((l) => el('article', { class: 'ficha' },
+    grupo(textos.lugares, ...caso.lugares.map((l) => el('article', { class: 'ficha' },
       el('div', {},
-        el('div', { class: 'cabeza' }, el('h4', {}, mayuscula(l.nombre)), senas(l.luzNatural ? 'Con luz natural' : 'Sin luz natural')),
+        el('div', { class: 'cabeza' }, el('h4', {}, mayuscula(l.nombre)), senas(l.luzNatural ? textos.conLuz : textos.sinLuz)),
         el('p', { class: 'comentario' }, l.ficha))))),
-    grupo('La víctima', el('article', { class: 'ficha' },
+    grupo(textos.victima, el('article', { class: 'ficha' },
       el('div', {},
         el('h4', {}, mayuscula(caso.victima.nombre)),
         el('p', { class: 'comentario' }, caso.victima.esquela)))),
     // Solo se ve en móviles bajos, donde no cabe la barra que lleva este botón.
-    el('button', { type: 'button', class: 'discreto ayuda', click: aprender }, 'Cómo se juega'),
+    el('button', { type: 'button', class: 'discreto ayuda', click: aprender }, t().comoSeJuega),
   );
 }
 
-const NEGATIVAS = [
-  'El juez bosteza. Algo de la acusación no encaja.',
-  'El juez pide pruebas, no corazonadas. Algo sigue sin encajar.',
-  'El juez mira el reloj. Repase las pistas: algo falla.',
-];
-
 /** Lo que se contesta a una acusación fallida; `fallos` ya cuenta esta, si es nueva. */
-export const respuestaDelJuez = (nueva: boolean, fallos: number): string =>
-  (nueva ? NEGATIVAS[(fallos - 1) % NEGATIVAS.length]! : 'Eso ya se lo dijo al juez.');
+export function respuestaDelJuez(nueva: boolean, fallos: number): string {
+  const { negativas, repetida } = t().acusar;
+  return nueva ? negativas[(fallos - 1) % negativas.length]! : repetida;
+}
 
 /** Los ✓ de la cuadrícula, a mano al acusar: en el móvil no caben los dos. */
-export function crearMarcas(caso: Caso): { nodo: HTMLElement; pintar: (t: Tablero) => void } {
-  const nodo = el('section', { class: 'marcas', 'aria-label': 'Sus ✓' });
+export function crearMarcas(caso: Caso): { nodo: HTMLElement; pintar: (tablero: Tablero) => void } {
+  const textos = t().acusar;
+  const nodo = el('section', { class: 'marcas', 'aria-label': textos.marcas });
   return {
     nodo,
-    pintar: (t) => {
-      const lineas = vistos(t);
+    pintar: (tablero) => {
+      const lineas = vistos(tablero);
       nodo.replaceChildren(
-        el('h3', {}, 'Sus ✓'),
+        el('h3', {}, textos.marcas),
         lineas.length === 0
-          ? el('p', {}, 'Aún no ha puesto ninguno en la cuadrícula.')
+          ? el('p', {}, textos.sinMarcas)
           : el('ul', { class: 'reparto' }, ...lineas.map(({ de, con }) =>
             el('li', {}, el('b', {}, mayuscula(nombreDe(caso, de))), ` ${con.map((e) => nombreDe(caso, e)).join(', ')}`))),
       );
@@ -105,6 +104,7 @@ export interface Juicio {
 }
 
 export function crearAcusacion(caso: Caso, juicio: Juicio): HTMLElement {
+  const textos = t().acusar;
   const raiz = el('div', {});
   const verdadera = [SOSPECHOSO, VENENO, LUGAR].map((c) =>
     miembros(c as Categoria).find((e) => caso.solucion[e] === caso.culpable)!);
@@ -125,15 +125,15 @@ export function crearAcusacion(caso: Caso, juicio: Juicio): HTMLElement {
       confirmar.scrollIntoView({ block: 'nearest' });
       sigo.focus({ preventScroll: true });
     },
-  }, 'Ver la solución');
+  }, textos.verSolucion);
   const aviso = el('p', {});
   const sigo = el('button', {
     type: 'button', class: 'discreto',
     click: () => { confirmar.hidden = true; rendirse.hidden = false; rendirse.focus(); },
-  }, 'Seguir intentándolo');
-  const confirmar = el('div', { class: 'confirmar', role: 'group', 'aria-label': 'Confirmar', hidden: true },
+  }, textos.seguir);
+  const confirmar = el('div', { class: 'confirmar', role: 'group', 'aria-label': textos.confirmar, hidden: true },
     aviso, sigo,
-    el('button', { type: 'button', class: 'discreto', click: () => cerrar('rendido') }, 'Sí, ver la solución'));
+    el('button', { type: 'button', class: 'discreto', click: () => cerrar('rendido') }, textos.siVer));
 
   const formulario = el('form', {
     submit: (ev) => {
@@ -141,7 +141,7 @@ export function crearAcusacion(caso: Caso, juicio: Juicio): HTMLElement {
       const datos = new FormData(formulario);
       const elegido = ['quien', 'veneno', 'lugar'].map((n) => datos.get(n));
       if (elegido.includes(null)) {
-        veredicto.textContent = 'Falta elegir. Una acusación lleva persona, veneno y lugar.';
+        veredicto.textContent = textos.falta;
         return;
       }
       const acusacion = elegido.map(Number);
@@ -153,11 +153,11 @@ export function crearAcusacion(caso: Caso, juicio: Juicio): HTMLElement {
     change: () => { veredicto.textContent = ''; },
   },
     juicio.marcas,
-    eleccion('¿Quién fue?', 'quien', SOSPECHOSO),
-    eleccion('¿Con qué veneno?', 'veneno', VENENO),
-    eleccion('¿Dónde?', 'lugar', LUGAR),
+    eleccion(textos.quien, 'quien', SOSPECHOSO),
+    eleccion(textos.veneno, 'veneno', VENENO),
+    eleccion(textos.lugar, 'lugar', LUGAR),
     veredicto,
-    el('button', { type: 'submit', class: 'principal' }, 'Acusar'),
+    el('button', { type: 'submit', class: 'principal' }, t().mesa.acusar),
     rendirse, confirmar,
   );
 
@@ -170,16 +170,17 @@ export function crearAcusacion(caso: Caso, juicio: Juicio): HTMLElement {
 
   function mostrarSolucion(fin: Fin): void {
     const [quien, veneno, lugar] = verdadera.map((e) => nombreDe(caso, e)) as [string, string, string];
+    const { resuelto, solucion, comoSeDeduce, losTres } = t().final;
     raiz.replaceChildren(
       el('div', { class: 'sentencia' },
-        el('h2', { tabindex: '-1' }, fin === 'resuelto' ? 'Caso resuelto' : 'La solución'),
-        el('p', {}, `${mayuscula(quien)}, con ${veneno}, en ${lugar}.`)),
+        el('h2', { tabindex: '-1' }, fin === 'resuelto' ? resuelto : solucion),
+        el('p', {}, caso.lengua.sentencia(quien, veneno, lugar))),
       el('div', { class: 'epilogo' }, ...juicio.epilogo()),
-      el('h3', {}, 'Cómo se deduce'),
+      el('h3', {}, comoSeDeduce),
       el('ol', { class: 'pasos' },
         ...explicar(caso, caso.pasos).map((p) => el('li', { class: p.startsWith('✓') ? 'si' : 'no' }, p.slice(2))),
         el('li', { class: 'forense' }, explicarForense(caso))),
-      el('h3', {}, 'Los tres, en su sitio'),
+      el('h3', {}, losTres),
       el('ul', { class: 'reparto' }, ...solucionPorSospechoso(caso).map((s) => el('li', {}, el('b', {}, mayuscula(s.nombre)), ` ${s.veneno}, ${s.lugar}`))),
     );
   }
