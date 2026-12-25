@@ -102,5 +102,6 @@ Estado actual: **fases 1 y 2 terminadas y en `main`. Pendiente de publicar en Ve
 - Progreso y racha en `localStorage`, solo a través de `src/ui/guardado.ts`. Cada caso cuenta una vez; lo leído se valida siempre; sin almacenamiento, el juego funciona igual.
 - La racha se rompe al saltarse un día o ver la solución (con confirmación). Fallar no la rompe.
 - El tiempo solo cuenta con el caso abierto y a la vista.
+- Antes del 1 de enero de 2027 (hora de Madrid) solo se ve el cartel de «Abrimos el 1 de enero», con el tutorial. No se genera ningún caso. En desarrollo, `?dia=2027-01-01` abre el juego.
 - Botón de compartir sin spoilers, con este formato exacto:
   `Mano de Santo #12: caso resuelto en 3:40 💀`

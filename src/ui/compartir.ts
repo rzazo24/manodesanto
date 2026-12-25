@@ -27,10 +27,12 @@ async function copiar(texto: string): Promise<boolean> {
 }
 
 /** En el móvil abre el menú de compartir; si no lo hay, copia el texto. */
-export function crearCompartir(texto: string): HTMLElement {
+export function crearCompartir(
+  texto: string, rotulo = 'Compartir', clase: 'principal' | 'discreto' = 'principal',
+): HTMLElement {
   const estado = el('p', { class: 'copiado', role: 'status' });
   const boton = el('button', {
-    type: 'button', class: 'principal',
+    type: 'button', class: clase,
     click: async () => {
       estado.textContent = '';
       if ('share' in navigator && matchMedia('(pointer: coarse)').matches) {
@@ -43,8 +45,8 @@ export function crearCompartir(texto: string): HTMLElement {
       }
       const copiado = await copiar(texto);
       boton.focus({ preventScroll: true });
-      estado.textContent = copiado ? 'Copiado. Péguelo donde quiera presumir.' : `No se ha podido copiar. El texto es: ${texto}`;
+      estado.textContent = copiado ? 'Copiado. Péguelo donde quiera.' : `No se ha podido copiar. El texto es: ${texto}`;
     },
-  }, 'Compartir');
+  }, rotulo);
   return el('div', { class: 'compartir' }, boton, estado);
 }
