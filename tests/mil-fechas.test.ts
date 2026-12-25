@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { LUGARES, SOSPECHOSOS, VENENOS, VICTIMAS } from '../src/logica/catalogo.ts';
 import { daMarcaDirecta, encadena, hayDirectaPartida, tandas } from '../src/logica/dificultad.ts';
+import { ENSAYOS, crearEnsayo } from '../src/logica/ensayos.ts';
 import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
 import { apertura, firma } from '../src/logica/firma.ts';
-import { SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
+import { type Caso, SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
 import { CATALOGO_INGLES } from '../src/logica/ingles.ts';
 import { coletillasDe } from '../src/logica/pistas.ts';
 import { resolver } from '../src/logica/solver.ts';
@@ -129,6 +130,14 @@ describe.each(semillas)('1.000 fechas seguidas, semilla %s', (_, semilla) => {
     // Y no falta ninguna: todas las que la admiten la llevan, y al final del texto.
     expect(fallan((c) => c.pistas.some((p) => (coletillasDe(c, p) === null) !== (p.coletilla === undefined)))).toEqual([]);
     expect(fallan((c) => dichas(c).some((x) => !c.pistas.some((p) => p.texto.endsWith(`. ${x}`))))).toEqual([]);
+  });
+
+  it('ningún caso diario es un ensayo: ni el reparto, ni las pistas juntas, ni la víctima', () => {
+    const reparto = (c: Caso) => [...c.sospechosos, ...c.venenos, ...c.lugares].map((x) => x.nombre).sort().join();
+    const pistas = (c: Caso) => c.pistas.map((p) => p.texto).sort().join();
+    for (const e of ENSAYOS.map(crearEnsayo)) {
+      expect(fallan((c) => reparto(c) === reparto(e) || pistas(c) === pistas(e) || c.victima.nombre === e.victima.nombre)).toEqual([]);
+    }
   });
 
   it('la misma fecha da siempre el mismo caso', { timeout: 30_000 }, () => {

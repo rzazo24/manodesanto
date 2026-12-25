@@ -9,6 +9,10 @@ export const resumen = (tiempo: number, fallos: number): string =>
 export const textoCompartir = (numero: number, tiempo: number, fallos: number, direccion: string): string =>
   `Mano de Santo #${numero}: ${resumen(tiempo, fallos)} 💀\n${direccion}`;
 
+/** El de un ensayo: sin número de caso, ni racha, ni fallos. */
+export const textoCompartirEnsayo = (numero: number, tiempo: number, direccion: string): string =>
+  `Mano de Santo, ${t().ensayos.compartir(numero, formatoTiempo(tiempo))} 💀\n${direccion}`;
+
 async function copiar(texto: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(texto);

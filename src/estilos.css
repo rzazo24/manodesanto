@@ -65,6 +65,8 @@ html, body { height: 100%; overscroll-behavior: none; }
 .estado:empty { display: none; }
 .portada .discreto { border-color: var(--papel); color: var(--papel); }
 .portada::before, .portada::after { content: ''; margin: auto; }
+.practicas > .enlace { align-self: center; margin-top: 6px; padding-inline: 14px; color: var(--papel); font: 600 20px/1 var(--rotulo); }
+.practicas h2 { outline: 0; }
 .mesa { height: 100%; overflow-y: auto; display: flex; flex-direction: column; }
 
 .barra { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; height: 44px; padding-inline: 6px; color: var(--papel); font: 600 19px/1 var(--rotulo); }

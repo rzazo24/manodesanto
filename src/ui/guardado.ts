@@ -7,6 +7,8 @@ import { type Entidad, categoriaDe } from '../logica/tipos.ts';
 import { type Tablero, tachadaPor } from './partida.ts';
 
 export const CLAVE = 'mano-de-santo';
+/** Cada ensayo se guarda aparte: ni la partida del día ni la racha se enteran. */
+export const claveDeEnsayo = (numero: number): string => `mano-de-santo-ensayo-${numero}`;
 const CLAVE_IDIOMA = 'mano-de-santo-idioma';
 const MAX_DESHACER = 60;
 
@@ -73,6 +75,15 @@ export function marcarIniciado(almacen: Almacen | null): void {
     } catch { /* Ilegible: no hay nada que conservar. */ }
     almacen?.setItem(CLAVE, JSON.stringify({ version: 1, ...(esObjeto(x) ? x : {}), iniciado: true }));
   } catch { /* Vale para esta visita y no se recuerda. */ }
+}
+
+export function estaIniciado(almacen: Almacen | null): boolean {
+  try {
+    const x: unknown = JSON.parse(almacen?.getItem(CLAVE) ?? 'null');
+    return esObjeto(x) && x.iniciado === true;
+  } catch {
+    return false;
+  }
 }
 
 const SIN_RACHA: Racha = { actual: 0, mejor: 0, ultimo: 0 };
@@ -145,9 +156,12 @@ export class Guardado {
   /** false si el navegador no deja guardar; se juega igual, sin recuerdo. */
   funciona = true;
   private readonly almacen: Almacen | null;
+  private readonly clave: string;
 
-  constructor(almacen: Almacen | null, caso: Pick<Caso, 'numero' | 'pistas' | 'forense'>) {
+  /** Con la clave de un ensayo no hay racha ni nada que apuntar fuera de la partida. */
+  constructor(almacen: Almacen | null, caso: Pick<Caso, 'numero' | 'pistas' | 'forense'>, clave = CLAVE) {
     this.almacen = almacen;
+    this.clave = clave;
     const huella = huellaDe(caso);
     const { partida, racha, iniciado } = this.leer();
     this.racha = racha;
@@ -160,7 +174,7 @@ export class Guardado {
 
   private leer(): { partida: Partida | null; racha: Racha; iniciado: boolean } {
     try {
-      const x: unknown = JSON.parse(this.almacen?.getItem(CLAVE) ?? 'null');
+      const x: unknown = JSON.parse(this.almacen?.getItem(this.clave) ?? 'null');
       if (esObjeto(x)) return { partida: leerPartida(x.partida), racha: leerRacha(x.racha), iniciado: x.iniciado === true };
     } catch { /* Ilegible: se empieza de cero. */ }
     return { partida: null, racha: this.racha ?? SIN_RACHA, iniciado: false };
@@ -171,7 +185,8 @@ export class Guardado {
     // Otra pestaña puede haberlo apuntado mientras tanto.
     this.iniciado ||= this.leer().iniciado;
     try {
-      this.almacen.setItem(CLAVE, JSON.stringify({ version: 1, partida: this.partida, racha: this.racha, iniciado: this.iniciado }));
+      const diario = this.clave === CLAVE ? { racha: this.racha, iniciado: this.iniciado } : {};
+      this.almacen.setItem(this.clave, JSON.stringify({ version: 1, partida: this.partida, ...diario }));
       return true;
     } catch {
       return false;
@@ -209,7 +224,7 @@ export class Guardado {
   cerrar(fin: Fin): void {
     if (this.partida.fin) return;
     this.partida = { ...this.partida, fin };
-    this.racha = anotar(this.leer().racha, this.partida.numero, fin);
+    if (this.clave === CLAVE) this.racha = anotar(this.leer().racha, this.partida.numero, fin);
     this.escribir();
   }
 }

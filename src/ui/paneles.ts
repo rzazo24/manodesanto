@@ -31,7 +31,7 @@ export function crearPistas(
 const FRASCO = ['M11 2h10v4h-1.500v6l6.500 6v18h-20v-18l6.500-6v-6h-1.500z', 'M9 22h14v9h-14z'];
 const PAPELILLO = ['M4 12l12-7 12 7v20h-24z', 'M4 12l12 10 12-10', 'M9 27h14'];
 
-export function crearFichas(caso: Caso, aprender: () => void): HTMLElement {
+export function crearFichas(caso: Caso): HTMLElement {
   const textos = t().fichas;
   const grupo = (titulo: string, ...fichas: HTMLElement[]) =>
     el('section', { class: 'grupo-fichas' }, el('h3', {}, titulo), ...fichas);
@@ -57,8 +57,6 @@ export function crearFichas(caso: Caso, aprender: () => void): HTMLElement {
       el('div', {},
         el('h4', {}, mayuscula(caso.victima.nombre)),
         el('p', { class: 'comentario' }, caso.victima.esquela)))),
-    // Solo se ve en móviles bajos, donde no cabe la barra que lleva este botón.
-    el('button', { type: 'button', class: 'discreto ayuda', click: aprender }, t().comoSeJuega),
   );
 }
 

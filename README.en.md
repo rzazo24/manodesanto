@@ -8,7 +8,7 @@
 
 A daily deduction game, in Spanish and English. An apothecary’s shop in Madrid, 1890: every day a corpse turns up, along with three suspects, three poisons and three places. Find out who did it, with what and where.
 
-**[Play at manodesanto.vercel.app/en](https://manodesanto.vercel.app/en/)**. The first case comes out on 1 January 2027; until then, you can practise with the tutorial.
+**[Play at manodesanto.vercel.app/en](https://manodesanto.vercel.app/en/)**. The first case comes out on 1 January 2027; until then, you can practise with the tutorial and three practice cases.
 
 *Mano de santo*, literally “a saint’s hand”, is what Spanish speakers call a remedy that works wonders. Here, results vary.
 

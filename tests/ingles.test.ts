@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { LUGARES, SOSPECHOSOS, VENENOS, VICTIMAS } from '../src/logica/catalogo.ts';
+import { ENSAYOS, crearEnsayo } from '../src/logica/ensayos.ts';
 import { FECHA_CASO_1, sumarDias } from '../src/logica/fecha.ts';
 import { type Caso, SEMILLA_DE_PRUEBA, generarCaso } from '../src/logica/generador.ts';
 import { CATALOGO_INGLES, traducirCaso } from '../src/logica/ingles.ts';
@@ -15,7 +16,8 @@ import { idiomaDelNavegador } from '../src/ui/idioma.ts';
 import { TEXTOS } from '../src/ui/textos.ts';
 
 const dias = Array.from({ length: 365 }, (_, i) => generarCaso(sumarDias(FECHA_CASO_1, i), SEMILLA_DE_PRUEBA));
-const pares = dias.map((es) => [es, traducirCaso(es)] as const);
+// Los ensayos pasan por las mismas comprobaciones que los casos diarios.
+const pares = [...dias, ...ENSAYOS.map(crearEnsayo)].map((es) => [es, traducirCaso(es)] as const);
 
 // Lector de pistas en inglés, sin usar nada de ingles.ts salvo los nombres.
 
@@ -81,7 +83,7 @@ const malLeidas = (r: Reparto, pistas: readonly Pista[]): string[] => {
 };
 
 describe('casos en inglés', () => {
-  it('un año de pistas dice lo mismo que en español', () => {
+  it('un año de pistas, y los ensayos, dicen lo mismo que en español', () => {
     expect(pares.flatMap(([es, en]) => {
       expect(en.pistas.map((p) => [p.tipo, p.datos])).toEqual(es.pistas.map((p) => [p.tipo, p.datos]));
       return malLeidas(en, en.pistas);

@@ -40,6 +40,14 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - La pista forense alterna según el número de caso: impar, **síntomas** (revelan el veneno); par, **lugar de la muerte**.
 - La referencia de dificultad es el caso de Anselmo, Remedios y Casilda, en `tests/referencia.test.ts`.
 
+## Ensayos
+
+- Tres casos fijos en `src/logica/ensayos.ts`, «Ensayo 1, 2 y 3» (en inglés, «Practice case»). No salen del generador ni de la semilla: su solución es pública.
+- Cumplen las reglas de dificultad, pero con 3 o 4 tandas. Tienen víctima propia, fuera de las 60, y ninguno puede coincidir con un caso diario. Lo vigilan `tests/ensayos.test.ts` y `tests/mil-fechas.test.ts`.
+- Usan la misma pantalla que el caso del día: `src/ui/mesa.ts`. Sin número de caso ni racha, y cada uno guarda su progreso en su propia clave: nunca tocan la partida del día.
+- Antes del estreno, en el cartel manda el tutorial; una vez terminado, manda «Jugar un ensayo» y el tutorial va de segundo. Desde el estreno están en «Cómo se juega», y en «Aprender a jugar» de la portada salvo la primera vez, que va directo al tutorial.
+- Se comparten con este formato, sin fallos: `Mano de Santo, ensayo 1: resuelto en 3:40 💀` y `Mano de Santo, practice case 1: solved in 3:40 💀`.
+
 ## Variedad
 
 - **Firma**: tipos de pista más orden de deducción por tandas, sin nombres. **Apertura**: dónde sale el primer ✓ y si lo regala una pista. Están en `src/logica/firma.ts`.
@@ -121,7 +129,7 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - Progreso y racha en `localStorage`, solo a través de `src/ui/guardado.ts`. Cada caso cuenta una vez; lo leído se valida siempre; sin almacenamiento, el juego funciona igual.
 - La racha se rompe al saltarse un día o ver la solución (con confirmación). Fallar no la rompe.
 - El tiempo solo cuenta con el caso abierto y a la vista.
-- Antes del 1 de enero de 2027 (hora de Madrid) solo se ve el cartel de «Abrimos el 1 de enero», con el tutorial. No se genera ningún caso. En desarrollo, `?dia=2027-01-01` abre el juego.
+- Antes del 1 de enero de 2027 (hora de Madrid) solo se ve el cartel de «Abrimos el 1 de enero», con el tutorial y los ensayos. No se genera ningún caso diario. En desarrollo, `?dia=2027-01-01` abre el juego.
 - Botón de compartir sin spoilers, con este formato exacto y, en la línea siguiente, la dirección de la web:
   `Mano de Santo #1: resuelto en 3:40, a la primera 💀`
   `Mano de Santo #1: resuelto en 3:40, con 2 acusaciones fallidas 💀` (en singular, «con 1 acusación fallida»)

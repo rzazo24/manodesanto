@@ -37,9 +37,28 @@ const ES = {
     abrimos: (dia: string) => `Abrimos el ${dia}`,
     queEs: 'Cada día, un cadáver, tres sospechosos y un veneno. Todo se deduce; nada se adivina.',
     faltan: (dias: number) => (dias === 1 ? 'Es mañana. Vaya haciendo testamento.' : `Faltan ${dias} días. Le da tiempo a hacer testamento.`),
-    practicar: 'Practicar mientras tanto',
     avisar: 'Avisar a alguien',
     invitacion: (dia: string) => `Mano de Santo abre el ${dia}: un envenenamiento al día en una botica de 1890. Agítese antes de matar 💀`,
+  },
+
+  /** Casos fijos para practicar. Ni número de caso ni racha. */
+  ensayos: {
+    titulo: 'Ensayos',
+    queSon: 'Tres casos fáciles para coger el pulso. No cuentan para la racha.',
+    conTutorial: 'Primero, el tutorial. Después, tres casos fáciles para coger el pulso, que no cuentan para la racha.',
+    jugar: 'Jugar un ensayo',
+    nombre: (n: number) => `Ensayo ${n}`,
+    aMedias: 'a medias',
+    resuelto: (tiempo: string) => `resuelto en ${tiempo}`,
+    sinResolver: 'sin resolver',
+    volver: 'Volver',
+    salir: 'Salir',
+    salirLargo: 'Salir del ensayo',
+    avisoRendirse: 'Es un ensayo: ver la solución no le cuesta nada. Fallar, tampoco.',
+    rendido: 'Para eso están los ensayos: aquí no hay racha que perder.',
+    abrir: (n: number) => `Abrir el ensayo ${n}`,
+    ultimo: 'No quedan más ensayos. Ya puede ejercer.',
+    compartir: (n: number, tiempo: string) => `ensayo ${n}: resuelto en ${tiempo}`,
   },
 
   mesa: {
@@ -220,9 +239,27 @@ const EN: Textos = {
     abrimos: (dia) => `We open on ${dia}`,
     queEs: 'Every day, one corpse, three suspects and a poison. Everything can be deduced; nothing is guesswork.',
     faltan: (dias) => (dias === 1 ? 'That is tomorrow. Do see to your will.' : `${dias} days to go. Time enough to make a will.`),
-    practicar: 'Practise in the meantime',
     avisar: 'Warn somebody',
     invitacion: (dia) => `Mano de Santo opens on ${dia}: a poisoning a day in an 1890 apothecary’s shop. Shake well before killing 💀`,
+  },
+
+  ensayos: {
+    titulo: 'Practice cases',
+    queSon: 'Three easy cases to get your hand in. They do not count towards your streak.',
+    conTutorial: 'First, the tutorial. Then, three easy cases to get your hand in, which do not count towards your streak.',
+    jugar: 'Play a practice case',
+    nombre: (n) => `Practice case ${n}`,
+    aMedias: 'in progress',
+    resuelto: (tiempo) => `solved in ${tiempo}`,
+    sinResolver: 'unsolved',
+    volver: 'Back',
+    salir: 'Leave',
+    salirLargo: 'Leave the practice case',
+    avisoRendirse: 'This is only practice: seeing the solution costs you nothing. Nor does a wrong accusation.',
+    rendido: 'That is what practice is for: there is no streak to lose here.',
+    abrir: (n) => `Open practice case ${n}`,
+    ultimo: 'There are no more practice cases. You are ready to practise.',
+    compartir: (n, tiempo) => `practice case ${n}: solved in ${tiempo}`,
   },
 
   mesa: {

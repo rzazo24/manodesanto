@@ -8,7 +8,7 @@
 
 Juego diario de deducción, en español y en inglés. Botica de Madrid, 1890: cada día aparece un cadáver, y hay tres sospechosos, tres venenos y tres lugares. Averigüe quién fue, con qué y dónde.
 
-**[Jugar en manodesanto.vercel.app](https://manodesanto.vercel.app)**. El primer caso sale el 1 de enero de 2027; hasta entonces se puede practicar con el tutorial.
+**[Jugar en manodesanto.vercel.app](https://manodesanto.vercel.app)**. El primer caso sale el 1 de enero de 2027; hasta entonces se puede practicar con el tutorial y tres casos de ensayo.
 
 ## Cómo se juega
 
