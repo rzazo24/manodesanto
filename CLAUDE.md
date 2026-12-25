@@ -84,7 +84,9 @@ Estado actual: **fase 1 aprobada. Fase 2 en curso, en la rama `fase-2-interfaz`.
 
 - Pensada primero para móvil: casillas de 44 px como mínimo y sin scroll horizontal (probado desde 320 px).
 - Estética de botica de 1890: etiquetas de frasco y papel viejo, siempre legible.
-- Tutorial opcional con el caso de doña Remedios.
+- Tutorial opcional con el caso de doña Remedios. Cada paso tiene que deducirse de las pistas ya leídas; lo vigila `tests/tutorial.test.ts`.
+- Al poner un ✓ se tacha solo el resto de su fila y su columna.
+- Fallar una acusación no rompe la racha; ver la solución, sí.
 - Cuadrícula con casillas vacía / ✗ / ✓ y pistas tachables.
 - Ficha con los síntomas de cada veneno, y los rasgos de sospechosos y lugares que usan las pistas.
 - Acusación final con la explicación del caso.

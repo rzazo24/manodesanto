@@ -4,6 +4,7 @@ import { generarCaso } from './logica/generador.ts';
 import { crearCuadricula } from './ui/cuadricula.ts';
 import { el } from './ui/dom.ts';
 import { crearAcusacion, crearFichas, crearPistas } from './ui/paneles.ts';
+import { crearTutorial } from './ui/tutorial.ts';
 
 // Hasta el estreno se juega siempre el caso #1.
 const hoy = fechaMadrid(new Date());
@@ -11,7 +12,7 @@ const caso = generarCaso(hoy < FECHA_CASO_1 ? FECHA_CASO_1 : hoy);
 
 const paneles = [
   { id: 'pistas', nombre: 'Pistas', contenido: crearPistas(caso) },
-  { id: 'fichas', nombre: 'Fichas', contenido: crearFichas(caso) },
+  { id: 'fichas', nombre: 'Fichas', contenido: crearFichas(caso, () => aprender(mesa)) },
   { id: 'acusar', nombre: 'Acusar', contenido: crearAcusacion(caso) },
 ].map(({ id, nombre, contenido }) => ({
   id,
@@ -25,8 +26,11 @@ const paneles = [
 
 const pestanas = el('div', { role: 'tablist', class: 'pestanas', 'aria-label': 'Secciones del caso' }, ...paneles.map((p) => p.pestana));
 const mesa = el('main', { class: 'mesa', hidden: true },
-  el('header', { class: 'barra' }, el('span', { class: 'marca-casa' }, 'Mano de Santo'), el('span', {}, `Caso n.º ${caso.numero}`)),
-  crearCuadricula(caso),
+  el('header', { class: 'barra' },
+    el('span', { class: 'marca-casa' }, 'Mano de Santo'),
+    el('span', { class: 'numero-caso' }, `Caso n.º ${caso.numero}`),
+    el('button', { type: 'button', class: 'enlace', click: () => aprender(mesa) }, 'Cómo se juega')),
+  crearCuadricula(caso).nodo,
   ...paneles.map((p) => p.panel),
   pestanas,
 );
@@ -35,8 +39,12 @@ const mesa = el('main', { class: 'mesa', hidden: true },
 const queSeMueve = (panel: HTMLElement): Element =>
   (getComputedStyle(panel).overflowY === 'visible' ? document.scrollingElement! : panel);
 
-function abrir(id: string): void {
+function recordarSitio(): void {
   for (const p of paneles) if (!p.panel.hidden) p.altura = queSeMueve(p.panel).scrollTop;
+}
+
+function abrir(id: string): void {
+  if (!mesa.hidden) recordarSitio();
   mesa.dataset.vista = id;
   for (const p of paneles) {
     const activo = p.id === id;
@@ -68,15 +76,33 @@ const portada = el('main', { class: 'portada' },
     el('p', {}, 'Ha fallecido ', el('b', {}, caso.victima.nombre), '. ', caso.victima.esquela),
     el('p', { class: 'reglas' }, 'Cada sospechoso llevaba un veneno distinto y estaba en un lugar distinto. Averigüe quién fue, con qué y dónde.'),
     el('p', { class: 'reglas' }, 'Todas las pistas son ciertas. Toque una para tacharla cuando ya no le sirva.')),
-  el('button', {
-    type: 'button', class: 'principal',
-    click: () => {
-      portada.remove();
-      mesa.hidden = false;
-      abrir('pistas');
-      paneles[0]!.pestana.focus({ preventScroll: true });
-    },
-  }, 'Abrir el caso'),
+  el('button', { type: 'button', class: 'principal', click: () => irA(mesa) }, 'Abrir el caso'),
+  el('button', { type: 'button', class: 'discreto', click: () => aprender(portada) }, 'Aprender a jugar'),
 );
 
-document.querySelector('#juego')!.append(portada, mesa);
+const juego = document.querySelector('#juego')!;
+
+function irA(pantalla: HTMLElement): void {
+  if (!mesa.hidden) recordarSitio();
+  for (const p of [portada, mesa]) p.hidden = p !== pantalla;
+  if (pantalla !== mesa) return;
+  const vista = mesa.dataset.vista ?? 'pistas';
+  // Los paneles se ocultan antes de abrir para no pisar el sitio recordado.
+  for (const p of paneles) p.panel.hidden = true;
+  abrir(vista);
+  paneles.find((p) => p.id === vista)!.pestana.focus({ preventScroll: true });
+}
+
+/** Abre el tutorial y, al salir, vuelve a donde se estaba con todo como estaba. */
+function aprender(desde: HTMLElement): void {
+  if (!mesa.hidden) recordarSitio();
+  const tutorial = crearTutorial(() => {
+    tutorial.remove();
+    irA(desde);
+  });
+  portada.hidden = mesa.hidden = true;
+  juego.append(tutorial);
+  document.scrollingElement!.scrollTop = 0;
+}
+
+juego.append(portada, mesa);

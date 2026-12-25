@@ -57,11 +57,16 @@ html, body { height: 100%; overscroll-behavior: none; }
 }
 .portada { height: 100%; overflow-y: auto; display: flex; flex-direction: column; padding-block: 6px 14px; }
 .portada > * { flex: none; }
+.portada .principal { margin-top: 0; }
+.portada .discreto { border-color: var(--papel); color: var(--papel); }
 .portada::before, .portada::after { content: ''; margin: auto; }
 .mesa { height: 100%; overflow-y: auto; display: flex; flex-direction: column; }
 
-.barra { flex: none; display: flex; justify-content: space-between; align-items: center; height: 38px; padding-inline: 6px; color: var(--papel); font: 600 19px/1 var(--rotulo); }
+.barra { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; height: 44px; padding-inline: 6px; color: var(--papel); font: 600 19px/1 var(--rotulo); }
 .marca-casa { font: 400 20px/1 var(--titulo); }
+.numero-caso { margin-left: auto; }
+.enlace { min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.barra :focus-visible, .pie :focus-visible, .portada > :focus-visible { outline-color: var(--papel); }
 
 /* Etiqueta del frasco: esquinas mordidas y doble filete. */
 .etiqueta {
@@ -234,13 +239,38 @@ legend { padding: 0 0 6px; font: 400 22px/1.100 var(--titulo); }
 .reparto li { padding: 5px 0; }
 .reparto b::after { content: ':'; }
 
+/* Tutorial */
+.casilla:disabled { cursor: default; }
+.iluminada { box-shadow: inset 0 0 0 4px #3554b8; }
+.iluminada[data-estado='vacia'] { background: #dfe5f7; }
+.discreto.ayuda { display: none; }
+.cuenta { font: 700 20px/1 var(--rotulo); text-align: center; }
+.leccion { padding: 8px 14px 10px; outline: 0; font-size: 17px; line-height: 1.320; }
+.leccion > p + p, .leccion > .opciones, .leccion > .sintomario { margin-top: 6px; }
+.cita { padding-bottom: 6px; border-bottom: 1px solid var(--papel-viejo); }
+.logro { color: var(--verde); font-weight: 700; }
+.fallo { margin-top: 8px; color: var(--rojo); font-weight: 700; }
+.logro:empty, .fallo:empty { display: none; }
+.pie:empty { display: none; }
+.pie .discreto { margin-top: 0; border-color: var(--papel); color: var(--papel); }
+.opciones button { min-height: 52px; padding: 6px 4px; border: 1.500px solid var(--tinta); border-radius: 3px; background: var(--papel); font: 600 19px/1.050 var(--rotulo); cursor: pointer; }
+.sintomario, .consejos { font-size: 17px; line-height: 1.320; }
+.sintomario li { padding: 2px 0; }
+.consejos li { padding: 8px 0; border-bottom: 1px solid var(--papel-viejo); }
+.consejos li:last-child { border-bottom: 0; }
+.pie { flex: none; padding-block: 6px 8px; }
+.principal:disabled { background: var(--papel-viejo); color: var(--tinta-suave); cursor: default; }
+
 @media (max-width: 349px) {
   :root { --margen: 0px; }
   .mesa > .hoja { padding-inline: 2px 3px; }
   .fila { font-size: 14px; letter-spacing: -0.020em; padding-right: 3px; }
 }
 /* Móviles bajos: sin barra, para dejar más sitio a las pistas. */
-@media (max-height: 600px) and (max-width: 859px) { .barra { display: none; } }
+@media (max-height: 600px) and (max-width: 859px) {
+  .barra { display: none; }
+  .discreto.ayuda { display: block; }
+}
 
 @media (min-width: 440px) and (min-height: 760px) { :root { --casilla: 50px; } }
 
@@ -248,7 +278,7 @@ legend { padding: 0 0 6px; font: 400 22px/1.100 var(--titulo); }
 @media (max-height: 480px) {
   #juego, .portada, .mesa { height: auto; overflow: visible; }
   .panel { flex: none; overflow: visible; }
-  .pestanas { position: sticky; bottom: 0; background: var(--vidrio); }
+  .pestanas, .pie { position: sticky; bottom: 0; background: var(--vidrio); }
 }
 
 @media (min-width: 860px) and (min-height: 481px) {
@@ -263,5 +293,9 @@ legend { padding: 0 0 6px; font: 400 22px/1.100 var(--titulo); }
   .pestanas button[aria-selected='true'] { box-shadow: inset 0 4px 0 var(--rojo); }
   .panel, #panel-pistas { grid-area: 3 / 2; padding: 14px 20px 22px; }
   .pista { font-size: 18px; }
+  .mesa.tutorial { grid-template-rows: 20px minmax(0, 1fr) auto; }
+  .tutorial > .hoja, .tutorial:not([data-vista='pistas']) > .hoja { grid-area: 2 / 1; }
+  .tutorial > .panel { grid-area: 2 / 2; }
+  .tutorial > .pie { grid-area: 3 / 2; }
   .portada { max-width: 560px; margin-inline: auto; }
 }

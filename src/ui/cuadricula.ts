@@ -1,17 +1,26 @@
-import type { Caso } from '../logica/generador.ts';
-import { mayuscula, nombreDe } from '../logica/pistas.ts';
+import { type Reparto, mayuscula, nombreDe } from '../logica/pistas.ts';
 import { describirHecho } from '../logica/texto.ts';
 import { type Entidad, LUGAR, SOSPECHOSO, VENENO, miembros } from '../logica/tipos.ts';
 import { dibujo, el } from './dom.ts';
-import { Historial, marcaEn, tachadaPor, tocar } from './partida.ts';
+import { type Tablero, Historial, marcaEn, tachadaPor, tocar } from './partida.ts';
 
 const EQUIS = ['M7 8 C12 13 18 18 25 25', 'M25 7 C19 13 13 18 7 25'];
 const VISTO = ['M6 17 C9 19 11 22 13 26 C16 18 20 11 27 6'];
 
 const sinArticulo = (n: string): string => mayuscula(n.replace(/^(el|la) /, ''));
 
+export interface Cuadricula {
+  nodo: HTMLElement;
+  tablero: () => Tablero;
+  /** Resalta unas casillas y bloquea las demás. Para el tutorial. */
+  iluminar: (cuales: readonly { a: Entidad; b: Entidad }[]) => void;
+}
+
 /** Cuadrícula en L: sospechosos y lugares en filas, venenos y lugares en columnas. */
-export function crearCuadricula(caso: Caso): HTMLElement {
+export function crearCuadricula(
+  caso: Reparto,
+  { alCambiar, mandos }: { alCambiar?: () => void; mandos?: HTMLElement[] } = {},
+): Cuadricula {
   const historial = new Historial();
   const filas = [...miembros(SOSPECHOSO), ...miembros(LUGAR)];
   const columnas = [...miembros(VENENO), ...miembros(LUGAR)];
@@ -53,6 +62,7 @@ export function crearCuadricula(caso: Caso): HTMLElement {
       const [x, y] = culpa;
       avisar(`Descartada: ya ha marcado que ${describirHecho(caso, { a: x, b: y, valor: true })}.`);
     }
+    if (historial.actual !== antes) alCambiar?.();
   }
 
   const tabla = el('div', { class: 'cuadricula', role: 'group', 'aria-label': 'Cuadrícula de deducción' },
@@ -75,7 +85,17 @@ export function crearCuadricula(caso: Caso): HTMLElement {
       tabla.append(boton);
     });
   });
-  tabla.append(el('div', { class: 'mandos' }, deshacer, borrar));
+  tabla.append(el('div', { class: 'mandos' }, ...(mandos ?? [deshacer, borrar])));
   pintar();
-  return el('section', { class: 'hoja', 'aria-label': 'Cuadrícula' }, tabla, aviso);
+  return {
+    nodo: el('section', { class: 'hoja', 'aria-label': 'Cuadrícula' }, tabla, aviso),
+    tablero: () => historial.actual,
+    iluminar: (cuales) => {
+      for (const { a, b, boton } of casillas) {
+        const activa = cuales.some((c) => (c.a === a && c.b === b) || (c.a === b && c.b === a));
+        boton.disabled = !activa;
+        boton.classList.toggle('iluminada', activa);
+      }
+    },
+  };
 }
