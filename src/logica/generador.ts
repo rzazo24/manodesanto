@@ -1,7 +1,7 @@
 import { Azar } from './azar.ts';
 import { type Coletillas, type Sospechoso, type Victima, LUGARES, SOSPECHOSOS, VENENOS, VICTIMAS } from './catalogo.ts';
 import {
-  type Descarte, MAX_TANDAS, PISTAS_LOGICAS, culpablePronto, defectos, descartesALaVista, hayRedundancia, partenUnaDirecta,
+  type Descarte, MAX_TANDAS, PISTAS_LOGICAS, culpablePronto, daMarcaDirecta, defectos, descartesALaVista, hayRedundancia, partenUnaDirecta,
   tandas,
 } from './dificultad.ts';
 import { FECHA_CASO_1, numeroDeCaso, sumarDias } from './fecha.ts';
@@ -39,6 +39,38 @@ const TIPOS: readonly TipoPista[] = ['afirmacion', 'negacion', 'doble', 'rasgo',
 
 /** Tipos más enrevesados: como mucho una pista de cada por caso. */
 const SOLO_UNA: readonly TipoPista[] = ['terna', 'alternativa'];
+
+/** La primera semana es más suave, para quien empieza. Cada regla se suma a las de siempre. */
+export const PRIMERA_SEMANA = 7;
+/** Los primeros casos: una pista regala un ✓ y se resuelven en 3 tandas justas. */
+const CASOS_DE_ENTRADA = 3;
+const TANDAS_DE_ENTRADA = 3;
+const MAX_TANDAS_PRIMERA_SEMANA = 4;
+/** Caso 1: sus síntomas ya obligan a mirar las fichas, así que ninguna otra pista lo hace. */
+const TIPOS_CASO_1: readonly TipoPista[] = ['afirmacion', 'negacion', 'doble'];
+
+const esPrimeraSemana = (numero: number): boolean => numero >= 1 && numero <= PRIMERA_SEMANA;
+
+function esSuave(numero: number, pistas: readonly Pista[]): boolean {
+  if (numero > CASOS_DE_ENTRADA) return tandas(pistas) <= MAX_TANDAS_PRIMERA_SEMANA;
+  return tandas(pistas) === TANDAS_DE_ENTRADA && pistas.some(daMarcaDirecta);
+}
+
+/**
+ * Las aperturas de la primera semana. Sin un ✓ regalado, abrir por una sola
+ * cuadrícula cuesta siempre 5 tandas: aquí solo valen las tres directas y
+ * «varias». La directa de sospechoso y veneno no cabe en 3 tandas cuando la
+ * forense son síntomas (delataría al culpable), así que va el día 2.
+ */
+function aperturasSuaves(semilla: string): Apertura[] {
+  const azar = new Azar(`${semilla}/aperturas/primera-semana`);
+  const [uno, tres] = azar.barajar<Apertura>(['directa SL', 'directa VL']) as [Apertura, Apertura];
+  const octava = aperturaDelDia(PRIMERA_SEMANA + 1, semilla);
+  let resto: Apertura[];
+  do resto = azar.barajar<Apertura>(['directa SV', 'directa SL', 'directa VL', 'varias']);
+  while (resto[0] === tres || resto.at(-1) === octava);
+  return [uno, 'directa SV', tres, ...resto];
+}
 
 /**
  * La apertura que toca cada día. Va por bloques de 7 días barajados, sin mirar
@@ -101,9 +133,14 @@ const azarDelDia = (fecha: string, semilla: string): Azar => new Azar(`${semilla
 /** Los sospechosos son lo primero que se sortea: se pueden saber sin generar el caso. */
 const elenco = (azar: Azar): Sospechoso[] => azar.barajar(SOSPECHOSOS).slice(0, 3);
 
-/** El caso entero salvo las coletillas, que dependen de los días anteriores. */
-function casoSinColetillas(fecha: string, semilla: string): Caso {
+/**
+ * El caso entero salvo las coletillas, que dependen de los días anteriores. Con
+ * `suave: false`, la primera semana sale con la dificultad de los demás días:
+ * nadie la juega así, pero de ella salen los turnos de coletilla del 8 en adelante.
+ */
+function casoSinColetillas(fecha: string, semilla: string, suave = true): Caso {
   const numero = numeroDeCaso(fecha);
+  const primeraSemana = suave && esPrimeraSemana(numero);
   const azar = azarDelDia(fecha, semilla);
 
   const reparto: Reparto = {
@@ -120,9 +157,9 @@ function casoSinColetillas(fecha: string, semilla: string): Caso {
 
   const tipoForense = numero % 2 === 0 ? 'lugar' : 'sintomas';
   const revela = miembros(tipoForense === 'lugar' ? LUGAR : VENENO).find((e) => solucion[e] === culpable)!;
-  const aperturaDeHoy = aperturaDelDia(numero, semilla);
+  const aperturaDeHoy = primeraSemana ? aperturasSuaves(semilla)[numero - 1]! : aperturaDelDia(numero, semilla);
   // Una afirmación siempre abre con ✓ directa: si hoy no toca, ni se propone.
-  const tipos = aperturaDeHoy.startsWith('directa') ? TIPOS : TIPOS.filter((t) => t !== 'afirmacion');
+  const tipos = primeraSemana && numero === 1 ? TIPOS_CASO_1 : aperturaDeHoy.startsWith('directa') ? TIPOS : TIPOS.filter((t) => t !== 'afirmacion');
   const posibles = Object.fromEntries(
     Object.entries(pistasPosibles(reparto, solucion)).map(([tipo, pistas]) =>
       [tipo, pistas.map((pista) => ({ pista, compatibles: compatibles(pista.datos), descartes: descartesALaVista(pista) }))]),
@@ -133,6 +170,7 @@ function casoSinColetillas(fecha: string, semilla: string): Caso {
     // Primero lo barato: casi todas las propuestas caen aquí.
     if (pistas.length !== PISTAS_LOGICAS || culpablePronto(pistas, revela) || hayRedundancia(pistas)) continue;
     if (apertura(pistas) !== aperturaDeHoy || tandas(pistas) > MAX_TANDAS) continue;
+    if (primeraSemana && !esSuave(numero, pistas)) continue;
     if (defectos(pistas, revela).length > 0) continue;
     return {
       ...reparto, fecha, numero, victima, pistas, solucion, culpable,
@@ -155,7 +193,7 @@ function turnoDe(lista: Coletillas, numero: number, semilla: string): number {
     const fecha = sumarDias(FECHA_CASO_1, n - 1);
     // Primero lo barato: la mayoría de los días ese sospechoso ni aparece.
     if (!elenco(azarDelDia(fecha, semilla)).some((s) => s.rematesLugar === lista || s.rematesVeneno === lista)) continue;
-    const c = casoSinColetillas(fecha, semilla);
+    const c = casoSinColetillas(fecha, semilla, false);
     if (!c.pistas.some((p) => coletillasDe(c, p) === lista)) continue;
     turno++;
     primero = n;
@@ -163,14 +201,34 @@ function turnoDe(lista: Coletillas, numero: number, semilla: string): number {
   return (Math.abs(primero) + turno) % lista.length;
 }
 
+/** ¿Con qué coletilla de esta lista sale el caso? Nada, si no la usa. */
+function coletillaEn(lista: Coletillas, numero: number, semilla: string): number | undefined {
+  const fecha = sumarDias(FECHA_CASO_1, numero - 1);
+  if (!elenco(azarDelDia(fecha, semilla)).some((s) => s.rematesLugar === lista || s.rematesVeneno === lista)) return undefined;
+  const c = casoSinColetillas(fecha, semilla);
+  if (!c.pistas.some((p) => coletillasDe(c, p) === lista)) return undefined;
+  return esPrimeraSemana(numero) ? turnoSuave(lista, numero, semilla) : turnoDe(lista, numero, semilla);
+}
+
+/** En la primera semana: la primera que no salga ni en los 7 días de antes ni en los 7 de después. */
+function turnoSuave(lista: Coletillas, numero: number, semilla: string): number {
+  const usadas = new Set<number | undefined>();
+  for (let n = 1; n < numero; n++) usadas.add(coletillaEn(lista, n, semilla));
+  for (let n = PRIMERA_SEMANA + 1; n <= numero + 7; n++) usadas.add(coletillaEn(lista, n, semilla));
+  const libre = lista.findIndex((_, i) => !usadas.has(i));
+  if (libre < 0) throw new Error(`No queda coletilla libre para el caso ${numero}`);
+  return libre;
+}
+
 /** El caso del día. La fecha es la de Madrid, como AAAA-MM-DD. */
 export function generarCaso(fecha: string, semilla: string): Caso {
   const caso = casoSinColetillas(fecha, semilla);
+  const turno = esPrimeraSemana(caso.numero) ? turnoSuave : turnoDe;
   return {
     ...caso,
     pistas: caso.pistas.map((p) => {
       const lista = coletillasDe(caso, p);
-      return lista ? conColetilla(caso, p, turnoDe(lista, caso.numero, semilla)) : p;
+      return lista ? conColetilla(caso, p, turno(lista, caso.numero, semilla)) : p;
     }),
   };
 }

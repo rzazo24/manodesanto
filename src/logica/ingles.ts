@@ -286,8 +286,8 @@ const SITIOS: Record<string, Pick<Lugar, 'nombre' | 'ficha'>> = {
 const DIFUNTOS: Record<string, Victima> = {
   // Los de los ensayos.
   'don Ildefonso, figurante': { nombre: 'Don Ildefonso, stage extra', esquela: 'He volunteered for a practice run. Nobody told him of what.' },
-  'doña Perpetua, modelo de escultores': { nombre: 'Doña Perpetua, sculptors’ model', esquela: 'She never moved without permission. Nor has she today.' },
   'don Crispín, apuntador de teatro': { nombre: 'Don Crispín, theatre prompter', esquela: 'He knew everybody else’s death by heart.' },
+  'doña Perpetua, modelo de escultores': { nombre: 'Doña Perpetua, sculptors’ model', esquela: 'She never moved without permission. Nor has she today.' },
   // Los de los casos diarios.
   'don Eufrasio, casero': { nombre: 'Don Eufrasio, landlord', esquela: 'He put the rent up every time a coffin went down.' },
   'doña Leocadia, tía rica': { nombre: 'Doña Leocadia, rich aunt', esquela: 'She had been announcing her will for twenty years. Somebody grew tired of waiting.' },

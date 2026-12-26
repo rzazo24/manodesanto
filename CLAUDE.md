@@ -38,6 +38,7 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - Como mucho una pista «una de dos» y una de «tres personas distintas» por caso.
 - Ninguna pista redundante, ni entera ni a medias: al quitar cualquier dato de cualquier pista tiene que haber más de una solución.
 - La pista forense alterna según el número de caso: impar, **síntomas** (revelan el veneno); par, **lugar de la muerte**.
+- **Primera semana, más suave**, además de todo lo anterior: casos 1 a 3, 3 tandas justas y una pista con ✓ directa; casos 4 a 7, 4 tandas como mucho. El caso 1 va sin «una de dos», sin «tres personas distintas» y sin pistas de rasgos: a las fichas solo obligan sus síntomas.
 - La referencia de dificultad es el caso de Anselmo, Remedios y Casilda, en `tests/referencia.test.ts`.
 
 ## Ensayos
@@ -51,9 +52,9 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 ## Variedad
 
 - **Firma**: tipos de pista más orden de deducción por tandas, sin nombres. **Apertura**: dónde sale el primer ✓ y si lo regala una pista. Están en `src/logica/firma.ts`.
-- Ni la firma ni la apertura se repiten en días consecutivos. La apertura de cada día sale de un calendario por bloques, sin generar el caso de la víspera.
+- Ni la firma ni la apertura se repiten en días consecutivos. La apertura de cada día sale de un calendario por bloques, sin generar el caso de la víspera. La primera semana tiene el suyo: sin ✓ directa, abrir por una sola cuadrícula cuesta siempre 5 tandas.
 - **Víctimas**: 60, en rotación fija; ninguna repite en 60 días. La esquela no puede dar pistas: ni venenos, ni síntomas, ni lugares, ni rasgos.
-- **Coletillas** (el remate de «no estuvo en…» y «no llevaba…»): cuatro por sospechoso y tipo, por turnos; ninguna repite en 7 días. El turno se saca de los días anteriores, después de generar el caso: no toca ni el sorteo ni la solución. Valen para cualquier lugar o veneno y no aportan datos.
+- **Coletillas** (el remate de «no estuvo en…» y «no llevaba…»): cuatro por sospechoso y tipo, por turnos; ninguna repite en 7 días. El turno se saca de los días anteriores, después de generar el caso: no toca ni el sorteo ni la solución. Los turnos del caso 8 en adelante se cuentan sobre la primera semana sin suavizar, que nadie juega: no quitar ese cálculo o cambiarán. Valen para cualquier lugar o veneno y no aportan datos.
 - En 365 días: más de 200 firmas y ninguna por encima del 5 %. Si la firma o la apertura más común supera el 20 %, parar y avisar.
 
 ## Reglas del código de lógica

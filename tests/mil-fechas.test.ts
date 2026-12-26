@@ -66,6 +66,18 @@ describe.each(semillas)('1.000 fechas seguidas, semilla %s', (_, semilla) => {
     expect(fallan((c) => tandas(c.pistas) > 5)).toEqual([]);
   });
 
+  it('la primera semana es más suave: 3 tandas y una ✓ directa hasta el caso 3, y 4 tandas como mucho hasta el 7', () => {
+    const semana = casos.slice(0, 7);
+    expect(semana.slice(0, 3).map((c) => [tandas(c.pistas), c.pistas.filter(daMarcaDirecta).length])).toEqual([[3, 1], [3, 1], [3, 1]]);
+    expect(semana.filter((c) => tandas(c.pistas) > 4).map((c) => c.numero)).toEqual([]);
+  });
+
+  it('el caso 1 solo obliga a mirar las fichas por los síntomas, y no lleva pistas enrevesadas', () => {
+    const uno = casos[0]!;
+    expect(uno.forense.tipo).toBe('sintomas');
+    expect(uno.pistas.filter((p) => ['rasgo', 'terna', 'alternativa'].includes(p.tipo))).toEqual([]);
+  });
+
   it('ninguna pista redundante, ni entera ni a medias', () => {
     expect(fallan((c) => {
       const enteras = c.pistas.some((p) =>

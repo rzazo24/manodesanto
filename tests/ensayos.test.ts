@@ -20,7 +20,7 @@ describe('los tres ensayos', () => {
   it('son tres, con las reglas de los casos diarios y de 3 o 4 tandas', () => {
     expect(ENSAYOS).toEqual([1, 2, 3]);
     for (const c of ensayos) expect(defectos(c.pistas, c.forense.revela), `ensayo ${c.numero}`).toEqual([]);
-    expect(ensayos.map((c) => tandas(c.pistas))).toEqual([3, 3, 4]);
+    expect(ensayos.map((c) => tandas(c.pistas))).toEqual([3, 4, 3]);
   });
 
   it('solución única, la misma por fuerza bruta y paso a paso', () => {
@@ -36,10 +36,10 @@ describe('los tres ensayos', () => {
   it('son fijos: esta es su solución', () => {
     expect(ensayos.map((c) => solucionPorSospechoso(c).map((s) => `${s.culpable ? '☠ ' : ''}${s.nombre}: ${s.veneno}, ${s.lugar}`))).toEqual([
       ['Baltasar: el arsénico, el sótano', 'doña Virtudes: la cicuta, el portal', '☠ don Práxedes: el láudano, el desván'],
-      ['☠ don Fulgencio: el ácido prúsico, la cocina', 'Eulalia: la estricnina, la rebotica', 'Casilda: la digital, la alcoba'],
       ['☠ sor Escolástica: la belladona, la azotea', 'don Anselmo: el aceite fosforado, el oratorio', 'doña Remedios: el acónito, el patio'],
+      ['☠ don Fulgencio: el ácido prúsico, la cocina', 'Eulalia: la estricnina, la rebotica', 'Casilda: la digital, la alcoba'],
     ]);
-    expect(ensayos.map((c) => c.forense.tipo)).toEqual(['sintomas', 'lugar', 'sintomas']);
+    expect(ensayos.map((c) => c.forense.tipo)).toEqual(['sintomas', 'sintomas', 'lugar']);
   });
 
   it('entre los tres salen todos los sospechosos, venenos y lugares, sin repetir', () => {

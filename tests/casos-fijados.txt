@@ -15,10 +15,10 @@ LUGARES
 - El oratorio [sin luz natural]. Para pedir perdón. Hay quien lo pide por adelantado.
 
 PISTAS
-1. Baltasar no estuvo en el desván ni llevaba el aceite fosforado.
-2. Una de dos: o Baltasar estaba en el desván, o el aceite fosforado estaba en el portal. Las dos cosas, no.
-3. Quien estaba en el portal era de mano zurda.
-4. Doña Virtudes llevaba un veneno líquido.
+1. Quien llevaba la digital estaba en el oratorio.
+2. Baltasar no llevaba el acónito. Ese le estropea el género.
+3. Quien estaba en el portal no era doña Virtudes ni llevaba el acónito.
+4. Baltasar no estuvo en el portal. Allí no hay quien cave.
 5. Forense: La víctima presentaba aliento que brilla a oscuras, piel amarilla y quemazón en la garganta.
 
 SOLUCIÓN
@@ -27,15 +27,16 @@ SOLUCIÓN
 - Doña Virtudes: el acónito, el desván
 
 CÓMO SE DEDUCE
-- ✓ El aceite fosforado estaba en el portal: de las dos opciones de la pista 2, la otra opción no se cumple (Baltasar no estaba en el desván).
-- ✗ Doña Virtudes no llevaba el aceite fosforado, porque el aceite fosforado estaba en el portal y doña Virtudes no estaba en el portal (pista 3).
-- ✓ Doña Virtudes llevaba el acónito: al descartar la digital (pista 4) y el aceite fosforado, no queda otra opción.
-- ✓ Baltasar llevaba la digital: al descartar el aceite fosforado (pista 1) y el acónito, no queda otra opción.
-- ✓ Sor Escolástica llevaba el aceite fosforado: al descartar la digital y el acónito, no queda otra opción.
-- ✗ Baltasar no estaba en el portal, porque Baltasar llevaba la digital y la digital no estaba en el portal.
-- ✓ Baltasar estaba en el oratorio: al descartar el portal y el desván (pista 1), no queda otra opción.
+- ✓ La digital estaba en el oratorio (pista 1).
+- ✓ El acónito estaba en el desván: al descartar el portal (pista 3) y el oratorio, no queda otra opción.
+- ✓ El aceite fosforado estaba en el portal: al descartar el desván y el oratorio, no queda otra opción.
+- ✓ Sor Escolástica estaba en el portal: al descartar a Baltasar (pista 4) y a doña Virtudes (pista 3), no queda otra opción.
+- ✓ Sor Escolástica llevaba el aceite fosforado, porque sor Escolástica estaba en el portal y el aceite fosforado estaba en el portal.
+- ✓ Baltasar llevaba la digital: al descartar el aceite fosforado y el acónito (pista 2), no queda otra opción.
+- ✓ Doña Virtudes llevaba el acónito: al descartar la digital y el aceite fosforado, no queda otra opción.
+- ✗ Baltasar no estaba en el desván, porque Baltasar llevaba la digital y la digital no estaba en el desván.
+- ✓ Baltasar estaba en el oratorio: al descartar el portal (pista 4) y el desván, no queda otra opción.
 - ✓ Doña Virtudes estaba en el desván: al descartar el portal (pista 3) y el oratorio, no queda otra opción.
-- ✓ Sor Escolástica estaba en el portal: al descartar el desván y el oratorio, no queda otra opción.
 
 ============================================================
 
@@ -56,10 +57,10 @@ LUGARES
 - La azotea [con luz natural]. Buenas vistas y barandilla floja.
 
 PISTAS
-1. El arsénico no estuvo en la azotea.
-2. Don Práxedes no llevaba el acónito. Ese no da intereses.
-3. Don Práxedes, quien llevaba el arsénico y quien estaba en el desván eran tres personas distintas.
-4. Quien estaba en el desván era de mano zurda.
+1. Quien llevaba el arsénico no era Baltasar ni estuvo en el desván.
+2. Quien llevaba la estricnina gastaba anteojos.
+3. Doña Remedios no estuvo en la azotea. Con esas faldas habría barrido hasta las pruebas.
+4. Baltasar no estuvo en la azotea. Con la pala no le dejan pasar, y sin ella no va.
 5. Forense: La víctima murió en el portal.
 
 SOLUCIÓN
@@ -68,15 +69,13 @@ SOLUCIÓN
 - Doña Remedios: el arsénico, el portal  ← CULPABLE
 
 CÓMO SE DEDUCE
-- ✓ Don Práxedes llevaba la estricnina: al descartar el arsénico (pista 3) y el acónito (pista 2), no queda otra opción.
-- ✓ El arsénico estaba en el portal: al descartar el desván (pista 3) y la azotea (pista 1), no queda otra opción.
-- ✓ Baltasar estaba en el desván: al descartar a don Práxedes (pista 3) y a doña Remedios (pista 4), no queda otra opción.
-- ✗ Baltasar no llevaba el arsénico, porque Baltasar estaba en el desván y el arsénico no estaba en el desván (pista 3).
-- ✓ Baltasar llevaba el acónito: al descartar el arsénico y la estricnina, no queda otra opción.
+- ✓ Don Práxedes llevaba la estricnina (pista 2).
+- ✓ Baltasar llevaba el acónito: al descartar el arsénico (pista 1) y la estricnina, no queda otra opción.
 - ✓ Doña Remedios llevaba el arsénico: al descartar el acónito y la estricnina, no queda otra opción.
-- ✗ Don Práxedes no estaba en el portal, porque don Práxedes llevaba la estricnina y la estricnina no estaba en el portal.
-- ✓ Don Práxedes estaba en la azotea: al descartar el desván (pista 3) y el portal, no queda otra opción.
-- ✓ Doña Remedios estaba en el portal: al descartar el desván (pista 4) y la azotea, no queda otra opción.
+- ✓ Don Práxedes estaba en la azotea: al descartar a Baltasar (pista 4) y a doña Remedios (pista 3), no queda otra opción.
+- ✗ Doña Remedios no estaba en el desván, porque doña Remedios llevaba el arsénico y el arsénico no estaba en el desván (pista 1).
+- ✓ Doña Remedios estaba en el portal: al descartar el desván y la azotea (pista 3), no queda otra opción.
+- ✓ Baltasar estaba en el desván: al descartar el portal y la azotea (pista 4), no queda otra opción.
 
 ============================================================
 
@@ -97,9 +96,9 @@ LUGARES
 - El patio [con luz natural]. Con geranios bien abonados. Mejor no preguntar.
 
 PISTAS
-1. El acónito no estuvo en la rebotica.
-2. Quien estaba en el sótano gastaba anteojos.
-3. Quien llevaba la belladona era de mano zurda.
+1. Don Anselmo llevaba un veneno líquido.
+2. El acónito no estuvo en la rebotica.
+3. Casilda estaba en un sitio con luz natural.
 4. Quien estaba en la rebotica no era don Anselmo ni llevaba la belladona.
 5. Forense: La víctima presentaba pupilas como alfileres, sueño invencible y respiración lentísima.
 
@@ -109,14 +108,14 @@ SOLUCIÓN
 - Don Fulgencio: el láudano, la rebotica  ← CULPABLE
 
 CÓMO SE DEDUCE
-- ✓ Casilda llevaba la belladona (pista 3).
-- ✓ El láudano estaba en la rebotica: al descartar la belladona (pista 4) y el acónito (pista 1), no queda otra opción.
-- ✗ Casilda no estaba en la rebotica, porque Casilda llevaba la belladona (pista 3) y la belladona no estaba en la rebotica (pista 4).
-- ✓ Casilda estaba en el patio: al descartar el sótano (pista 2) y la rebotica, no queda otra opción.
+- ✓ Casilda estaba en el patio (pista 3).
 - ✓ Don Anselmo estaba en el sótano: al descartar la rebotica (pista 4) y el patio, no queda otra opción.
 - ✓ Don Fulgencio estaba en la rebotica: al descartar el sótano y el patio, no queda otra opción.
+- ✓ El láudano estaba en la rebotica: al descartar la belladona (pista 4) y el acónito (pista 2), no queda otra opción.
+- ✗ Casilda no llevaba el láudano, porque Casilda estaba en el patio (pista 3) y el láudano no estaba en el patio.
 - ✗ Don Anselmo no llevaba el láudano, porque don Anselmo estaba en el sótano y el láudano no estaba en el sótano.
-- ✓ Don Anselmo llevaba el acónito: al descartar la belladona y el láudano, no queda otra opción.
+- ✓ Don Anselmo llevaba el acónito: al descartar la belladona (pista 1) y el láudano, no queda otra opción.
+- ✓ Casilda llevaba la belladona: al descartar el acónito y el láudano, no queda otra opción.
 - ✓ Don Fulgencio llevaba el láudano: al descartar la belladona y el acónito, no queda otra opción.
 
 ============================================================
@@ -138,10 +137,10 @@ LUGARES
 - La alcoba [con luz natural]. Donde se muere la gente decente.
 
 PISTAS
-1. Quien estaba en el patio llevaba un veneno líquido.
-2. Don Práxedes no estuvo en la alcoba ni llevaba el aceite fosforado.
-3. Quien estaba en el patio era de mano zurda.
-4. Una de dos: o don Anselmo llevaba la cicuta, o don Práxedes estaba en la alcoba. Las dos cosas, no.
+1. Quien estaba en la alcoba gastaba anteojos.
+2. Sor Escolástica, quien llevaba la cicuta y quien estaba en el desván eran tres personas distintas.
+3. Sor Escolástica llevaba un veneno líquido.
+4. Don Anselmo llevaba un veneno líquido.
 5. Forense: La víctima murió en la alcoba.
 
 SOLUCIÓN
@@ -150,13 +149,13 @@ SOLUCIÓN
 - Don Práxedes: la estricnina, el desván
 
 CÓMO SE DEDUCE
-- ✓ Don Anselmo llevaba la cicuta: de las dos opciones de la pista 4, la otra opción no se cumple (don Práxedes no estaba en la alcoba).
-- ✓ Don Práxedes llevaba la estricnina: al descartar la cicuta y el aceite fosforado (pista 2), no queda otra opción.
-- ✓ Sor Escolástica llevaba el aceite fosforado: al descartar la estricnina y la cicuta, no queda otra opción.
-- ✗ Don Práxedes no estaba en el patio, porque don Práxedes llevaba la estricnina y la estricnina no estaba en el patio (pista 1).
-- ✓ Don Práxedes estaba en el desván: al descartar el patio y la alcoba (pista 2), no queda otra opción.
-- ✓ Don Anselmo estaba en la alcoba: al descartar el patio (pista 3) y el desván, no queda otra opción.
-- ✓ Sor Escolástica estaba en el patio: al descartar el desván y la alcoba, no queda otra opción.
+- ✓ Sor Escolástica llevaba el aceite fosforado: al descartar la estricnina (pista 3) y la cicuta (pista 2), no queda otra opción.
+- ✓ Don Anselmo llevaba la cicuta: al descartar la estricnina (pista 4) y el aceite fosforado, no queda otra opción.
+- ✓ Sor Escolástica estaba en el patio: al descartar el desván (pista 2) y la alcoba (pista 1), no queda otra opción.
+- ✓ Don Práxedes llevaba la estricnina: al descartar la cicuta y el aceite fosforado, no queda otra opción.
+- ✗ Don Anselmo no estaba en el desván, porque don Anselmo llevaba la cicuta y la cicuta no estaba en el desván (pista 2).
+- ✓ Don Anselmo estaba en la alcoba: al descartar el patio y el desván, no queda otra opción.
+- ✓ Don Práxedes estaba en el desván: al descartar el patio y la alcoba, no queda otra opción.
 
 ============================================================
 
@@ -177,10 +176,10 @@ LUGARES
 - El portal [con luz natural]. La portera lo ve todo y lo cuenta mejor.
 
 PISTAS
-1. Sor Escolástica estaba en la azotea.
-2. Quien estaba en el portal no vestía de luto.
-3. Quien llevaba el ácido prúsico no era Casilda ni estuvo en el sótano.
-4. El acónito no estuvo en el portal.
+1. Sor Escolástica no llevaba la estricnina. La superiora se lo tiene racionado.
+2. Quien llevaba el acónito estaba en un sitio sin luz natural.
+3. Quien estaba en el portal no era Eulalia ni llevaba el ácido prúsico.
+4. Quien llevaba el ácido prúsico era de mano zurda.
 5. Forense: La víctima presentaba convulsiones, espalda arqueada y sonrisa forzada.
 
 SOLUCIÓN
@@ -189,14 +188,17 @@ SOLUCIÓN
 - Sor Escolástica: el ácido prúsico, la azotea
 
 CÓMO SE DEDUCE
-- ✓ Sor Escolástica estaba en la azotea (pista 1).
-- ✓ Eulalia estaba en el sótano: al descartar la azotea y el portal (pista 2), no queda otra opción.
+- ✓ El acónito estaba en el sótano (pista 2).
+- ✓ El ácido prúsico estaba en la azotea: al descartar el sótano y el portal (pista 3), no queda otra opción.
+- ✓ La estricnina estaba en el portal: al descartar el sótano y la azotea, no queda otra opción.
+- ✗ Eulalia no llevaba la estricnina, porque la estricnina estaba en el portal y Eulalia no estaba en el portal (pista 3).
+- ✓ Eulalia llevaba el acónito: al descartar el ácido prúsico (pista 4) y la estricnina, no queda otra opción.
+- ✓ Sor Escolástica llevaba el ácido prúsico: al descartar la estricnina (pista 1) y el acónito, no queda otra opción.
+- ✓ Casilda llevaba la estricnina: al descartar el ácido prúsico y el acónito, no queda otra opción.
+- ✓ Eulalia estaba en el sótano, porque Eulalia llevaba el acónito y el acónito estaba en el sótano (pista 2).
+- ✗ Casilda no estaba en la azotea, porque Casilda llevaba la estricnina y la estricnina no estaba en la azotea.
 - ✓ Casilda estaba en el portal: al descartar el sótano y la azotea, no queda otra opción.
-- ✗ Eulalia no llevaba el ácido prúsico, porque Eulalia estaba en el sótano y el ácido prúsico no estaba en el sótano (pista 3).
-- ✓ Sor Escolástica llevaba el ácido prúsico: al descartar a Eulalia y a Casilda (pista 3), no queda otra opción.
-- ✗ Casilda no llevaba el acónito, porque Casilda estaba en el portal y el acónito no estaba en el portal (pista 4).
-- ✓ Casilda llevaba la estricnina: al descartar el ácido prúsico (pista 3) y el acónito, no queda otra opción.
-- ✓ Eulalia llevaba el acónito: al descartar el ácido prúsico y la estricnina, no queda otra opción.
+- ✓ Sor Escolástica estaba en la azotea: al descartar el sótano y el portal, no queda otra opción.
 
 ============================================================
 
@@ -217,10 +219,10 @@ LUGARES
 - El patio [con luz natural]. Con geranios bien abonados. Mejor no preguntar.
 
 PISTAS
-1. El aceite fosforado no estuvo en la cocina.
-2. Quien estaba en el sótano no vestía de luto.
-3. Don Práxedes estaba en un sitio con luz natural.
-4. Doña Virtudes, quien llevaba el acónito y quien estaba en el patio eran tres personas distintas.
+1. Don Práxedes no llevaba el ácido prúsico. Ese no se puede empeñar dos veces.
+2. Quien llevaba el ácido prúsico no era sor Escolástica ni estuvo en el patio.
+3. Sor Escolástica estaba en el sótano.
+4. El acónito no estuvo en el patio.
 5. Forense: La víctima murió en el patio.
 
 SOLUCIÓN
@@ -229,14 +231,14 @@ SOLUCIÓN
 - Sor Escolástica: el acónito, el sótano
 
 CÓMO SE DEDUCE
-- ✓ Doña Virtudes estaba en la cocina: al descartar el sótano (pista 2) y el patio (pista 4), no queda otra opción.
-- ✓ Don Práxedes estaba en el patio: al descartar la cocina y el sótano (pista 3), no queda otra opción.
-- ✓ Sor Escolástica estaba en el sótano: al descartar la cocina y el patio, no queda otra opción.
-- ✗ Doña Virtudes no llevaba el aceite fosforado, porque doña Virtudes estaba en la cocina y el aceite fosforado no estaba en la cocina (pista 1).
-- ✓ Doña Virtudes llevaba el ácido prúsico: al descartar el acónito (pista 4) y el aceite fosforado, no queda otra opción.
+- ✓ Sor Escolástica estaba en el sótano (pista 3).
+- ✓ Doña Virtudes llevaba el ácido prúsico: al descartar a don Práxedes (pista 1) y a sor Escolástica (pista 2), no queda otra opción.
+- ✗ Doña Virtudes no estaba en el patio, porque doña Virtudes llevaba el ácido prúsico y el ácido prúsico no estaba en el patio (pista 2).
+- ✓ Doña Virtudes estaba en la cocina: al descartar el sótano y el patio, no queda otra opción.
+- ✓ Don Práxedes estaba en el patio: al descartar la cocina y el sótano, no queda otra opción.
 - ✗ Don Práxedes no llevaba el acónito, porque don Práxedes estaba en el patio y el acónito no estaba en el patio (pista 4).
-- ✓ Don Práxedes llevaba el aceite fosforado: al descartar el acónito y el ácido prúsico, no queda otra opción.
-- ✓ Sor Escolástica llevaba el acónito: al descartar el ácido prúsico y el aceite fosforado, no queda otra opción.
+- ✓ Don Práxedes llevaba el aceite fosforado: al descartar el acónito y el ácido prúsico (pista 1), no queda otra opción.
+- ✓ Sor Escolástica llevaba el acónito: al descartar el ácido prúsico (pista 2) y el aceite fosforado, no queda otra opción.
 
 ============================================================
 
@@ -257,10 +259,10 @@ LUGARES
 - El portal [con luz natural]. La portera lo ve todo y lo cuenta mejor.
 
 PISTAS
-1. Casilda no estuvo en el portal ni llevaba la cicuta.
-2. Quien llevaba la cicuta estaba en el patio.
-3. El arsénico no estuvo en el portal.
-4. Don Práxedes no llevaba la cicuta. Se lo ofrecieron como aval y no lo aceptó.
+1. Quien estaba en el desván era de mano zurda.
+2. Quien llevaba la cicuta estaba en un sitio con luz natural.
+3. Don Práxedes llevaba el acónito.
+4. Una de dos: o don Práxedes llevaba el arsénico, o el acónito estaba en el portal. Las dos cosas, no.
 5. Forense: La víctima presentaba vómitos, dolor de vientre y aliento a ajo.
 
 SOLUCIÓN
@@ -269,15 +271,17 @@ SOLUCIÓN
 - Casilda: el arsénico, el desván  ← CULPABLE
 
 CÓMO SE DEDUCE
-- ✓ La cicuta estaba en el patio (pista 2).
-- ✓ El arsénico estaba en el desván: al descartar el patio y el portal (pista 3), no queda otra opción.
-- ✓ El acónito estaba en el portal: al descartar el patio y el desván, no queda otra opción.
-- ✓ Don Fulgencio llevaba la cicuta: al descartar a don Práxedes (pista 4) y a Casilda (pista 1), no queda otra opción.
-- ✓ Don Fulgencio estaba en el patio, porque don Fulgencio llevaba la cicuta y la cicuta estaba en el patio (pista 2).
-- ✓ Casilda estaba en el desván: al descartar el patio y el portal (pista 1), no queda otra opción.
+- ✓ Don Práxedes llevaba el acónito (pista 3).
+- ✓ El acónito estaba en el portal: de las dos opciones de la pista 4, la otra opción no se cumple (don Práxedes no llevaba el arsénico).
+- ✓ La cicuta estaba en el patio: al descartar el desván (pista 2) y el portal, no queda otra opción.
+- ✗ Don Práxedes no estaba en el patio, porque don Práxedes llevaba el acónito (pista 3) y el acónito no estaba en el patio.
+- ✗ Don Práxedes no estaba en el desván, porque don Práxedes llevaba el acónito (pista 3) y el acónito no estaba en el desván.
 - ✓ Don Práxedes estaba en el portal: al descartar el patio y el desván, no queda otra opción.
-- ✓ Don Práxedes llevaba el acónito, porque don Práxedes estaba en el portal y el acónito estaba en el portal.
-- ✓ Casilda llevaba el arsénico: al descartar el acónito y la cicuta (pista 1), no queda otra opción.
+- ✓ Don Fulgencio estaba en el patio: al descartar el desván (pista 1) y el portal, no queda otra opción.
+- ✓ Casilda estaba en el desván: al descartar el patio y el portal, no queda otra opción.
+- ✗ Don Fulgencio no llevaba el arsénico, porque don Fulgencio estaba en el patio y el arsénico no estaba en el patio.
+- ✓ Don Fulgencio llevaba la cicuta: al descartar el acónito y el arsénico, no queda otra opción.
+- ✓ Casilda llevaba el arsénico: al descartar el acónito y la cicuta, no queda otra opción.
 
 ============================================================
 

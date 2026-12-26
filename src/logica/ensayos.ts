@@ -40,19 +40,6 @@ const GUIONES: readonly Guion[] = [
     ],
   },
   {
-    victima: { nombre: 'doña Perpetua, modelo de escultores', esquela: 'Nunca se movía sin permiso. Hoy tampoco.' },
-    sospechosos: ['don Fulgencio', 'Eulalia', 'Casilda'],
-    venenos: ['la estricnina', 'el ácido prúsico', 'la digital'],
-    lugares: ['la cocina', 'la rebotica', 'la alcoba'],
-    solucion: [0, 1, 2, 1, 0, 2, 0, 1, 2], culpable: 0, forense: 'lugar',
-    pistas: [
-      'Casilda llevaba un veneno en polvo.',
-      'Eulalia no estuvo en la cocina. Allí no dejan jurar en voz alta.',
-      'La estricnina no estuvo en la alcoba.',
-      'Eulalia, quien llevaba el ácido prúsico y quien estaba en la alcoba eran tres personas distintas.',
-    ],
-  },
-  {
     victima: { nombre: 'don Crispín, apuntador de teatro', esquela: 'Se sabía de memoria la muerte de todos los demás.' },
     sospechosos: ['sor Escolástica', 'don Anselmo', 'doña Remedios'],
     venenos: ['el acónito', 'la belladona', 'el aceite fosforado'],
@@ -63,6 +50,19 @@ const GUIONES: readonly Guion[] = [
       'Sor Escolástica no llevaba el aceite fosforado. Con ese, los pacientes no dan ni las gracias.',
       'Quien estaba en el patio no gastaba anteojos.',
       'Una de dos: o sor Escolástica estaba en el oratorio, o doña Remedios llevaba el acónito. Las dos cosas, no.',
+    ],
+  },
+  {
+    victima: { nombre: 'doña Perpetua, modelo de escultores', esquela: 'Nunca se movía sin permiso. Hoy tampoco.' },
+    sospechosos: ['don Fulgencio', 'Eulalia', 'Casilda'],
+    venenos: ['la estricnina', 'el ácido prúsico', 'la digital'],
+    lugares: ['la cocina', 'la rebotica', 'la alcoba'],
+    solucion: [0, 1, 2, 1, 0, 2, 0, 1, 2], culpable: 0, forense: 'lugar',
+    pistas: [
+      'Casilda llevaba un veneno en polvo.',
+      'Eulalia no estuvo en la cocina. Allí no dejan jurar en voz alta.',
+      'La estricnina no estuvo en la alcoba.',
+      'Eulalia, quien llevaba el ácido prúsico y quien estaba en la alcoba eran tres personas distintas.',
     ],
   },
 ];
