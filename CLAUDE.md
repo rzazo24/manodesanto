@@ -8,7 +8,7 @@ Ambientación: una botica de Madrid en 1890, con humor negro.
 1. **Fase 1: solo lógica, sin interfaz.** Termina enseñando 3 casos en texto. Ahí se para.
 2. **Fase 2: interfaz.** No se empieza, ni se adelanta código suyo, hasta que el usuario apruebe la fase 1 de forma explícita.
 
-Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.vercel.app desde el 25 de diciembre de 2026.** Cada subida a `main` se publica sola. El juego se estrena el 1 de enero de 2027: hasta entonces no se ha jugado ningún caso y los casos aún pueden cambiar, si el usuario lo pide. Actualiza esta línea al cambiar de fase.
+Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.vercel.app desde el 25 de diciembre de 2026.** Cada subida a `main` se publica sola. El juego se estrena el 1 de enero de 2027. **Los casos están congelados desde el 26 de diciembre de 2026 (etiqueta `v1.0`)**: ver «Casos congelados». Actualiza esta línea al cambiar de fase.
 
 ## Stack
 
@@ -25,7 +25,7 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - El mismo caso para todo el mundo según la fecha de **Europe/Madrid**, nunca la hora local ni UTC.
 - Solución única garantizada.
 - El caso se resuelve entero con deducciones humanas. Si obliga a probar hipótesis («supongamos que…»), se descarta.
-- Caso #1: 1 de enero de 2027. Se puede cambiar solo hasta que se publique.
+- Caso #1: 1 de enero de 2027. Ya no se puede cambiar.
 
 ## Reglas de dificultad
 
@@ -82,11 +82,12 @@ Estado actual: **fases 1 y 2 terminadas y publicadas en https://manodesanto.verc
 - Tras publicar, la semilla no se puede cambiar ni perder: cambiarían todos los casos.
 - Límite conocido: sin backend, la semilla viaja dentro del JavaScript de la web.
 
-## Cambios tras el estreno (1 de enero de 2027)
+## Casos congelados (desde la v1.0)
 
+- No se cambia el generador ni los casos sin que el usuario lo pida expresamente. Si otra tarea lo exige, se para y se pregunta antes.
 - Un caso ya jugado no puede cambiar. Tocar textos, catálogos, orden de las listas o generador altera casos.
-- Tras el estreno, cualquier cambio del generador o de los catálogos se aplica **solo a fechas futuras**: se conserva intacta la versión anterior y se elige versión según la fecha del caso.
-- `tests/casos-fijados.txt` guarda 60 días de la semilla de prueba, para detectar cambios del generador. Antes del estreno se puede regenerar si el cambio es intencionado; después, nunca.
+- Si el usuario pide un cambio tras el estreno (1 de enero de 2027), el del generador o de los catálogos se aplica **solo a fechas futuras**: se conserva intacta la versión anterior y se elige versión según la fecha del caso.
+- `tests/casos-fijados.txt` guarda 60 días de la semilla de prueba, para detectar cambios del generador. Si falla, sobra el cambio, no el archivo. Solo se regenera si el usuario pide expresamente cambiar casos antes del estreno; después, nunca.
 
 ## Tests obligatorios
 

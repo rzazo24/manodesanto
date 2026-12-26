@@ -2,10 +2,10 @@
  * 60 casos hechos con la semilla de prueba (no son los del juego), tal como los ve el jugador (fichas,
  * pistas, solución y explicación), guardados en casos-fijados.txt.
  *
- * Si falla, algo ha cambiado casos ya fijados. Antes del estreno (1 de enero de 2027) se puede
- * regenerar, solo si el cambio era intencionado:
+ * Si falla, algo ha cambiado casos congelados: sobra el cambio, no el archivo. Solo se regenera si
+ * el usuario pide expresamente cambiar casos antes del estreno (1 de enero de 2027):
  *   npm run --silent casos -- 2027-01-01 60 > tests/casos-fijados.txt
- * Después no se regenera nunca: ver «Cambios tras el estreno» en CLAUDE.md.
+ * Después, nunca: ver «Casos congelados» en CLAUDE.md.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
